@@ -5,7 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Bath, BedDouble, Box, ChevronLeft, ChevronRight, Grid2X2, MapPin, UsersRound, X,
 } from "lucide-react";
-import { galleryTiles, imagePath, numberLabel, photos, rooms, slides, wrap, type Photo } from "./apartment";
+import { galleryTiles, imagePath, numberLabel, photos, slides, wrap, type Photo } from "./apartment";
+import { Heading, useMessages } from "./i18n/messages";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -14,9 +15,10 @@ export function Picture({ photo, sizes, hero = false }: {
   sizes: string;
   hero?: boolean;
 }) {
+  const messages = useMessages();
   return (
     <img
-      alt={photo.alt}
+      alt={messages.photos[photo.id].alt}
       src={imagePath(photo.id)}
       srcSet={`${imagePath(photo.id, "-sm")} 320w, ${imagePath(photo.id, "-md")} 980w, ${imagePath(photo.id)} ${[5585,5553,5603,5535].includes(photo.id) ? 1467 : 2200}w`}
       sizes={sizes}
@@ -47,10 +49,11 @@ function useSwipe(move: (delta: number) => void) {
 }
 
 function StepButton({ direction, move }: { direction: 1 | -1; move: (delta: number) => void }) {
+  const { gallery } = useMessages();
   const Icon = direction === 1 ? ChevronRight : ChevronLeft;
   return (
     <button type="button" className="circle glass" onClick={() => move(direction)}
-      aria-label={direction === 1 ? "Next photo" : "Previous photo"}>
+      aria-label={direction === 1 ? gallery.next : gallery.previous}>
       <Icon size={23} strokeWidth={1.6} />
     </button>
   );
@@ -59,6 +62,7 @@ function StepButton({ direction, move }: { direction: 1 | -1; move: (delta: numb
 type ShowPhoto = { open: (photo: Photo) => void };
 
 export function Hero({ open }: ShowPhoto) {
+  const { hero, gallery, photos: captions } = useMessages();
   const [index, setIndex] = useState(0);
   const reduced = useReducedMotion();
   const move = (delta: number) => setIndex(i => wrap(i + delta, slides.length));
@@ -66,7 +70,7 @@ export function Hero({ open }: ShowPhoto) {
   const photo = slides[index];
 
   return (
-    <section id="overview" className="hero" aria-label="Apartment overview"
+    <section id="overview" className="hero" aria-label={hero.overview}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") move(-1);
         if (e.key === "ArrowRight") move(1);
@@ -85,19 +89,19 @@ export function Hero({ open }: ShowPhoto) {
       </div>
       <div className="hero-shade" />
       <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow appear"><MapPin size={17} /> Old Town, Varna, Bulgaria</p>
+        <p className="eyebrow hero-eyebrow appear"><MapPin size={17} /> {hero.place}</p>
         <h1>
           <span className="appear">Preslav Central</span>{" "}
           <em className="appear">Apartment</em>
         </h1>
         <ul className="facts appear">
-          <li><UsersRound />4 guests</li>
-          <li><BedDouble />1 bedroom</li>
-          <li><Bath />1 bathroom</li>
+          <li><UsersRound />{hero.guests}</li>
+          <li><BedDouble />{hero.bedroom}</li>
+          <li><Bath />{hero.bathroom}</li>
         </ul>
         <div className="hero-actions appear">
-          <a href="#tour" className="pill light"><Box />Explore in 3D</a>
-          <button className="pill glass" onClick={() => open(photo)}><Grid2X2 />View gallery</button>
+          <a href="#tour" className="pill light"><Box />{hero.explore}</a>
+          <button className="pill glass" onClick={() => open(photo)}><Grid2X2 />{hero.gallery}</button>
         </div>
       </div>
       <div className="hero-controls">
@@ -109,11 +113,11 @@ export function Hero({ open }: ShowPhoto) {
             <span className="progress"><motion.i animate={{ scaleX: (index + 1) / slides.length }} transition={{ ease, duration: .55 }} /></span>
             <span>{numberLabel(slides.length)}</span>
           </div>
-          <span className="sr-only" aria-live="polite">{photo.title}, photo {index + 1} of {slides.length}</span>
+          <span className="sr-only" aria-live="polite">{captions[photo.id].title}, {gallery.photo} {index + 1} {gallery.of} {slides.length}</span>
         </div>
-        <div className="hero-thumbs" aria-label="Featured photos">
+        <div className="hero-thumbs" aria-label={gallery.featured}>
           {slides.map((item, i) => (
-            <button key={item.id} aria-pressed={index === i} aria-label={`Show ${item.title.toLowerCase()}`}
+            <button key={item.id} aria-pressed={index === i} aria-label={`${gallery.show} · ${captions[item.id].title}`}
               onClick={() => setIndex(i)}>
               <img src={imagePath(item.id, "-sm")} alt="" draggable="false" />
               {index === i && <motion.span layoutId="selected-photo" transition={{ duration: .36, ease }} />}
@@ -126,15 +130,16 @@ export function Hero({ open }: ShowPhoto) {
 }
 
 export function Gallery({ open }: ShowPhoto) {
+  const { gallery, rooms } = useMessages();
   return (
     <section id="gallery" className="section wrap">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">Photo gallery</p>
-          <h2>Inside the <em>apartment</em></h2>
+          <p className="eyebrow">{gallery.heading}</p>
+          <Heading text={gallery.title} />
         </div>
         <button className="pill outline" onClick={() => open(photos[0])}>
-          <Grid2X2 />All {photos.length} photos
+          <Grid2X2 />{gallery.all.replace("{count}", String(photos.length))}
         </button>
       </div>
       <motion.div className="gallery-grid" initial={{ y: 18 }} whileInView={{ y: 0 }}
@@ -142,9 +147,9 @@ export function Gallery({ open }: ShowPhoto) {
         {galleryTiles.map((photo, index) => {
           return (
             <button key={photo.id} className="tile" onClick={() => open(photo)}
-              aria-label={`View ${photo.title.toLowerCase()} photos`}>
+              aria-label={`${gallery.view} · ${rooms[photo.room]}`}>
               <Picture photo={photo} sizes={index === 0 ? "(max-width: 760px) 94vw, 46vw" : "(max-width: 760px) 46vw, 23vw"} />
-              <span>{photo.room === "balcony" ? "Balcony" : rooms[photo.room]}</span>
+              <span>{rooms[photo.room]}</span>
             </button>
           );
         })}
@@ -159,6 +164,7 @@ export function Modal({ close, children, label, className }: {
   label: string;
   className: string;
 }) {
+  const { gallery } = useMessages();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current!;
@@ -174,13 +180,14 @@ export function Modal({ close, children, label, className }: {
     <dialog ref={ref} className={className} aria-label={label}
       onCancel={(e) => { e.preventDefault(); close(); }}
       onClick={e => { if (e.target === ref.current) close(); }}>
-      <button type="button" className="circle close" onClick={close} aria-label="Close"><X /></button>
+      <button type="button" className="circle close" onClick={close} aria-label={gallery.close}><X /></button>
       {children}
     </dialog>
   );
 }
 
 export function Lightbox({ start, close }: { start: Photo; close: () => void }) {
+  const { gallery, photos: captions } = useMessages();
   const [index, setIndex] = useState(() => photos.indexOf(start));
   const strip = useRef<HTMLDivElement>(null);
   const photo = photos[index];
@@ -205,10 +212,10 @@ export function Lightbox({ start, close }: { start: Photo; close: () => void }) 
   }, []);
 
   return (
-    <Modal label="Photo gallery" className="lightbox" close={close}>
+    <Modal label={gallery.heading} className="lightbox" close={close}>
       <div className="lightbox-content">
         <div className="lightbox-title" aria-live="polite">
-          <span>{numberLabel(index + 1)} / {photos.length}</span>{photo.title}
+          <span>{numberLabel(index + 1)} / {photos.length}</span>{captions[photo.id].title}
         </div>
         <div className="photo-stage" {...swipe}>
           <StepButton direction={-1} move={move} />
@@ -219,7 +226,7 @@ export function Lightbox({ start, close }: { start: Photo; close: () => void }) 
         </div>
         <div className="thumb-strip" ref={strip}>
           {photos.map((item, i) => (
-            <button key={item.id} aria-label={`Photo ${i + 1}, ${item.title}`}
+            <button key={item.id} aria-label={`${gallery.photo} ${i + 1}, ${captions[item.id].title}`}
               aria-pressed={index === i} onClick={() => setIndex(i)}>
               <img src={imagePath(item.id, "-sm")} alt="" />
             </button>

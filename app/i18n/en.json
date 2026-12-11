@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "area": "Varna Old Town, Bulgaria",
+    "city": "Varna, Bulgaria",
+    "description": "A one-bedroom apartment for up to four guests on Preslav Street in Varna’s Old Town. Explore the rooms in 3D, see the photos and choose where to book.",
+    "summary": "A private balcony, a double bedroom and space for four near the Black Sea."
+  },
+  "nav": {
+    "home": "Home",
+    "main": "Main navigation",
+    "language": "Language",
+    "open": "Open menu",
+    "close": "Close menu",
+    "book": "Book your stay",
+    "newTab": "Opens in a new tab",
+    "back": "Back to top"
+  },
+  "links": {
+    "overview": "Overview",
+    "gallery": "Gallery",
+    "tour": "3D Tour",
+    "amenities": "Amenities",
+    "location": "Location"
+  },
+  "hero": {
+    "overview": "Apartment overview",
+    "place": "Old Town, Varna, Bulgaria",
+    "guests": "4 guests",
+    "bedroom": "1 bedroom",
+    "bathroom": "1 bathroom",
+    "explore": "Explore in 3D",
+    "gallery": "View gallery"
+  },
+  "gallery": {
+    "heading": "Photo gallery",
+    "title": "Inside the *apartment",
+    "all": "All {count} photos",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "photo": "Photo",
+    "of": "of",
+    "featured": "Featured photos",
+    "show": "Show",
+    "view": "View photos",
+    "close": "Close"
+  },
+  "rooms": {
+    "all": "Full apartment",
+    "plan": "Floor plan",
+    "living": "Living room",
+    "bedroom": "Bedroom",
+    "kitchen": "Kitchen",
+    "bathroom": "Bathroom",
+    "balcony": "Balcony",
+    "entrance": "Entrance"
+  },
+  "tour": {
+    "eyebrow": "Interactive tour",
+    "title": "Explore *in 3D",
+    "viewpoint": "Choose a viewpoint",
+    "apartmentPhotos": "See apartment photos",
+    "roomPhotos": "See room photos",
+    "soon": "Coming soon",
+    "entrance": "Entrance",
+    "loading": "Loading the apartment…",
+    "fallback": "Showing room photos because 3D is unavailable in this browser.",
+    "unavailable": "Bedroom 2 and Balcony 2 are unavailable for current stays.",
+    "dimensions": "Dimensions are approximate."
+  },
+  "controls": {
+    "canvas": "3D apartment model. Drag or use arrow keys to rotate. Use plus and minus to zoom.",
+    "drag": "Drag to rotate",
+    "play": "Rotate automatically",
+    "pause": "Pause rotation",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "reset": "Reset view"
+  },
+  "booking": {
+    "title": "Book your *stay",
+    "description": "Choose a booking site to see available dates, prices and cancellation terms.",
+    "choose": "Choose a booking site"
+  },
+  "amenities": {
+    "title": "At home *in Varna",
+    "description": "The 60 m² apartment sleeps four. Take your morning coffee out onto the balcony or settle into the yellow armchair with a book."
+  },
+  "items": {
+    "wifi": {
+      "title": "Wi-Fi",
+      "detail": "Wireless internet"
+    },
+    "ac": {
+      "title": "Air conditioning",
+      "detail": "Living room and bedroom"
+    },
+    "beds": {
+      "title": "Two beds",
+      "detail": "Double bed and sofa bed"
+    },
+    "cooking": {
+      "title": "Equipped kitchen",
+      "detail": "Oven, fridge and dishwasher"
+    },
+    "coffee": {
+      "title": "Coffee and tea",
+      "detail": "Pod machine and kettle"
+    },
+    "shower": {
+      "title": "Walk-in shower",
+      "detail": "Towels and toiletries"
+    },
+    "laundry": {
+      "title": "Laundry",
+      "detail": "Washing machine and iron"
+    },
+    "tv": {
+      "title": "Smart TV",
+      "detail": "Netflix available"
+    },
+    "terrace": {
+      "title": "Private balcony",
+      "detail": "Views over the Old Town"
+    }
+  },
+  "location": {
+    "view": "View from the balcony",
+    "address": "37 Preslav Street, Varna",
+    "title": "Walk the *Old Town",
+    "description": "Start among the bakeries and cafés on Preslav Street. Walk to the Roman Baths, then follow the streets down to the Sea Garden and the Black Sea shore.",
+    "maps": "Open in Google Maps",
+    "arrival": "Before you arrive",
+    "stairs": "Second floor, stairs only",
+    "parking": "Paid Blue Zone street parking, no private space",
+    "rules": "No smoking, pets or parties",
+    "footer": "37 Preslav Street · Varna, Bulgaria"
+  },
+  "descriptions": {
+    "all": "From the entrance, turn left for the bedroom and balcony or follow the hall to the right for the kitchen and living room.",
+    "plan": "The bathroom is straight ahead from the entrance. The shaded second bedroom and its balcony are closed to guests.",
+    "living": "A sofa that opens into a second bed, a yellow reading chair and a guitar by the kitchen doorway.",
+    "bedroom": "A double bed, a mirrored wardrobe and a quiet reading nook beside the balcony.",
+    "kitchen": "Four teal chairs around the dining table, with the oven, dishwasher and coffee machine close at hand.",
+    "bathroom": "Light marble-effect tiles, a walk-in shower and a backlit mirror above the vanity.",
+    "balcony": "Step out from the bedroom for a view of leafy trees and the rooftops along Preslav Street.",
+    "entrance": "Leave your shoes by the bench in the L-shaped hall. The bathroom is ahead, and the bedroom door is on your left."
+  },
+  "photos": {
+    "5505": {
+      "title": "Kitchen",
+      "alt": "Oak dining table and teal chairs in the fitted kitchen"
+    },
+    "5508": {
+      "title": "Dining area",
+      "alt": "Dining space for four with a fridge, oven and dishwasher beyond"
+    },
+    "5520": {
+      "title": "Living and dining",
+      "alt": "The sofa and guitar beside the wide opening into the kitchen"
+    },
+    "5535": {
+      "title": "Shower",
+      "alt": "Handheld shower with a high window and large wall tiles"
+    },
+    "5538": {
+      "title": "Bathroom",
+      "alt": "Washbasin, vanity storage, illuminated mirror and toilet"
+    },
+    "5541": {
+      "title": "Bathroom",
+      "alt": "Walk-in shower and illuminated mirror in the marble-tiled bathroom"
+    },
+    "5544": {
+      "title": "Bedroom",
+      "alt": "Double bed with a blue throw beside the glazed balcony door"
+    },
+    "5553": {
+      "title": "Reading nook",
+      "alt": "A tucked-away chair and a side table beside the bedroom window"
+    },
+    "5556": {
+      "title": "Double bed",
+      "alt": "Blue cushions and a car print over the double bed"
+    },
+    "5559": {
+      "title": "Bedroom",
+      "alt": "The wardrobe, chest of drawers and reading nook opposite the bed"
+    },
+    "5562": {
+      "title": "Entrance hall",
+      "alt": "Wooden bench, coat hooks and storage beside the entrance"
+    },
+    "5568": {
+      "title": "Hallway",
+      "alt": "Hallway mirror and wood doors to the kitchen and bedroom"
+    },
+    "5571": {
+      "title": "Balcony view",
+      "alt": "Old Town rooftops and the tree-lined street seen from the balcony"
+    },
+    "5573": {
+      "title": "Private balcony",
+      "alt": "Narrow tiled balcony with a metal railing overlooking the trees"
+    },
+    "5575": {
+      "title": "Living room",
+      "alt": "Sunlight through the tall windows, with a tufted sofa and a yellow armchair"
+    },
+    "5578": {
+      "title": "Living room",
+      "alt": "Acoustic guitar, TV and herringbone parquet in the living room"
+    },
+    "5581": {
+      "title": "Sofa bed",
+      "alt": "The tufted sofa bed and reading chair beneath framed paintings"
+    },
+    "5585": {
+      "title": "Reading chair",
+      "alt": "Yellow wingback chair and floor lamp"
+    },
+    "5588": {
+      "title": "Guitar",
+      "alt": "Acoustic guitar in the living room"
+    },
+    "5592": {
+      "title": "Coffee corner",
+      "alt": "Pod coffee machine and kettle on the kitchen counter"
+    },
+    "5603": {
+      "title": "Laundry",
+      "alt": "Front-loading washing machine inside a kitchen cabinet"
+    },
+    "5609": {
+      "title": "Bedside",
+      "alt": "Black bedside lamp beside the double bed"
+    },
+    "5633": {
+      "title": "Preslav Street",
+      "alt": "Apartment building on tree-lined Preslav Street in Varna"
+    },
+    "5634": {
+      "title": "The neighbourhood",
+      "alt": "The street and local shops outside the apartment"
+    }
+  }
+}

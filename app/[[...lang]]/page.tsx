@@ -1,4 +1,6 @@
-import Experience from "./experience";
+import Experience from "../experience";
+import { dictionaries } from "../i18n/dictionaries";
+import { getLanguage, type Route } from "./route-language";
 
 const apartment = {
   "@context": "https://schema.org",
@@ -16,11 +18,12 @@ const apartment = {
   occupancy: { "@type": "QuantitativeValue", maxValue: 4 },
 };
 
-export default function Home() {
+export default async function Home({ params }: Route) {
+  const language = getLanguage(await params);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(apartment) }} />
-      <Experience />
+      <Experience language={language} messages={dictionaries[language]} />
     </>
   );
 }

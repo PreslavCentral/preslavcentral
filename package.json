@@ -4,12 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "check:translations": "node scripts/check-translations.mjs",
+    "prebuild": "npm run check:translations",
     "build": "next build",
+    "postbuild": "node scripts/check-language-routes.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "serve out"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/lora": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource-variable/newsreader": "^5.2.0",
     "lucide-react": "^0.562.0",
     "motion": "^12.23.0",

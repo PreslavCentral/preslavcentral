@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "area": "Stare Miasto w Warnie, Bułgaria",
+    "city": "Warna, Bułgaria",
+    "description": "Apartament z jedną sypialnią dla maksymalnie czterech osób przy ulicy Preslav na Starym Mieście w Warnie. Obejrzyj zdjęcia i spacer 3D, a następnie wybierz serwis rezerwacyjny.",
+    "summary": "Prywatny balkon, sypialnia z podwójnym łóżkiem i miejsce dla czterech osób blisko Morza Czarnego."
+  },
+  "nav": {
+    "home": "Strona główna",
+    "main": "Nawigacja główna",
+    "language": "Język",
+    "open": "Otwórz menu",
+    "close": "Zamknij menu",
+    "book": "Zarezerwuj",
+    "newTab": "Otwiera się w nowej karcie",
+    "back": "Wróć na górę"
+  },
+  "links": {
+    "overview": "Apartament",
+    "gallery": "Galeria",
+    "tour": "Spacer 3D",
+    "amenities": "Udogodnienia",
+    "location": "Lokalizacja"
+  },
+  "hero": {
+    "overview": "Informacje o apartamencie",
+    "place": "Stare Miasto, Warna, Bułgaria",
+    "guests": "4 gości",
+    "bedroom": "1 sypialnia",
+    "bathroom": "1 łazienka",
+    "explore": "Spacer 3D",
+    "gallery": "Galeria"
+  },
+  "gallery": {
+    "heading": "Galeria zdjęć",
+    "title": "Wnętrze *apartamentu",
+    "all": "Wszystkie zdjęcia ({count})",
+    "previous": "Poprzednie zdjęcie",
+    "next": "Następne zdjęcie",
+    "photo": "Zdjęcie",
+    "of": "z",
+    "featured": "Wybrane zdjęcia",
+    "show": "Pokaż",
+    "view": "Zobacz zdjęcia",
+    "close": "Zamknij"
+  },
+  "rooms": {
+    "all": "Cały apartament",
+    "plan": "Plan mieszkania",
+    "living": "Salon",
+    "bedroom": "Sypialnia",
+    "kitchen": "Kuchnia",
+    "bathroom": "Łazienka",
+    "balcony": "Balkon",
+    "entrance": "Przedpokój"
+  },
+  "tour": {
+    "eyebrow": "Wirtualny spacer",
+    "title": "Zobacz *w 3D",
+    "viewpoint": "Wybierz widok",
+    "apartmentPhotos": "Zdjęcia apartamentu",
+    "roomPhotos": "Zdjęcia pomieszczenia",
+    "soon": "Wkrótce",
+    "entrance": "Wejście",
+    "loading": "Wczytywanie apartamentu…",
+    "fallback": "Ta przeglądarka nie obsługuje widoku 3D. Możesz obejrzeć zdjęcia pomieszczeń.",
+    "unavailable": "Sypialnia 2 i balkon 2 są obecnie niedostępne dla gości.",
+    "dimensions": "Wymiary są orientacyjne."
+  },
+  "controls": {
+    "canvas": "Model 3D apartamentu. Obracaj, przeciągając model lub używając klawiszy strzałek. Przybliżaj i oddalaj klawiszami plus i minus.",
+    "drag": "Przeciągnij, aby obrócić",
+    "play": "Obracaj automatycznie",
+    "pause": "Wstrzymaj obracanie",
+    "zoomOut": "Oddal",
+    "zoomIn": "Przybliż",
+    "reset": "Przywróć widok"
+  },
+  "booking": {
+    "title": "Zarezerwuj *pobyt",
+    "description": "Wybierz serwis rezerwacyjny, aby sprawdzić dostępne terminy, ceny i warunki anulowania rezerwacji.",
+    "choose": "Wybierz serwis rezerwacyjny"
+  },
+  "amenities": {
+    "title": "Jak w domu *w Warnie",
+    "description": "Apartament o powierzchni 60 m² mieści cztery osoby. Wypij poranną kawę na balkonie albo usiądź z książką w żółtym fotelu."
+  },
+  "items": {
+    "wifi": {
+      "title": "Wi-Fi",
+      "detail": "Internet bezprzewodowy"
+    },
+    "ac": {
+      "title": "Klimatyzacja",
+      "detail": "W salonie i sypialni"
+    },
+    "beds": {
+      "title": "Miejsce dla czworga",
+      "detail": "Podwójne łóżko i rozkładana sofa"
+    },
+    "cooking": {
+      "title": "Wyposażona kuchnia",
+      "detail": "Piekarnik, lodówka i zmywarka"
+    },
+    "coffee": {
+      "title": "Kawa i herbata",
+      "detail": "Ekspres na kapsułki i czajnik"
+    },
+    "shower": {
+      "title": "Prysznic bez brodzika",
+      "detail": "Ręczniki i kosmetyki"
+    },
+    "laundry": {
+      "title": "Pranie",
+      "detail": "Pralka i żelazko"
+    },
+    "tv": {
+      "title": "Smart TV",
+      "detail": "Dostęp do serwisu Netflix"
+    },
+    "terrace": {
+      "title": "Prywatny balkon",
+      "detail": "Widok na Stare Miasto"
+    }
+  },
+  "location": {
+    "view": "Widok z balkonu",
+    "address": "ul. Preslav 37, Warna",
+    "title": "Spacer po *Starym Mieście",
+    "description": "Zacznij od piekarni i kawiarni przy ulicy Preslav. Dojdź do term rzymskich, a potem zejdź uliczkami do parku nadmorskiego i na brzeg Morza Czarnego.",
+    "maps": "Otwórz w Mapach Google",
+    "arrival": "Przed przyjazdem",
+    "stairs": "Drugie piętro, wejście tylko po schodach",
+    "parking": "Płatny parking przy ulicy w Niebieskiej Strefie, brak prywatnego miejsca",
+    "rules": "Zakaz palenia, pobytu ze zwierzętami i organizowania imprez",
+    "footer": "ul. Preslav 37 · Warna, Bułgaria"
+  },
+  "descriptions": {
+    "all": "Od wejścia skręć w lewo do sypialni i na balkon lub idź korytarzem w prawo do kuchni i salonu.",
+    "plan": "Łazienka jest naprzeciwko wejścia. Zakreskowana druga sypialnia i przylegający do niej balkon są zamknięte dla gości.",
+    "living": "Sofa rozkłada się do spania. Obok stoi żółty fotel do czytania, a przy wejściu do kuchni gitara.",
+    "bedroom": "Podwójne łóżko, szafa z lustrem i zaciszny kącik do czytania przy balkonie.",
+    "kitchen": "Przy stole stoją cztery turkusowe krzesła. Tuż obok są piekarnik, zmywarka i ekspres do kawy.",
+    "bathroom": "Jasne płytki imitujące marmur, prysznic bez brodzika i podświetlane lustro nad umywalką.",
+    "balcony": "Z sypialni wyjdź na balkon z widokiem na korony drzew i dachy domów przy ulicy Preslav.",
+    "entrance": "Zostaw buty przy ławce w przedpokoju w kształcie litery L. Na wprost jest łazienka, a po lewej drzwi do sypialni."
+  },
+  "photos": {
+    "5505": {
+      "title": "Kuchnia",
+      "alt": "Dębowy stół i turkusowe krzesła w kuchni z zabudową"
+    },
+    "5508": {
+      "title": "Jadalnia",
+      "alt": "Stół dla czterech osób, a za nim lodówka, piekarnik i zmywarka"
+    },
+    "5520": {
+      "title": "Salon i jadalnia",
+      "alt": "Sofa i gitara przy szerokim przejściu do kuchni"
+    },
+    "5535": {
+      "title": "Prysznic",
+      "alt": "Słuchawka prysznicowa, wysoko osadzone okno i duże płytki ścienne"
+    },
+    "5538": {
+      "title": "Łazienka",
+      "alt": "Umywalka z szafką, podświetlane lustro i toaleta"
+    },
+    "5541": {
+      "title": "Łazienka",
+      "alt": "Prysznic bez brodzika i podświetlane lustro w łazience z płytkami imitującymi marmur"
+    },
+    "5544": {
+      "title": "Sypialnia",
+      "alt": "Podwójne łóżko z niebieską narzutą przy przeszklonych drzwiach balkonowych"
+    },
+    "5553": {
+      "title": "Kącik do czytania",
+      "alt": "Fotel i stolik we wnęce przy oknie sypialni"
+    },
+    "5556": {
+      "title": "Podwójne łóżko",
+      "alt": "Niebieskie poduszki i grafika z samochodem nad podwójnym łóżkiem"
+    },
+    "5559": {
+      "title": "Sypialnia",
+      "alt": "Szafa, komoda i kącik do czytania naprzeciwko łóżka"
+    },
+    "5562": {
+      "title": "Przedpokój",
+      "alt": "Drewniana ławka, wieszaki i szafka przy wejściu"
+    },
+    "5568": {
+      "title": "Korytarz",
+      "alt": "Lustro w korytarzu i drewniane drzwi do kuchni i sypialni"
+    },
+    "5571": {
+      "title": "Widok z balkonu",
+      "alt": "Dachy Starego Miasta i wysadzana drzewami ulica widziane z balkonu"
+    },
+    "5573": {
+      "title": "Prywatny balkon",
+      "alt": "Wąski balkon z płytkami, metalową balustradą i widokiem na drzewa"
+    },
+    "5575": {
+      "title": "Salon",
+      "alt": "Słońce wpadające przez wysokie okna, pikowana sofa i żółty fotel"
+    },
+    "5578": {
+      "title": "Salon",
+      "alt": "Gitara akustyczna, telewizor i parkiet w jodełkę w salonie"
+    },
+    "5581": {
+      "title": "Rozkładana sofa",
+      "alt": "Pikowana sofa i fotel do czytania pod obrazami w ramach"
+    },
+    "5585": {
+      "title": "Fotel do czytania",
+      "alt": "Żółty fotel uszak i lampa stojąca"
+    },
+    "5588": {
+      "title": "Gitara",
+      "alt": "Gitara akustyczna w salonie"
+    },
+    "5592": {
+      "title": "Kącik kawowy",
+      "alt": "Ekspres na kapsułki i czajnik na kuchennym blacie"
+    },
+    "5603": {
+      "title": "Pranie",
+      "alt": "Pralka ładowana od przodu w szafce kuchennej"
+    },
+    "5609": {
+      "title": "Przy łóżku",
+      "alt": "Czarna lampka nocna przy podwójnym łóżku"
+    },
+    "5633": {
+      "title": "Ulica Preslav",
+      "alt": "Budynek przy wysadzanej drzewami ulicy Preslav w Warnie"
+    },
+    "5634": {
+      "title": "Okolica",
+      "alt": "Ulica i lokalne sklepy obok budynku"
+    }
+  }
+}

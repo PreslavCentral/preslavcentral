@@ -1,5 +1,5 @@
 .tour { background: #eef0eb; padding-block: clamp(44px, min(7vw, 7vh), 115px); }
-.tour-layout { display: grid; grid-template-columns: .82fr 1.6fr; gap: 5%; align-items: center; }
+.tour-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.6fr); gap: 5%; align-items: center; }
 .tour-copy .eyebrow { gap: 9px; }
 .tour-copy h2 { margin-bottom: 28px; }
 .room-choices { display: flex; flex-wrap: wrap; gap: 9px; }
@@ -44,7 +44,7 @@
 .model-tools { grid-area: 1 / 1; align-self: end; z-index: 2; margin: 0 22px 20px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
 .model-tools > span,.model-tools > div { display: flex; align-items: center; border-radius: 999px; background: #fffefaeb; pointer-events: auto; }
 .model-tools > span { gap: 8px; font-size: .875rem; padding: 10px 15px; }
-.model-tools > div { padding: 3px; }
+.model-tools > div { flex-shrink: 0; padding: 3px; }
 .model-tools button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 100%; }
 .model-tools button:hover { background: #e1e8de; }
 .model-tools button svg { height: 19px; width: 19px; }
@@ -76,8 +76,11 @@
   .model-tools > span { font-size: .8rem; padding: 9px; gap: 5px; }
   .room-choices { gap: 7px; }
   .room-choices button { font-size: .875rem; }
+  .model-pins .entrance-pin { transform: translate(-50%,6px); }
+  .model-tools > span { max-width: calc(100% - 155px); }
 }
 @media (max-width: 365px) {
   .model-tools > span svg,.model-pins .closed-pin svg { display: none; }
-  .model-tools > span { font-size: .75rem; white-space: nowrap; }
+  .model-tools > span { font-size: .75rem; }
+  .model-pins .entrance-pin { transform: translate(-59%,13px); }
 }

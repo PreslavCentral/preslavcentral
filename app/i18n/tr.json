@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "area": "Varna Eski Şehir, Bulgaristan",
+    "city": "Varna, Bulgaristan",
+    "description": "Varna’nın Eski Şehir bölgesinde, Preslav Caddesi’nde dört kişilik, tek yatak odalı daire. Fotoğraflara göz atın, daireyi 3D turla gezin ve rezervasyon sitenizi seçin.",
+    "summary": "Karadeniz’e yakın, özel balkonlu, çift kişilik yatak odası bulunan dört kişilik daire."
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "main": "Ana gezinti",
+    "language": "Dil",
+    "open": "Menüyü aç",
+    "close": "Menüyü kapat",
+    "book": "Rezervasyon",
+    "newTab": "Yeni sekmede açılır",
+    "back": "Başa dön"
+  },
+  "links": {
+    "overview": "Genel bakış",
+    "gallery": "Galeri",
+    "tour": "3D tur",
+    "amenities": "Olanaklar",
+    "location": "Konum"
+  },
+  "hero": {
+    "overview": "Daireye genel bakış",
+    "place": "Eski Şehir, Varna, Bulgaristan",
+    "guests": "4 misafir",
+    "bedroom": "1 yatak odası",
+    "bathroom": "1 banyo",
+    "explore": "3D tur",
+    "gallery": "Fotoğraflar"
+  },
+  "gallery": {
+    "heading": "Fotoğraf galerisi",
+    "title": "Dairenin *içinde",
+    "all": "Tüm fotoğraflar ({count})",
+    "previous": "Önceki fotoğraf",
+    "next": "Sonraki fotoğraf",
+    "photo": "Fotoğraf",
+    "of": "/",
+    "featured": "Öne çıkan fotoğraflar",
+    "show": "Göster",
+    "view": "Fotoğrafları gör",
+    "close": "Kapat"
+  },
+  "rooms": {
+    "all": "Tüm daire",
+    "plan": "Daire planı",
+    "living": "Salon",
+    "bedroom": "Yatak odası",
+    "kitchen": "Mutfak",
+    "bathroom": "Banyo",
+    "balcony": "Balkon",
+    "entrance": "Antre"
+  },
+  "tour": {
+    "eyebrow": "Etkileşimli tur",
+    "title": "Dairede *3D tur",
+    "viewpoint": "Bir görünüm seçin",
+    "apartmentPhotos": "Dairenin fotoğrafları",
+    "roomPhotos": "Odanın fotoğrafları",
+    "soon": "Yakında",
+    "entrance": "Giriş",
+    "loading": "Daire yükleniyor…",
+    "fallback": "Bu tarayıcı 3D görünümü desteklemediği için odaların fotoğraflarını görüyorsunuz.",
+    "unavailable": "İkinci yatak odası ve ikinci balkon şu anda misafirlerin kullanımına kapalıdır.",
+    "dimensions": "Ölçüler yaklaşık olarak verilmiştir."
+  },
+  "controls": {
+    "canvas": "Dairenin 3D modeli. Döndürmek için sürükleyin veya ok tuşlarını kullanın. Artı ve eksi tuşlarıyla yakınlaştırıp uzaklaştırın.",
+    "drag": "Döndürmek için sürükleyin",
+    "play": "Otomatik döndür",
+    "pause": "Döndürmeyi duraklat",
+    "zoomOut": "Uzaklaştır",
+    "zoomIn": "Yakınlaştır",
+    "reset": "Görünümü sıfırla"
+  },
+  "booking": {
+    "title": "Konaklamanızı *planlayın",
+    "description": "Müsait tarihleri, fiyatları ve iptal koşullarını görmek için bir rezervasyon sitesi seçin.",
+    "choose": "Rezervasyon sitesi seçin"
+  },
+  "amenities": {
+    "title": "Varna’da *evinizde gibi",
+    "description": "60 m² büyüklüğündeki dairede dört kişi konaklayabilir. Sabah kahvenizi balkonda yudumlayın ya da kitabınızla sarı koltuğa yerleşin."
+  },
+  "items": {
+    "wifi": {
+      "title": "Wi-Fi",
+      "detail": "Kablosuz internet"
+    },
+    "ac": {
+      "title": "Klima",
+      "detail": "Salonda ve yatak odasında"
+    },
+    "beds": {
+      "title": "İki yatak",
+      "detail": "Çift kişilik yatak ve açılır kanepe"
+    },
+    "cooking": {
+      "title": "Donanımlı mutfak",
+      "detail": "Fırın, buzdolabı ve bulaşık makinesi"
+    },
+    "coffee": {
+      "title": "Kahve ve çay",
+      "detail": "Kapsüllü kahve makinesi ve su ısıtıcısı"
+    },
+    "shower": {
+      "title": "Eşiksiz duş",
+      "detail": "Havlu ve banyo malzemeleri"
+    },
+    "laundry": {
+      "title": "Çamaşır",
+      "detail": "Çamaşır makinesi ve ütü"
+    },
+    "tv": {
+      "title": "Akıllı TV",
+      "detail": "Netflix erişimi"
+    },
+    "terrace": {
+      "title": "Özel balkon",
+      "detail": "Eski Şehir manzarası"
+    }
+  },
+  "location": {
+    "view": "Balkondan manzara",
+    "address": "Preslav Caddesi 37, Varna",
+    "title": "Eski Şehir’de *yürüyüş",
+    "description": "Gezinize Preslav Caddesi’ndeki fırın ve kafelerin arasından başlayın. Roma Hamamları’na yürüyün, ardından ara sokaklardan Deniz Bahçesi’ne ve Karadeniz kıyısına inin.",
+    "maps": "Google Haritalar’da aç",
+    "arrival": "Gelmeden önce",
+    "stairs": "İkinci kat, yalnızca merdivenle erişim",
+    "parking": "Mavi Bölge’de ücretli sokak parkı, özel park yeri yok",
+    "rules": "Sigara içmek, evcil hayvan getirmek ve parti düzenlemek yasaktır",
+    "footer": "Preslav Caddesi 37 · Varna, Bulgaristan"
+  },
+  "descriptions": {
+    "all": "Girişten sola dönerek yatak odasına ve balkona, koridoru sağa doğru takip ederek mutfağa ve salona ulaşabilirsiniz.",
+    "plan": "Banyo girişin tam karşısındadır. Planda taralı görünen ikinci yatak odası ve balkonu misafirlerin kullanımına kapalıdır.",
+    "living": "Kanepe açıldığında ikinci bir yatağa dönüşür. Yanında sarı bir okuma koltuğu, mutfak girişinde ise bir gitar var.",
+    "bedroom": "Çift kişilik yatak, aynalı gardırop ve balkonun yanında sessiz bir okuma köşesi.",
+    "kitchen": "Yemek masasının etrafında dört turkuaz sandalye var. Fırın, bulaşık makinesi ve kahve makinesi hemen yanınızda.",
+    "bathroom": "Açık renkli mermer görünümlü fayanslar, eşiksiz duş ve lavabonun üzerinde arkadan aydınlatmalı ayna.",
+    "balcony": "Yatak odasından balkona çıkıp Preslav Caddesi’ndeki yemyeşil ağaçların ve çatıların manzarasını seyredin.",
+    "entrance": "Ayakkabılarınızı L şeklindeki antrede bankın yanına bırakın. Banyo karşınızda, yatak odasının kapısı solda."
+  },
+  "photos": {
+    "5505": {
+      "title": "Mutfak",
+      "alt": "Donanımlı mutfakta meşe yemek masası ve turkuaz sandalyeler"
+    },
+    "5508": {
+      "title": "Yemek alanı",
+      "alt": "Dört kişilik masa, arkasında buzdolabı, fırın ve bulaşık makinesi"
+    },
+    "5520": {
+      "title": "Salon ve yemek alanı",
+      "alt": "Mutfağa açılan geniş geçidin yanında kanepe ve gitar"
+    },
+    "5535": {
+      "title": "Duş",
+      "alt": "El duşu, yüksek pencere ve geniş duvar fayansları"
+    },
+    "5538": {
+      "title": "Banyo",
+      "alt": "Dolaplı lavabo, aydınlatmalı ayna ve klozet"
+    },
+    "5541": {
+      "title": "Banyo",
+      "alt": "Mermer görünümlü fayanslarla kaplı banyoda eşiksiz duş ve aydınlatmalı ayna"
+    },
+    "5544": {
+      "title": "Yatak odası",
+      "alt": "Cam balkon kapısının yanında mavi örtülü çift kişilik yatak"
+    },
+    "5553": {
+      "title": "Okuma köşesi",
+      "alt": "Yatak odası penceresinin yanındaki köşede koltuk ve sehpa"
+    },
+    "5556": {
+      "title": "Çift kişilik yatak",
+      "alt": "Mavi yastıklar ve çift kişilik yatağın üzerinde otomobil posteri"
+    },
+    "5559": {
+      "title": "Yatak odası",
+      "alt": "Yatağın karşısında gardırop, şifonyer ve okuma köşesi"
+    },
+    "5562": {
+      "title": "Antre",
+      "alt": "Girişte ahşap bank, askılar ve dolap"
+    },
+    "5568": {
+      "title": "Koridor",
+      "alt": "Koridorda ayna, mutfağa ve yatak odasına açılan ahşap kapılar"
+    },
+    "5571": {
+      "title": "Balkon manzarası",
+      "alt": "Balkondan görünen Eski Şehir çatıları ve ağaçlı cadde"
+    },
+    "5573": {
+      "title": "Özel balkon",
+      "alt": "Ağaçlara bakan, metal korkuluklu, zemini fayans kaplı dar balkon"
+    },
+    "5575": {
+      "title": "Salon",
+      "alt": "Yüksek pencerelerden süzülen güneş ışığı, kapitoneli kanepe ve sarı koltuk"
+    },
+    "5578": {
+      "title": "Salon",
+      "alt": "Salonda akustik gitar, televizyon ve balıksırtı parke"
+    },
+    "5581": {
+      "title": "Açılır kanepe",
+      "alt": "Çerçeveli tabloların altında kapitoneli kanepe ve okuma koltuğu"
+    },
+    "5585": {
+      "title": "Okuma koltuğu",
+      "alt": "Sarı berjer ve lambader"
+    },
+    "5588": {
+      "title": "Gitar",
+      "alt": "Salonda akustik gitar"
+    },
+    "5592": {
+      "title": "Kahve köşesi",
+      "alt": "Mutfak tezgâhında kapsüllü kahve makinesi ve su ısıtıcısı"
+    },
+    "5603": {
+      "title": "Çamaşır",
+      "alt": "Mutfak dolabının içinde önden yüklemeli çamaşır makinesi"
+    },
+    "5609": {
+      "title": "Yatak başı",
+      "alt": "Çift kişilik yatağın yanında siyah başucu lambası"
+    },
+    "5633": {
+      "title": "Preslav Caddesi",
+      "alt": "Varna’da ağaçlarla çevrili Preslav Caddesi’ndeki apartman"
+    },
+    "5634": {
+      "title": "Çevre",
+      "alt": "Dairenin önündeki cadde ve yerel dükkânlar"
+    }
+  }
+}

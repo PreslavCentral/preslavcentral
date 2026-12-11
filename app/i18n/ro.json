@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "area": "Centrul vechi al Varnei, Bulgaria",
+    "city": "Varna, Bulgaria",
+    "description": "Apartament cu un dormitor pentru până la patru oaspeți, pe strada Preslav din centrul vechi al Varnei. Descoperă camerele în 3D, vezi fotografiile și alege unde să rezervi.",
+    "summary": "Balcon privat, dormitor cu pat dublu și loc pentru patru persoane aproape de Marea Neagră."
+  },
+  "nav": {
+    "home": "Acasă",
+    "main": "Navigare principală",
+    "language": "Limbă",
+    "open": "Deschide meniul",
+    "close": "Închide meniul",
+    "book": "Rezervă acum",
+    "newTab": "Se deschide într-o filă nouă",
+    "back": "Înapoi sus"
+  },
+  "links": {
+    "overview": "Prezentare",
+    "gallery": "Galerie",
+    "tour": "Tur 3D",
+    "amenities": "Facilități",
+    "location": "Localizare"
+  },
+  "hero": {
+    "overview": "Prezentarea apartamentului",
+    "place": "Centrul vechi, Varna, Bulgaria",
+    "guests": "4 oaspeți",
+    "bedroom": "1 dormitor",
+    "bathroom": "1 baie",
+    "explore": "Tur 3D",
+    "gallery": "Vezi galeria"
+  },
+  "gallery": {
+    "heading": "Galerie foto",
+    "title": "În interiorul *apartamentului",
+    "all": "Toate cele {count} de fotografii",
+    "previous": "Fotografia anterioară",
+    "next": "Fotografia următoare",
+    "photo": "Fotografia",
+    "of": "din",
+    "featured": "Fotografii selectate",
+    "show": "Arată",
+    "view": "Vezi fotografiile",
+    "close": "Închide"
+  },
+  "rooms": {
+    "all": "Tot apartamentul",
+    "plan": "Planul locuinței",
+    "living": "Sufragerie",
+    "bedroom": "Dormitor",
+    "kitchen": "Bucătărie",
+    "bathroom": "Baie",
+    "balcony": "Balcon",
+    "entrance": "Hol"
+  },
+  "tour": {
+    "eyebrow": "Tur interactiv",
+    "title": "Explorează *în 3D",
+    "viewpoint": "Alege un unghi de vizualizare",
+    "apartmentPhotos": "Vezi fotografiile apartamentului",
+    "roomPhotos": "Vezi fotografiile camerei",
+    "soon": "În curând",
+    "entrance": "Intrare",
+    "loading": "Se încarcă apartamentul…",
+    "fallback": "Acest browser nu permite vizualizarea în 3D. Poți vedea fotografiile camerelor.",
+    "unavailable": "Dormitorul 2 și balconul 2 nu sunt disponibile momentan pentru oaspeți.",
+    "dimensions": "Dimensiunile sunt aproximative."
+  },
+  "controls": {
+    "canvas": "Model 3D al apartamentului. Trage pentru a roti sau folosește tastele săgeți. Mărește și micșorează cu tastele plus și minus.",
+    "drag": "Trage pentru a roti",
+    "play": "Rotire automată",
+    "pause": "Oprește rotirea",
+    "zoomOut": "Micșorează",
+    "zoomIn": "Mărește",
+    "reset": "Revino la vederea inițială"
+  },
+  "booking": {
+    "title": "Rezervă-ți *sejurul",
+    "description": "Alege o platformă de rezervări pentru a verifica disponibilitatea, prețurile și condițiile de anulare.",
+    "choose": "Alege o platformă de rezervări"
+  },
+  "amenities": {
+    "title": "Ca acasă *în Varna",
+    "description": "Apartamentul de 60 m² poate găzdui până la patru persoane. Savurează cafeaua de dimineață pe balcon sau așază-te cu o carte în fotoliul galben."
+  },
+  "items": {
+    "wifi": {
+      "title": "Wi-Fi",
+      "detail": "Internet wireless"
+    },
+    "ac": {
+      "title": "Aer condiționat",
+      "detail": "În sufragerie și în dormitor"
+    },
+    "beds": {
+      "title": "Două paturi",
+      "detail": "Pat dublu și canapea extensibilă"
+    },
+    "cooking": {
+      "title": "Bucătărie utilată",
+      "detail": "Cuptor, frigider și mașină de spălat vase"
+    },
+    "coffee": {
+      "title": "Cafea și ceai",
+      "detail": "Espressor cu capsule și fierbător"
+    },
+    "shower": {
+      "title": "Duș fără prag",
+      "detail": "Prosoape și articole de toaletă"
+    },
+    "laundry": {
+      "title": "Spălătorie",
+      "detail": "Mașină de spălat rufe și fier de călcat"
+    },
+    "tv": {
+      "title": "Smart TV",
+      "detail": "Netflix disponibil"
+    },
+    "terrace": {
+      "title": "Balcon privat",
+      "detail": "Vedere spre centrul vechi"
+    }
+  },
+  "location": {
+    "view": "Vedere de pe balcon",
+    "address": "Strada Preslav 37, Varna",
+    "title": "La pas prin *centrul vechi",
+    "description": "Începe plimbarea printre brutăriile și cafenelele de pe strada Preslav. Mergi până la Termele Romane, apoi coboară pe străduțe spre Grădina Mării și țărmul Mării Negre.",
+    "maps": "Deschide în Google Maps",
+    "arrival": "Înainte de sosire",
+    "stairs": "Etajul al doilea, acces doar pe scări",
+    "parking": "Parcare stradală cu plată în Zona Albastră, fără loc privat",
+    "rules": "Fumatul, animalele de companie și petrecerile sunt interzise",
+    "footer": "Strada Preslav 37 · Varna, Bulgaria"
+  },
+  "descriptions": {
+    "all": "De la intrare, mergi la stânga spre dormitor și balcon sau urmează holul spre dreapta pentru a ajunge în bucătărie și sufragerie.",
+    "plan": "Baia este chiar în fața intrării. Al doilea dormitor și balconul său, marcate prin hașuri, sunt închise pentru oaspeți.",
+    "living": "Canapeaua devine al doilea pat. Alături se află un fotoliu galben pentru citit, iar lângă intrarea în bucătărie, o chitară.",
+    "bedroom": "Un pat dublu, un dulap cu oglindă și un colț liniștit pentru citit lângă balcon.",
+    "kitchen": "În jurul mesei sunt patru scaune turcoaz. Ai la îndemână cuptorul, mașina de spălat vase și aparatul de cafea.",
+    "bathroom": "Plăci deschise la culoare cu aspect de marmură, duș fără prag și oglindă iluminată deasupra lavoarului.",
+    "balcony": "Ieși din dormitor pe balcon pentru a admira copacii înfrunziți și acoperișurile de pe strada Preslav.",
+    "entrance": "Lasă pantofii lângă banca din holul în formă de L. Baia este în față, iar ușa dormitorului se află în stânga."
+  },
+  "photos": {
+    "5505": {
+      "title": "Bucătărie",
+      "alt": "Masă din stejar și scaune turcoaz în bucătăria utilată"
+    },
+    "5508": {
+      "title": "Loc de luat masa",
+      "alt": "Masă pentru patru persoane, cu frigider, cuptor și mașină de spălat vase în spate"
+    },
+    "5520": {
+      "title": "Sufragerie și loc de luat masa",
+      "alt": "Canapea și chitară lângă deschiderea largă spre bucătărie"
+    },
+    "5535": {
+      "title": "Duș",
+      "alt": "Duș de mână, fereastră amplasată sus și plăci mari de faianță"
+    },
+    "5538": {
+      "title": "Baie",
+      "alt": "Lavoar cu dulap, oglindă iluminată și toaletă"
+    },
+    "5541": {
+      "title": "Baie",
+      "alt": "Duș fără prag și oglindă iluminată în baia cu plăci cu aspect de marmură"
+    },
+    "5544": {
+      "title": "Dormitor",
+      "alt": "Pat dublu cu cuvertură albastră lângă ușa de sticlă a balconului"
+    },
+    "5553": {
+      "title": "Colț pentru citit",
+      "alt": "Fotoliu și măsuță într-un colț lângă fereastra dormitorului"
+    },
+    "5556": {
+      "title": "Pat dublu",
+      "alt": "Perne albastre și un tablou cu o mașină deasupra patului dublu"
+    },
+    "5559": {
+      "title": "Dormitor",
+      "alt": "Dulap, comodă și colț pentru citit în fața patului"
+    },
+    "5562": {
+      "title": "Hol de intrare",
+      "alt": "Bancă din lemn, cuier și dulap lângă intrare"
+    },
+    "5568": {
+      "title": "Hol",
+      "alt": "Oglindă pe hol și uși din lemn spre bucătărie și dormitor"
+    },
+    "5571": {
+      "title": "Vedere de pe balcon",
+      "alt": "Acoperișurile centrului vechi și strada mărginită de copaci, văzute de pe balcon"
+    },
+    "5573": {
+      "title": "Balcon privat",
+      "alt": "Balcon îngust cu gresie, balustradă metalică și vedere spre copaci"
+    },
+    "5575": {
+      "title": "Sufragerie",
+      "alt": "Lumina soarelui prin ferestrele înalte, canapea capitonată și fotoliu galben"
+    },
+    "5578": {
+      "title": "Sufragerie",
+      "alt": "Chitară acustică, televizor și parchet în spic în sufragerie"
+    },
+    "5581": {
+      "title": "Canapea extensibilă",
+      "alt": "Canapea capitonată și fotoliu pentru citit sub tablouri înrămate"
+    },
+    "5585": {
+      "title": "Fotoliu pentru citit",
+      "alt": "Fotoliu galben cu spătar înalt și lampadar"
+    },
+    "5588": {
+      "title": "Chitară",
+      "alt": "Chitară acustică în sufragerie"
+    },
+    "5592": {
+      "title": "Colțul de cafea",
+      "alt": "Espressor cu capsule și fierbător pe blatul bucătăriei"
+    },
+    "5603": {
+      "title": "Spălătorie",
+      "alt": "Mașină de spălat rufe cu încărcare frontală într-un dulap din bucătărie"
+    },
+    "5609": {
+      "title": "Lângă pat",
+      "alt": "Veioză neagră lângă patul dublu"
+    },
+    "5633": {
+      "title": "Strada Preslav",
+      "alt": "Clădirea apartamentului pe strada Preslav din Varna, mărginită de copaci"
+    },
+    "5634": {
+      "title": "Împrejurimi",
+      "alt": "Strada și magazinele din apropierea apartamentului"
+    }
+  }
+}

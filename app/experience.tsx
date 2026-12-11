@@ -9,30 +9,21 @@ import {
 import { directions, getPhoto, providers, type Photo } from "./apartment";
 import { Gallery, Hero, Lightbox, Modal, Picture } from "./media";
 import Tour from "./tour";
+import LanguageMenu from "./language-menu";
+import type { Language } from "./i18n/languages";
+import { Heading, MessagesProvider, useMessages, type Messages } from "./i18n/messages";
 
-const links = [
-  ["overview", "Overview"],
-  ["gallery", "Gallery"],
-  ["tour", "3D Tour"],
-  ["amenities", "Amenities"],
-  ["location", "Location"],
-];
-
+const sections = ["overview", "gallery", "tour", "amenities", "location"] as const;
 const amenities = [
-  [Wifi, "Wi-Fi", "Wireless internet"],
-  [Snowflake, "Air conditioning", "Living room and bedroom"],
-  [Sofa, "Two beds", "Double bed and sofa bed"],
-  [CookingPot, "Equipped kitchen", "Oven, fridge and dishwasher"],
-  [Coffee, "Coffee and tea", "Pod machine and kettle"],
-  [ShowerHead, "Walk-in shower", "Towels and toiletries"],
-  [WashingMachine, "Laundry", "Washing machine and iron"],
-  [Tv, "Smart TV", "Netflix available"],
-  [DoorOpen, "Private balcony", "Views over the Old Town"],
+  [Wifi, "wifi"], [Snowflake, "ac"], [Sofa, "beds"], [CookingPot, "cooking"],
+  [Coffee, "coffee"], [ShowerHead, "shower"], [WashingMachine, "laundry"],
+  [Tv, "tv"], [DoorOpen, "terrace"],
 ] as const;
 
 function Brand() {
+  const { nav } = useMessages();
   return (
-    <a href="#overview" className="brand" aria-label="Preslav Central Apartment home">
+    <a href="#overview" className="brand" aria-label={`Preslav Central Apartment · ${nav.home}`}>
       <svg aria-hidden="true" viewBox="0 0 46 54" fill="none" stroke="currentColor" strokeWidth="1.6"
         strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 46V23a20 20 0 0 1 40 0v23M7.5 40V23a15.5 15.5 0 0 1 31 0v17" />
@@ -44,17 +35,18 @@ function Brand() {
   );
 }
 
-function Header({ book }: { book: () => void }) {
+function Header({ book, language }: { book: () => void; language: Language }) {
+  const { nav, links } = useMessages();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("overview");
   const [solid, setSolid] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const sections = links.map(([id]) => document.getElementById(id)!);
+    const elements = sections.map(id => document.getElementById(id)!);
     function update() {
       setSolid(window.scrollY > 55);
-      const current = sections.filter(section => section.getBoundingClientRect().top < window.innerHeight * .38);
+      const current = elements.filter(section => section.getBoundingClientRect().top < window.innerHeight * .38);
       setActive(current.at(-1)?.id || "overview");
     }
     function escape(event: KeyboardEvent) {
@@ -80,36 +72,38 @@ function Header({ book }: { book: () => void }) {
         if ((e.target as Element).closest("a")) setOpen(false);
       }}>
         <Brand />
-        <nav id="nav" className={open ? "open" : ""} aria-label="Main">
-          {links.map(([id, label]) => (
+        <nav id="nav" className={open ? "open" : ""} aria-label={nav.main}>
+          {sections.map(id => (
             <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
-              {label}
+              {links[id]}
               {active === id && <motion.span layoutId="active-section" transition={{ duration: .35 }} />}
             </a>
           ))}
         </nav>
         <div className="nav-actions">
+          <LanguageMenu language={language} section={active} closeNav={() => setOpen(false)} />
           <button className="pill light book" onClick={() => { setOpen(false); book(); }}>
-            <CalendarDays />Book your stay
+            <CalendarDays /><span>{nav.book}</span>
           </button>
           <button className="menu" ref={menu} aria-controls="nav" aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+            aria-label={open ? nav.close : nav.open} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>
         </div>
       </div>
-      {open && <button className="scrim" tabIndex={-1} aria-label="Dismiss menu" onClick={() => setOpen(false)} />}
+      {open && <button className="scrim" tabIndex={-1} aria-label={nav.close} onClick={() => setOpen(false)} />}
     </header>
   );
 }
 
 function BookingLinks() {
+  const { nav } = useMessages();
   return (
     <div className="providers">
       {providers.map((provider) => (
         <a key={provider.name} href={provider.url} target="_blank" rel="noopener noreferrer">
           <span>{provider.name}</span>
-          <span className="sr-only"> opens in a new tab</span>
+          <span className="sr-only"> {nav.newTab}</span>
           <ExternalLink size={19} />
         </a>
       ))}
@@ -118,29 +112,31 @@ function BookingLinks() {
 }
 
 function BookingContent() {
+  const { booking } = useMessages();
   return (
     <>
       <p className="eyebrow">Preslav Central Apartment</p>
-      <h2>Book your <em>stay</em></h2>
-      <p className="prose">Choose a booking site to see available dates, prices and cancellation terms.</p>
+      <Heading text={booking.title} />
+      <p className="prose">{booking.description}</p>
       <BookingLinks />
     </>
   );
 }
 
 function Amenities() {
+  const { links, amenities: intro, items } = useMessages();
   return (
     <section id="amenities" className="section wrap amenities">
       <div>
-        <p className="eyebrow">Amenities</p>
-        <h2>At home <em>in Varna</em></h2>
-        <p className="prose">The 60 m² apartment sleeps four. Take your morning coffee out onto the balcony or settle into the yellow armchair with a book.</p>
+        <p className="eyebrow">{links.amenities}</p>
+        <Heading text={intro.title} />
+        <p className="prose">{intro.description}</p>
       </div>
       <ul className="amenity-grid">
-        {amenities.map(([Icon, title, detail]) => (
-          <li key={title}>
+        {amenities.map(([Icon, key]) => (
+          <li key={key}>
             <Icon aria-hidden="true" />
-            <div><h3>{title}</h3><p>{detail}</p></div>
+            <div><h3>{items[key].title}</h3><p>{items[key].detail}</p></div>
           </li>
         ))}
       </ul>
@@ -149,36 +145,46 @@ function Amenities() {
 }
 
 function Location() {
+  const { location } = useMessages();
   return (
     <section id="location" className="wrap location">
       <div className="location-view">
         <Picture photo={getPhoto(5571)} sizes="(max-width: 800px) 95vw, 48vw" />
-        <span>View from the balcony</span>
+        <span>{location.view}</span>
       </div>
       <div className="location-copy">
-        <p className="eyebrow"><MapPin size={17} />37 Preslav Street, Varna</p>
-        <h2>Walk the <em>Old Town</em></h2>
-        <p className="prose">Start among the bakeries and cafés on Preslav Street. Walk to the Roman Baths, then follow the streets down to the Sea Garden and the Black Sea shore.</p>
+        <p className="eyebrow"><MapPin size={17} />{location.address}</p>
+        <Heading text={location.title} />
+        <p className="prose">{location.description}</p>
         <a className="pill outline" href={directions} target="_blank" rel="noopener noreferrer">
-          Open in Google Maps <ExternalLink />
+          {location.maps} <ExternalLink />
         </a>
         <div className="notes">
-          <h3>Before you arrive</h3>
-          <p><Check />Second floor, stairs only</p>
-          <p><Check />Paid Blue Zone street parking, no private space</p>
-          <p><Check />No smoking, pets or parties</p>
+          <h3>{location.arrival}</h3>
+          <p><Check />{location.stairs}</p>
+          <p><Check />{location.parking}</p>
+          <p><Check />{location.rules}</p>
         </div>
       </div>
     </section>
   );
 }
 
-export default function Experience() {
+export default function Experience({ language, messages }: { language: Language; messages: Messages }) {
+  return (
+    <MessagesProvider value={messages}>
+      <Apartment language={language} />
+    </MessagesProvider>
+  );
+}
+
+function Apartment({ language }: { language: Language }) {
+  const { booking, location, nav } = useMessages();
   const [modal, setModal] = useState<Photo | "book" | null>(null);
   const close = () => setModal(null);
   return (
     <MotionConfig reducedMotion="user">
-      <Header book={() => setModal("book")} />
+      <Header language={language} book={() => setModal("book")} />
       <main>
         <Hero open={setModal} />
         <Gallery open={setModal} />
@@ -192,12 +198,12 @@ export default function Experience() {
       <footer>
         <div className="wrap">
           <Brand />
-          <span>37 Preslav Street · Varna, Bulgaria</span>
-          <a className="back" href="#overview">Back to top <ChevronUp size={18} /></a>
+          <span>{location.footer}</span>
+          <a className="back" href="#overview">{nav.back} <ChevronUp size={18} /></a>
         </div>
       </footer>
       {modal === "book" ? (
-        <Modal className="booking-modal" label="Choose a booking site" close={close}>
+        <Modal className="booking-modal" label={booking.choose} close={close}>
           <div><BookingContent /></div>
         </Modal>
       ) : modal && <Lightbox start={modal} close={close} />}

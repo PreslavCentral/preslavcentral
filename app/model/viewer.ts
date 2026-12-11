@@ -29,12 +29,12 @@ const shots: Record<View, Shot> = {
 const limit = THREE.MathUtils.clamp;
 const angle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
-export function createViewer(host: HTMLDivElement, onStop: () => void, onLoss: () => void, onReset: () => void): TourController {
+export function createViewer(host: HTMLDivElement, label: string, onStop: () => void, onLoss: () => void, onReset: () => void): TourController {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "img");
-  canvas.setAttribute("aria-label", "3D apartment model. Drag or use arrow keys to rotate. Use plus and minus to zoom.");
+  canvas.setAttribute("aria-label", label);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;

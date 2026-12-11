@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "area": "Altstadt von Warna, Bulgarien",
+    "city": "Warna, Bulgarien",
+    "description": "Ferienwohnung mit einem Schlafzimmer für bis zu vier Gäste in der Preslav-Straße in Warnas Altstadt. Entdecken Sie die Räume in 3D, schauen Sie sich die Fotos an und wählen Sie Ihr Buchungsportal.",
+    "summary": "Ein eigener Balkon, ein Schlafzimmer mit Doppelbett und Platz für vier in der Nähe des Schwarzen Meeres."
+  },
+  "nav": {
+    "home": "Startseite",
+    "main": "Hauptnavigation",
+    "language": "Sprache",
+    "open": "Menü öffnen",
+    "close": "Menü schließen",
+    "book": "Jetzt buchen",
+    "newTab": "Öffnet sich in einem neuen Tab",
+    "back": "Nach oben"
+  },
+  "links": {
+    "overview": "Überblick",
+    "gallery": "Galerie",
+    "tour": "3D-Rundgang",
+    "amenities": "Ausstattung",
+    "location": "Lage"
+  },
+  "hero": {
+    "overview": "Die Wohnung im Überblick",
+    "place": "Altstadt, Warna, Bulgarien",
+    "guests": "4 Gäste",
+    "bedroom": "1 Schlafzimmer",
+    "bathroom": "1 Bad",
+    "explore": "3D-Rundgang",
+    "gallery": "Zur Galerie"
+  },
+  "gallery": {
+    "heading": "Fotogalerie",
+    "title": "Blick in die *Wohnung",
+    "all": "Alle {count} Fotos",
+    "previous": "Vorheriges Foto",
+    "next": "Nächstes Foto",
+    "photo": "Foto",
+    "of": "von",
+    "featured": "Ausgewählte Fotos",
+    "show": "Anzeigen",
+    "view": "Fotos ansehen",
+    "close": "Schließen"
+  },
+  "rooms": {
+    "all": "Ganze Wohnung",
+    "plan": "Grundriss",
+    "living": "Wohnzimmer",
+    "bedroom": "Schlafzimmer",
+    "kitchen": "Küche",
+    "bathroom": "Bad",
+    "balcony": "Balkon",
+    "entrance": "Flur"
+  },
+  "tour": {
+    "eyebrow": "Interaktiver Rundgang",
+    "title": "Rundgang *in 3D",
+    "viewpoint": "Ansicht wählen",
+    "apartmentPhotos": "Fotos der Wohnung",
+    "roomPhotos": "Fotos zum Raum",
+    "soon": "Demnächst",
+    "entrance": "Eingang",
+    "loading": "Wohnung wird geladen…",
+    "fallback": "Dieser Browser unterstützt die 3D-Ansicht nicht. Hier sehen Sie Fotos der Räume.",
+    "unavailable": "Schlafzimmer 2 und Balkon 2 stehen Gästen derzeit nicht zur Verfügung.",
+    "dimensions": "Die Maße sind Näherungswerte."
+  },
+  "controls": {
+    "canvas": "3D-Modell der Wohnung. Zum Drehen ziehen oder die Pfeiltasten verwenden. Mit Plus und Minus zoomen.",
+    "drag": "Zum Drehen ziehen",
+    "play": "Automatisch drehen",
+    "pause": "Drehung anhalten",
+    "zoomOut": "Verkleinern",
+    "zoomIn": "Vergrößern",
+    "reset": "Ansicht zurücksetzen"
+  },
+  "booking": {
+    "title": "Ihren Aufenthalt *buchen",
+    "description": "Wählen Sie ein Buchungsportal, um freie Termine, Preise und Stornierungsbedingungen einzusehen.",
+    "choose": "Buchungsportal wählen"
+  },
+  "amenities": {
+    "title": "Zu Hause *in Warna",
+    "description": "Die 60 m² große Wohnung bietet Platz für vier Personen. Genießen Sie Ihren Morgenkaffee auf dem Balkon oder machen Sie es sich mit einem Buch im gelben Sessel gemütlich."
+  },
+  "items": {
+    "wifi": {
+      "title": "WLAN",
+      "detail": "Drahtloser Internetzugang"
+    },
+    "ac": {
+      "title": "Klimaanlage",
+      "detail": "Im Wohn- und Schlafzimmer"
+    },
+    "beds": {
+      "title": "Zwei Betten",
+      "detail": "Doppelbett und Schlafsofa"
+    },
+    "cooking": {
+      "title": "Küchenausstattung",
+      "detail": "Backofen, Kühlschrank und Geschirrspüler"
+    },
+    "coffee": {
+      "title": "Kaffee und Tee",
+      "detail": "Kapselmaschine und Wasserkocher"
+    },
+    "shower": {
+      "title": "Bodengleiche Dusche",
+      "detail": "Handtücher und Pflegeprodukte"
+    },
+    "laundry": {
+      "title": "Wäsche",
+      "detail": "Waschmaschine und Bügeleisen"
+    },
+    "tv": {
+      "title": "Smart-TV",
+      "detail": "Netflix verfügbar"
+    },
+    "terrace": {
+      "title": "Eigener Balkon",
+      "detail": "Blick über die Altstadt"
+    }
+  },
+  "location": {
+    "view": "Blick vom Balkon",
+    "address": "Preslav-Straße 37, Warna",
+    "title": "Zu Fuß durch die *Altstadt",
+    "description": "Beginnen Sie bei den Bäckereien und Cafés in der Preslav-Straße. Spazieren Sie zu den römischen Thermen und weiter durch die Gassen zum Meeresgarten und ans Schwarze Meer.",
+    "maps": "In Google Maps öffnen",
+    "arrival": "Vor Ihrer Anreise",
+    "stairs": "Zweite Etage, nur über Treppen erreichbar",
+    "parking": "Gebührenpflichtige Parkplätze in der Blauen Zone, kein eigener Stellplatz",
+    "rules": "Rauchen, Haustiere und Partys sind nicht gestattet",
+    "footer": "Preslav-Straße 37 · Warna, Bulgarien"
+  },
+  "descriptions": {
+    "all": "Vom Eingang geht es links ins Schlafzimmer und auf den Balkon. Rechts führt der Flur zur Küche und ins Wohnzimmer.",
+    "plan": "Das Bad liegt direkt gegenüber dem Eingang. Das schraffierte zweite Schlafzimmer und der dazugehörige Balkon sind für Gäste geschlossen.",
+    "living": "Das Sofa lässt sich in ein zweites Bett verwandeln. Daneben steht ein gelber Lesesessel, am Durchgang zur Küche eine Gitarre.",
+    "bedroom": "Ein Doppelbett, ein Spiegelschrank und eine ruhige Leseecke am Balkon.",
+    "kitchen": "Vier blaugrüne Stühle stehen am Esstisch. Backofen, Geschirrspüler und Kaffeemaschine sind nur wenige Schritte entfernt.",
+    "bathroom": "Helle Fliesen in Marmoroptik, eine bodengleiche Dusche und ein hinterleuchteter Spiegel über dem Waschtisch.",
+    "balcony": "Vom Schlafzimmer gelangen Sie auf den Balkon mit Blick auf die grünen Baumkronen und die Dächer entlang der Preslav-Straße.",
+    "entrance": "Stellen Sie Ihre Schuhe neben die Bank im L-förmigen Flur. Geradeaus liegt das Bad, links die Tür zum Schlafzimmer."
+  },
+  "photos": {
+    "5505": {
+      "title": "Küche",
+      "alt": "Esstisch aus Eiche und blaugrüne Stühle in der Einbauküche"
+    },
+    "5508": {
+      "title": "Essbereich",
+      "alt": "Essplatz für vier, dahinter Kühlschrank, Backofen und Geschirrspüler"
+    },
+    "5520": {
+      "title": "Wohn- und Essbereich",
+      "alt": "Sofa und Gitarre neben dem breiten Durchgang zur Küche"
+    },
+    "5535": {
+      "title": "Dusche",
+      "alt": "Handbrause, hoch gelegenes Fenster und große Wandfliesen"
+    },
+    "5538": {
+      "title": "Bad",
+      "alt": "Waschbecken mit Unterschrank, beleuchteter Spiegel und WC"
+    },
+    "5541": {
+      "title": "Bad",
+      "alt": "Bodengleiche Dusche und beleuchteter Spiegel im Bad mit Fliesen in Marmoroptik"
+    },
+    "5544": {
+      "title": "Schlafzimmer",
+      "alt": "Doppelbett mit blauer Tagesdecke neben der verglasten Balkontür"
+    },
+    "5553": {
+      "title": "Leseecke",
+      "alt": "Sessel und Beistelltisch in einer Nische am Schlafzimmerfenster"
+    },
+    "5556": {
+      "title": "Doppelbett",
+      "alt": "Blaue Kissen und ein Autobild über dem Doppelbett"
+    },
+    "5559": {
+      "title": "Schlafzimmer",
+      "alt": "Kleiderschrank, Kommode und Leseecke gegenüber dem Bett"
+    },
+    "5562": {
+      "title": "Eingangsbereich",
+      "alt": "Holzbank, Garderobenhaken und Schrank am Eingang"
+    },
+    "5568": {
+      "title": "Flur",
+      "alt": "Flurspiegel und Holztüren zur Küche und zum Schlafzimmer"
+    },
+    "5571": {
+      "title": "Blick vom Balkon",
+      "alt": "Blick vom Balkon über die Dächer der Altstadt und die von Bäumen gesäumte Straße"
+    },
+    "5573": {
+      "title": "Eigener Balkon",
+      "alt": "Schmaler gefliester Balkon mit Metallgeländer und Blick ins Grüne"
+    },
+    "5575": {
+      "title": "Wohnzimmer",
+      "alt": "Sonnenlicht durch hohe Fenster, ein Sofa mit Knopfheftung und ein gelber Sessel"
+    },
+    "5578": {
+      "title": "Wohnzimmer",
+      "alt": "Akustikgitarre, Fernseher und Fischgrätparkett im Wohnzimmer"
+    },
+    "5581": {
+      "title": "Schlafsofa",
+      "alt": "Gepolstertes Schlafsofa und Lesesessel unter gerahmten Bildern"
+    },
+    "5585": {
+      "title": "Lesesessel",
+      "alt": "Gelber Ohrensessel und Stehlampe"
+    },
+    "5588": {
+      "title": "Gitarre",
+      "alt": "Akustikgitarre im Wohnzimmer"
+    },
+    "5592": {
+      "title": "Kaffeeecke",
+      "alt": "Kapselmaschine und Wasserkocher auf der Küchenarbeitsplatte"
+    },
+    "5603": {
+      "title": "Wäsche",
+      "alt": "Frontlader-Waschmaschine in einem Küchenschrank"
+    },
+    "5609": {
+      "title": "Am Bett",
+      "alt": "Schwarze Nachttischlampe neben dem Doppelbett"
+    },
+    "5633": {
+      "title": "Preslav-Straße",
+      "alt": "Wohnhaus in der von Bäumen gesäumten Preslav-Straße in Warna"
+    },
+    "5634": {
+      "title": "Die Umgebung",
+      "alt": "Straße und kleine Läden vor dem Haus"
+    }
+  }
+}

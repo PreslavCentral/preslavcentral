@@ -22,10 +22,16 @@ The default build serves the site at the domain root. For a subdirectory, set `N
 
 The [workflow](.github/workflows/deploy-pages.yml) reads the site path from GitHub Pages, checks the TypeScript, builds the static site and publishes only `out/`. Run it again if you change the Pages domain so the asset URLs match the new address.
 
+## Languages
+
+The homepage checks browser preferences in order, matching regional variants to their base language. English is the fallback. Each language also has a static URL such as `/en/`, `/bg/` or `/uk/` that always opens in that language. The language menu keeps the current section in the URL. Language selection uses no cookies, browser storage or geolocation.
+
+Edit the JSON dictionaries in `app/i18n/` together. English defines the keys. Each heading uses `*` before its italic text, and `{count}` is the gallery size. The build checks the dictionaries before compilation and checks the exported language pages and browser matching afterward. The Pages workflow sets `SITE_URL` to the full site address, including the repository path, for canonical and alternate language links.
+
 ## Updating the site
 
 - `app/apartment.ts` holds the three booking URLs, the map destination, the room list and the photo catalogue. Use the booking providers to change prices and availability.
-- `app/experience.tsx` contains the amenities, location and house information. Update the structured property data in `app/page.tsx` if the occupancy or room count changes.
+- `app/experience.tsx` renders amenities, location and house information from the dictionaries. Update the structured property data in `app/[[...lang]]/page.tsx` if the occupancy or room count changes.
 - Each full-size photo under `public/photos/` has a 320 px thumbnail and a 980 px medium version. The fonts are bundled by Next.js through Fontsource.
 - `app/model/plan.ts` follows the owner's layout sketch, with the entrance at the bottom. It defines the walls, openings, floors and balconies. `app/model/apartment.ts` places the furniture using the sketch and listing photos. All dimensions are approximate.
 - `app/model/viewer.ts` defines the camera angles and controls. Select **Floor plan** to see the apartment from above. Drag or use the arrow keys to rotate, zoom with plus and minus or reset with Home. Browsers without WebGL show photos.
