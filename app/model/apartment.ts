@@ -1,84 +1,10 @@
+import { structure, unit, X, Z } from "./plan";
 import { modelKit, type Kit } from "./materials";
 
-const plaster = "#ede5d8", trim = "#fffaf1", oak = "#d3a367", walnut = "#885c37";
+const trim = "#fffaf1", oak = "#d3a367", walnut = "#885c37";
 const brass = "#b38b4e", ink = "#312e2b", teal = "#07505a", marine = "#275779";
-const dark = "#424347", gold = "#e9aa11";
+const gold = "#e9aa11";
 const halfPi = Math.PI / 2;
-
-function structure({ box, mat, cylinder, rod, contact }: Kit) {
-  // x runs from the TV wall to the bedroom. Negative z faces the street.
-  box("#aa947f", .16, -.32, .08, 8.38, .26, 7.42, .035);
-  box("#e6d9c8", .16, -.092, .08, 8.38, .085, 7.42);
-  mat("wood", -1.98, .001, .08, 3.96, 7.32);
-  for (let i = 0; i < 21; i++) {
-    box(["#dec29f","#e9cfb1","#e1c7aa","#ead2b4"][i % 4], .12 + i * .205, -.05, -1.4, .202, .05, 4.32);
-  }
-  for (let i = 0; i < 17; i++) box(i % 2 ? "#a88a6d" : "#b39579", .14 + i * .25, -.05, 2.22, .245, .05, 2.94);
-
-  function wall(x: number, z: number, w: number, d: number, h: number) {
-    box(plaster, x, 0, z, w, h, d);
-    box(trim, x, h, z, w + .008, .028, d + .008);
-    box("#cbb699", x, 0, z, w + .025, .078, d + .025);
-  }
-  // Cut down the foreground walls to keep the interior visible.
-  wall(-3.95, .08, .15, 7.41, 1.46);
-  wall(.15, 3.71, 8.35, .15, .39);
-  wall(4.27, .04, .15, 7.35, .75);
-  wall(0, -.97, .14, 5.3, 1.55);
-  wall(0, 3.18, .14, 1.06, .86);
-  wall(.29, .73, .66, .14, .73);
-  wall(2.9, .73, 2.73, .14, .73);
-  wall(2.4, 1.03, .13, .6, 1.15);
-  wall(2.4, 2.97, .13, 1.49, 1.15);
-  wall(-3.58, .49, .6, .16, 1.45);
-  wall(-.31, .49, .6, .16, 1.45);
-  // The bedroom is reached via the short hall next to the kitchen.
-  for (const x of [.62, 1.53]) box(walnut, x, 0, .73, .07, .8, .17);
-  for (const z of [1.68, 2.64]) box(walnut, 0, 0, z, .17, .86, .07);
-  box(walnut, 1.66, .415, 3.7, .96, .55, .15);
-  box("#aa7952", 1.66, .44, 3.61, .82, .44, .04);
-  box(brass, 1.93, .73, 3.56, .18, .035, .07);
-
-  // Glazing with white mullions and pleated blue-green curtains.
-  for (const x of [-1.97, 1.97]) {
-    wall(x, -3.55, 3.92, .14, x < 0 ? .55 : .12);
-    box("#a1bec7", x, .16, -3.57, 3.85, 1.5, .06);
-    box(trim, x, 1.64, -3.55, 3.9, .06, .18);
-    for (let i = -2; i <= 2; i++) box(trim, x + i * .94, 0, -3.551, .064, 1.68, .166);
-    box(trim, x, 1.31, -3.57, 3.85, .057, .135);
-    if (x > 0) {
-      // Exterior window sills flank the glazed balcony door.
-      for (const [cx, w] of [[1.01,1.9], [3.395,.96]]) {
-        box("#e1d8c7",cx,.09,-3.624,w,.55,.093);
-        box(trim,cx,.64,-3.642,w,.056,.164);
-      }
-      box(trim,2.445,.132,-3.61,.908,.051,.072);
-      box(ink,2.103,.734,-3.628,.16,.025,.046);
-    }
-    if (x > 0) box(plaster, 4.07, 0, -3.54, .4, 1.68, .14);
-    for (const pos of [-1.66, -.36, .66, 1.66]) {
-      for (let i = 0; i < 6; i++) {
-        const cx = x + pos + i * .069 - .17;
-        cylinder(i % 2 ? "#425456" : "#526568", cx, .02, -3.36 + (i % 2) * .042, .058, 1.71, .043);
-      }
-    }
-    rod(brass, [x-1.88,1.75,-3.37],[x+1.88,1.75,-3.37],.022);
-  }
-
-  // Tiled balcony and the metal rail above the parapet.
-  box("#b5aa99", 1.72, -.25, -4.12, 3.48, .21, 1.15);
-  for (let i = 0; i < 6; i++) {
-    box("#918e8b", .27 + .58*i, -.04, -4.12, .571, .033, 1.13);
-  }
-  wall(1.72, -4.65, 3.49, .095, .46);
-  for (const x of [0, 3.43]) {
-    wall(x, -4.13, .095, 1.12, .46);
-    for (const y of [.61, .8]) rod(dark, [x,y,-4.66], [x,y,-3.55], .018);
-  }
-  for (const y of [.61, .8]) rod(dark, [0,y,-4.66], [3.43,y,-4.66], .018);
-  for (let i = 0; i <= 10; i++) rod(dark, [i*.343,.47,-4.66], [i*.343,.8,-4.66], .012);
-  contact(.38,.31,13.8,12.9,-.38);
-}
 
 function lamp({ cylinder, contact }: Kit, x: number, z: number, shade: string) {
   cylinder(ink, x, .015, z, .146, .04);
@@ -242,7 +168,7 @@ function kitchen({ box, cylinder, rod, mat, contact }: Kit) {
 }
 
 function bedroom(kit: Kit) {
-  const { box, cylinder, rod, contact, ball } = kit;
+  const { box, contact, ball } = kit;
   const upholstery = "#bca891", linen = "#fffdfa";
   const cream = "#e9e2d2";
   contact(1.16,-1.735,3.32,2.764);
@@ -268,23 +194,35 @@ function bedroom(kit: Kit) {
   box("#b4a088",.327,.607,-2.963,.389,.028,.372);
   for (let j = 0; j < 27; j++) box(j%2 ? "#563e2d" : cream,1.426,.006,-2.718-j*.019,1.295,.015,.018);
 
-  // Mirrored wardrobe, dresser and the chair by the second window.
-  box(cream,2.461,0,.349,1.573,1.471,.54,.032);
-  box("#b8a593",2.461,1.472,.349,1.594,.032,.558);
+  // The mirrored wardrobe sits south of the door, opposite the windows.
+  box(cream,1.72,0,.349,1.573,1.471,.54,.032);
+  box("#b8a593",1.72,1.472,.349,1.594,.032,.558);
   for (let j=0; j<3; j++) {
-    const x = 1.944 + j*.515;
+    const x = 1.203 + j*.515;
     box(trim,x,.092,.067,.491,1.31,.036);
     box(j===1 ? "#adc0c1" : cream,x,.139,.04,.41,1.206,.023);
     box(brass,x-.154,.638,.015,.037,.076,.03);
   }
-  box(plaster,3.537,0,-1.58,1.358,.966,.114);
-  box(cream,3.064,.041,-.771,.422,.778,1.315,.025);
-  box("#b4a088",3.064,.818,-.771,.456,.036,1.348);
+  box(cream,3.92,.041,-.771,.422,.778,1.315,.025);
+  box("#b4a088",3.92,.818,-.771,.456,.036,1.348);
   for (let j=0; j<3; j++) {
-    box(trim,2.84,.104+j*.23,-.771,.022,.218,1.238);
-    box(brass,2.81,.204+j*.23,-.771,.026,.024,.176);
-    box([ink,walnut,marine][j],3.054,.858+.042*j,-.354,.287,.042,.2,.02,.12*j);
+    box(trim,3.696,.104+j*.23,-.771,.022,.218,1.238);
+    box(brass,3.666,.204+j*.23,-.771,.026,.024,.176);
+    box([ink,walnut,marine][j],3.91,.858+.042*j,-.354,.287,.042,.2,.02,.12*j);
   }
+}
+
+function nook({ box, cylinder, rod, contact, mat }: Kit) {
+  mat("rug",3.106,.009,-2.65,1.134,1.463);
+  box("#e6dbca",3.68,0,-1.48,1.131,1.141,.389,.03);
+  box(oak,3.68,1.14,-1.48,1.147,.054,.398);
+  for(let i=0; i<4; i++) {
+    box(trim,3.68,.078 + i*.249,-1.695,1.069,.232,.065);
+    box(brass,3.68,.172 + i*.249,-1.739,.168,.032,.04);
+  }
+  box(walnut,4.366,.79,-2.773,.043,.529,.873);
+  box("#608270",4.332,.827,-2.773,.032,.458,.795);
+  box(gold,4.304,.919,-2.808,.025,.161,.446,.12);
   contact(3.653,-2.715,1,1);
   for (const dx of [-.17,.17]) for (const dz of [-.17,.17]) {
     rod(ink,[3.644+dx,.418,-2.712+dz],[3.644+dx*1.32,.006,-2.712+dz*1.32],.021);
@@ -297,18 +235,24 @@ function bedroom(kit: Kit) {
   for (let i=0; i<3; i++) rod(brass,[3.683,.45,-2.024],[3.683+.17*Math.sin(i*2.1),0,-2.024+.17*Math.cos(i*2.1)],.015);
 }
 
-function entryAndBath({ box, cylinder, rod, ball, contact }: Kit) {
-  // Low shoe bench, hooks, cabinet and the mirror opposite.
-  box(oak,.584,.016,3.431,.933,.386,.366,.037);
-  box(dark,.584,.084,3.235,.846,.14,.032);
-  box(oak,.584,.423,3.583,.933,.762,.063);
-  for (let i=0; i<3; i++) box(ink,.311+.272*i,.876,3.517,.034,.057,.09);
-  box(oak,2.092,0,2.88,.378,.794,1.293,.035);
-  box(dark,1.893,.293,2.63,.028,.446,.556);
-  box("#af896a",2.111,.806,3.23,.263,.166,.316,.09);
-  box("#e6e5df",.094,.118,1.197,.028,1.316,.667);
-  box("#9fadb1",.116,.164,1.197,.021,1.218,.571);
+function hall({ box, cylinder, rod }: Kit) {
+  // Bench by the front door, with the cabinet across from the mirror.
+  box(oak,X(458),.012,Z(443),.355,.397,1.003,.036);
+  box("#434446",X(469),.067,Z(443),.03,.183,.954);
+  box(oak,X(448),.424,Z(443),.066,.762,.98);
+  for(const z of [423,443,463]) box(ink,X(452),.877,Z(z),.094,.05,.036);
+  box(oak,X(590),0,Z(535),1.418,.794,.371,.035);
+  box("#434446",X(609),.285,Z(524),.659,.456,.03);
+  box("#af896a",X(565),.799,Z(535),.336,.151,.235,.08);
+  box("#e6e5df",X(571),.142,Z(447),.796,.958,.043);
+  box("#9fadb1",X(571),.189,Z(449),.707,.861,.023);
+  cylinder("#ede4d0",X(600),.804,Z(536),.071,.202,.045);
+  for(let i=0; i<5; i++) {
+    rod("#758563",[X(600),.98,Z(536)],[X(593+i*3),1.19+(i%2)*.08,Z(535+i)],.01);
+  }
+}
 
+function bathroom({ box, cylinder, rod, ball, contact }: Kit) {
   // Walk-in shower, stone-look wall tiles, glass screen and vanity.
   for (let i=0; i<6; i++) for (let j=0; j<3; j++) {
     box("#edeae6",3.958-j*.599,i*.241,.818,.59,.234,.043);
@@ -340,9 +284,14 @@ function entryAndBath({ box, cylinder, rod, ball, contact }: Kit) {
 export function buildApartment() {
   const kit = modelKit();
   structure(kit);
-  entryAndBath(kit);
-  bedroom(kit);
-  kitchen(kit);
-  living(kit);
+  hall(kit);
+
+  // The two window walls are on opposite sides of the plan. Each set of
+  // furniture retains its original orientation relative to its own window.
+  kit.place(X(754), Z(443), -halfPi, unit(53.6), unit(64.9), () => living(kit));
+  kit.place(X(748), Z(443), -halfPi, unit(53.6), unit(56), () => kitchen(kit));
+  kit.place(X(405), Z(551), halfPi, unit(51.7), unit(51.8), () => bedroom(kit));
+  kit.place(X(376), Z(489), halfPi, 1, 1, () => nook(kit));
+  kit.place(X(241), Z(461), halfPi, unit(54), unit(80.45), () => bathroom(kit));
   return kit.finish();
 }

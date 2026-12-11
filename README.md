@@ -19,8 +19,9 @@ The site uses paths relative to the domain root. Serving it under a subdirectory
 - `app/apartment.ts` holds the three booking URLs, the map destination, the room list and the photo catalogue. Use the booking providers to change prices and availability.
 - `app/experience.tsx` contains the amenities, location and house information. Update the structured property data in `app/page.tsx` if the occupancy or room count changes.
 - Each full-size photo under `public/photos/` has a 320 px thumbnail and a 980 px medium version. The fonts are bundled by Next.js through Fontsource.
-- `app/model/apartment.ts` defines the floor, walls, furniture and finishes. `app/model/viewer.ts` defines the camera angles and controls. The model loads when the visitor approaches the tour. Visitors can drag, use the arrow keys, zoom with plus and minus or reset with Home. Browsers without WebGL show photos.
-- The 3D cutaway is a visual interpretation of the listing photography. Dimensions, the corridor, door positions and the relationship of the bathroom to the hall are estimates. Use a measured floor plan for architectural work.
+- `app/model/plan.ts` follows the owner's layout sketch, with the entrance at the bottom. It defines the walls, openings, floors and balconies. `app/model/apartment.ts` places the furniture using the sketch and listing photos. All dimensions are approximate.
+- `app/model/viewer.ts` defines the camera angles and controls. Select **Floor plan** to see the apartment from above. Drag or use the arrow keys to rotate, zoom with plus and minus or reset with Home. Browsers without WebGL show photos.
+- Bedroom 2 and its balcony are shaded and excluded from current stays. When they open, update the doors and shading in `plan.ts`, the furniture, the notice and views in `app/tour.tsx`, the gallery, and the booking and occupancy details. Balcony 2 is accessible only through Bedroom 2.
 
 ## Listing sources
 

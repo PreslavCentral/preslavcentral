@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { View } from "../tour";
 import { buildApartment } from "./apartment";
+import { X, Z } from "./plan";
 
 export type TourController = {
   goTo: (view: View) => void;
@@ -10,21 +11,25 @@ export type TourController = {
 };
 
 // Orthographic framing keeps the rooms at a consistent scale while orbiting.
-type Shot = { x: number; z: number; yaw: number; pitch: number; span: number };
+type Shot = { x: number; z: number; yaw: number; pitch: number; span: number; wide: number; zoom: number };
+function shot(x: number, z: number, yaw: number, pitch: number, span: number, wide = 0): Shot {
+  return { x: X(x), z: Z(z), yaw, pitch, span, wide, zoom: 1 };
+}
 const shots: Record<View, Shot> = {
-  all:      { x: .18, z: -.26, yaw: .48, pitch: .99, span: 12.85 },
-  living:   { x: -1.84, z: -1.65, yaw: -.46, pitch: .91, span: 6.55 },
-  bedroom:  { x: 1.98, z: -1.48, yaw: .65, pitch: .97, span: 6.45 },
-  kitchen:  { x: -1.95, z: 2.03, yaw: 2.64, pitch: 1, span: 5.85 },
-  bathroom: { x: 3.36, z: 2.04, yaw: -.45, pitch: 1.16, span: 4.34 },
-  balcony:  { x: 1.71, z: -4, yaw: 3.7, pitch: .82, span: 4.9 },
-  entrance: { x: 1.18, z: 2.12, yaw: -.22, pitch: 1.14, span: 4.65 },
+  all:      shot(578, 458, -.26, 1.23, 16.95, 1),
+  plan:     shot(578, 458, 0, Math.PI / 2, 15.4, 1),
+  living:   shot(862, 337, -2.14, .94, 6.88),
+  bedroom:  shot(325, 429, 2.26, 1.04, 6.78),
+  kitchen:  shot(638, 338, 1.04, 1, 5.83),
+  bathroom: shot(420, 283, .38, 1.04, 5.1),
+  balcony:  shot(194, 445, -1.17, .88, 5.25),
+  entrance: shot(537, 438, .27, 1.24, 6.12),
 };
 
 const limit = THREE.MathUtils.clamp;
 const angle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
-export function createViewer(host: HTMLDivElement, onStop: () => void, onLoss: () => void): TourController {
+export function createViewer(host: HTMLDivElement, onStop: () => void, onLoss: () => void, onReset: () => void): TourController {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
@@ -42,7 +47,7 @@ export function createViewer(host: HTMLDivElement, onStop: () => void, onLoss: (
   sun.position.set(-4, 12, -6);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: .1, far: 34 });
+  Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: .1, far: 34 });
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.normalBias = .014;
   sun.shadow.bias = -.0002;
@@ -52,13 +57,18 @@ export function createViewer(host: HTMLDivElement, onStop: () => void, onLoss: (
   const model = buildApartment();
   scene.add(model);
   host.appendChild(canvas);
+  const pins = Array.from(host.querySelectorAll<HTMLElement>("[data-x][data-z]"), element => ({
+    element,
+    position: new THREE.Vector3(X(Number(element.dataset.x)), .15, Z(Number(element.dataset.z))),
+  }));
+  const projected = new THREE.Vector3();
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const target = { ...shots.all };
   const current = { ...target };
   if (!reduced.matches) {
     current.yaw += .62;
-    current.span += 2;
+    current.zoom = .89;
   }
   let visible = false;
   let spinning = false;
@@ -84,15 +94,27 @@ export function createViewer(host: HTMLDivElement, onStop: () => void, onLoss: (
       if (Math.abs(diff) < .0004) current[field] = target[field];
       else current[field] += diff * mix;
     }
-    const { x, z, pitch, yaw, span } = current;
-    const half = span * Math.max(.45, .5 / aspect);
-    const offset = half * .055;
+    const { x, z, pitch, yaw, span, wide } = current;
+    // Fit the rotated outline, including the cutaway walls, without
+    // changing the scale of the close-up room views.
+    const s = Math.abs(Math.sin(yaw)), c = Math.abs(Math.cos(yaw));
+    const outline = (14.3*s + 8*c) * Math.sin(pitch) + 2.1 * Math.cos(pitch);
+    const height = THREE.MathUtils.lerp(.9 * span, outline + 1.3, wide);
+    const width = THREE.MathUtils.lerp(span, Math.max(span, 14.3*c + 8*s + .72), wide);
+    const half = .5 * Math.max(height, width / aspect) / current.zoom;
+    const offset = half * (.05 - .05 * wide * Math.max(0, Math.cos(yaw)) * Math.sin(2 * pitch));
     Object.assign(camera, { left: -half * aspect, right: half * aspect, top: half - offset, bottom: -half - offset });
     camera.updateProjectionMatrix();
     const r = 22 * Math.cos(pitch);
     camera.position.set(x + Math.sin(yaw) * r, .54 + Math.sin(pitch) * 22, z + Math.cos(yaw) * r);
-    camera.lookAt(x, .54, z);
+    // An explicit rotation also handles the straight-down plan view.
+    camera.rotation.set(-pitch, yaw, 0, "YXZ");
     renderer.render(scene, camera);
+    for (const { element, position } of pins) {
+      projected.copy(position).project(camera);
+      element.style.left = `${(1 + projected.x) * 50}%`;
+      element.style.top = `${(1 - projected.y) * 50}%`;
+    }
     if (spinning || fields.some(key => current[key] !== target[key])) request();
   }
 
@@ -122,13 +144,13 @@ export function createViewer(host: HTMLDivElement, onStop: () => void, onLoss: (
     request();
   }
   function zoom(factor: number) {
-    target.span = limit(target.span / factor, 2.7, 17);
+    target.zoom = limit(target.zoom * factor, target.span / 23, target.span / 2.7);
     request();
   }
   function orbit(dx: number, dy: number) {
     stop();
     target.yaw += dx;
-    target.pitch = limit(target.pitch + dy, .36, 1.51);
+    target.pitch = limit(target.pitch + dy, .36, Math.PI / 2);
     request();
   }
 
@@ -155,7 +177,7 @@ export function createViewer(host: HTMLDivElement, onStop: () => void, onLoss: (
       case "ArrowDown": orbit(0, -.1); break;
       case "=": case "+": zoom(1.16); break;
       case "-": zoom(.86); break;
-      case "Home": goTo("all"); break;
+      case "Home": goTo("all"); onReset(); break;
       default: return;
     }
     e.preventDefault();

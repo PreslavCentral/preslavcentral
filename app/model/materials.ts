@@ -72,6 +72,19 @@ function shadow(ctx: CanvasRenderingContext2D, size: number) {
 type Point = [number, number, number];
 type Batch = { geometry: THREE.BufferGeometry; matrices: THREE.Matrix4[]; colors: THREE.Color[] };
 
+function hatch(ctx: CanvasRenderingContext2D, size: number) {
+  ctx.fillStyle = "#a4b2ae";
+  ctx.fillRect(0, 0, size, size);
+  ctx.strokeStyle = "#bdc8c4";
+  ctx.lineWidth = 3;
+  for (let i = -size; i < size; i += size / 16) {
+    ctx.beginPath();
+    ctx.moveTo(i, size);
+    ctx.lineTo(i + size, 0);
+    ctx.stroke();
+  }
+}
+
 export function modelKit() {
   const root = new THREE.Group();
   const batches = new Map<string, Batch>();
@@ -80,7 +93,16 @@ export function modelKit() {
   const shade = new THREE.MeshBasicMaterial({ map: texture(shadow, 128), transparent: true, depthWrite: false });
   const rug = new THREE.MeshStandardMaterial({ map: texture(linen) });
   const wood = new THREE.MeshStandardMaterial({ map: texture(parquet, 1024) });
+  const closed = new THREE.MeshStandardMaterial({ map: texture(hatch) });
   const white = new THREE.MeshStandardMaterial({ roughness: .84 });
+  const placement = new THREE.Matrix4();
+
+  // Place a suite of furniture in a room while retaining its local axes.
+  function place(x: number, z: number, yaw: number, sx: number, sz: number, draw: () => void) {
+    placement.makeRotationY(yaw).scale(new THREE.Vector3(sx, 1, sz)).setPosition(x, 0, z);
+    draw();
+    placement.identity();
+  }
 
   // Batch the many small fittings into a handful of instanced draw calls.
   function add(key: string, geometry: () => THREE.BufferGeometry, color: string) {
@@ -90,7 +112,7 @@ export function modelKit() {
       batches.set(key, batch);
     }
     transform.updateMatrix();
-    batch.matrices.push(transform.matrix.clone());
+    batch.matrices.push(transform.matrix.clone().premultiply(placement));
     batch.colors.push(new THREE.Color(color));
   }
 
@@ -137,11 +159,12 @@ export function modelKit() {
     transform.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.sub(start).normalize());
     add("rod", () => new THREE.CylinderGeometry(1, 1, 1, 10), color);
   }
-  function mat(type: "wood" | "rug" | "shade", x: number, y: number, z: number, w: number, d: number) {
-    const mesh = new THREE.Mesh(plane, type === "wood" ? wood : type === "rug" ? rug : shade);
+  function mat(type: "wood" | "rug" | "shade" | "closed", x: number, y: number, z: number, w: number, d: number) {
+    const mesh = new THREE.Mesh(plane, { wood, rug, shade, closed }[type]);
     mesh.rotation.x = -Math.PI / 2;
     mesh.scale.set(w, d, 1);
     mesh.position.set(x, y, z);
+    mesh.applyMatrix4(placement);
     mesh.receiveShadow = type !== "shade";
     root.add(mesh);
   }
@@ -149,7 +172,7 @@ export function modelKit() {
     mat("shade", x, y, z, w, d);
   }
 
-  return { box, cylinder, ball, rod, mat, contact, finish };
+  return { box, cylinder, ball, rod, mat, contact, place, finish };
 }
 
 export type Kit = ReturnType<typeof modelKit>;
