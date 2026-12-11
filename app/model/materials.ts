@@ -1,0 +1,155 @@
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+type Paint = (ctx: CanvasRenderingContext2D, size: number) => void;
+function texture(paint: Paint, size = 512) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  paint(canvas.getContext("2d")!, size);
+  const result = new THREE.CanvasTexture(canvas);
+  result.anisotropy = 4;
+  result.colorSpace = THREE.SRGBColorSpace;
+  return result;
+}
+
+// The oak strips run in opposing pairs, as in the herringbone in the photos.
+function parquet(ctx: CanvasRenderingContext2D, size: number) {
+  ctx.fillStyle = "#ab7a4f";
+  ctx.fillRect(0, 0, size, size);
+  ctx.translate(size / 2, size / 2);
+  ctx.rotate(Math.PI / 4);
+  const colors = ["#cb9158", "#d8a46e", "#c5874f", "#e0ad77", "#dca067", "#d29760"];
+  let seed = 42;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const plank = 8;
+  function strip(x: number, z: number, vertical: boolean) {
+    ctx.save();
+    ctx.translate(x * plank, z * plank);
+    if (vertical) ctx.rotate(Math.PI / 2);
+    ctx.fillStyle = colors[Math.floor(random() * colors.length)];
+    ctx.fillRect(0, 0, 5 * plank - .44, plank - .45);
+    ctx.fillStyle = "#6d391815";
+    for (let i = 0; i < 5; i++) ctx.fillRect(random() * 12, random() * 7, random() * 26, .6);
+    ctx.restore();
+  }
+  for (let i = -20; i <= 20; i++) {
+    for (let j = -110; j < 110; j++) {
+      const x = 10 * i - j;
+      if (Math.abs(x) > 105) continue;
+      strip(x, j, false);
+      strip(x + 6, j, true);
+    }
+  }
+}
+
+function linen(ctx: CanvasRenderingContext2D, size: number) {
+  ctx.fillStyle = "#fbf3e3";
+  ctx.fillRect(0, 0, size, size);
+  ctx.strokeStyle = "#c2ad91";
+  ctx.lineWidth = 3;
+  for (const i of [12, 23]) ctx.strokeRect(i, i, size - i * 2, size - i * 2);
+  ctx.translate(size / 2, size / 2);
+  ctx.rotate(Math.PI / 4);
+  ctx.strokeStyle = "#dacfc040";
+  for (let i = -400; i < 400; i += 40) {
+    ctx.beginPath();
+    ctx.moveTo(i, -400); ctx.lineTo(i, 400);
+    ctx.moveTo(-400, i); ctx.lineTo(400, i);
+    ctx.stroke();
+  }
+}
+
+function shadow(ctx: CanvasRenderingContext2D, size: number) {
+  const c = size / 2;
+  const shade = ctx.createRadialGradient(c, c, 0, c, c, c);
+  shade.addColorStop(0, "#301b10a3");
+  shade.addColorStop(.48, "#301b1066");
+  shade.addColorStop(1, "#301b1000");
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, size, size);
+}
+
+type Point = [number, number, number];
+type Batch = { geometry: THREE.BufferGeometry; matrices: THREE.Matrix4[]; colors: THREE.Color[] };
+
+export function modelKit() {
+  const root = new THREE.Group();
+  const batches = new Map<string, Batch>();
+  const transform = new THREE.Object3D();
+  const plane = new THREE.PlaneGeometry(1, 1);
+  const shade = new THREE.MeshBasicMaterial({ map: texture(shadow, 128), transparent: true, depthWrite: false });
+  const rug = new THREE.MeshStandardMaterial({ map: texture(linen) });
+  const wood = new THREE.MeshStandardMaterial({ map: texture(parquet, 1024) });
+  const white = new THREE.MeshStandardMaterial({ roughness: .84 });
+
+  // Batch the many small fittings into a handful of instanced draw calls.
+  function add(key: string, geometry: () => THREE.BufferGeometry, color: string) {
+    let batch = batches.get(key);
+    if (!batch) {
+      batch = { geometry: geometry(), matrices: [], colors: [] };
+      batches.set(key, batch);
+    }
+    transform.updateMatrix();
+    batch.matrices.push(transform.matrix.clone());
+    batch.colors.push(new THREE.Color(color));
+  }
+
+  function finish() {
+    batches.forEach(({ geometry, matrices, colors }) => {
+      const mesh = new THREE.InstancedMesh(geometry, white, matrices.length);
+      matrices.forEach((matrix, index) => {
+        mesh.setMatrixAt(index, matrix);
+        mesh.setColorAt(index, colors[index]);
+      });
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      root.add(mesh);
+    });
+    return root;
+  }
+
+  // The vertical coordinate is the bottom face, measured from the floor.
+  function box(color: string, x: number, y: number, z: number, w: number, h: number, d: number,
+    radius = 0, yaw = 0, tilt = 0, pitch = 0) {
+    transform.position.set(x, y + h / 2, z);
+    transform.scale.set(w, h, d);
+    transform.rotation.set(pitch, yaw, tilt, "YXZ");
+    if (!radius) add("cube", () => new THREE.BoxGeometry(), color);
+    else add("soft" + radius, () => new RoundedBoxGeometry(1, 1, 1, 2, radius), color);
+  }
+
+  function cylinder(color: string, x: number, y: number, z: number, r: number, h: number, rTop = r) {
+    transform.position.set(x, y + h / 2, z);
+    transform.scale.set(r, h, r);
+    transform.rotation.set(0, 0, 0);
+    add("round" + rTop / r, () => new THREE.CylinderGeometry(rTop / r, 1, 1, 24), color);
+  }
+  function ball(color: string, x: number, y: number, z: number, w: number, h: number, d: number) {
+    transform.position.set(x, y, z);
+    transform.scale.set(w, h, d);
+    transform.rotation.set(0, 0, 0);
+    add("ball", () => new THREE.SphereGeometry(1, 18, 12), color);
+  }
+  function rod(color: string, a: Point, b: Point, thickness: number) {
+    const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
+    transform.position.lerpVectors(start, end, .5);
+    transform.scale.set(thickness, start.distanceTo(end), thickness);
+    transform.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.sub(start).normalize());
+    add("rod", () => new THREE.CylinderGeometry(1, 1, 1, 10), color);
+  }
+  function mat(type: "wood" | "rug" | "shade", x: number, y: number, z: number, w: number, d: number) {
+    const mesh = new THREE.Mesh(plane, type === "wood" ? wood : type === "rug" ? rug : shade);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.scale.set(w, d, 1);
+    mesh.position.set(x, y, z);
+    mesh.receiveShadow = type !== "shade";
+    root.add(mesh);
+  }
+  function contact(x: number, z: number, w: number, d: number, y = .025) {
+    mat("shade", x, y, z, w, d);
+  }
+
+  return { box, cylinder, ball, rod, mat, contact, finish };
+}
+
+export type Kit = ReturnType<typeof modelKit>;

@@ -1,0 +1,47 @@
+.tour { background: #eef0eb; padding-block: clamp(64px, 7vw, 130px); }
+.tour-layout { display: grid; grid-template-columns: .82fr 1.6fr; gap: 5%; align-items: center; }
+.tour-copy .eyebrow { gap: 9px; }
+.tour-copy h2 { margin-bottom: 28px; }
+.room-choices { display: flex; flex-wrap: wrap; gap: 9px; }
+.room-choices button { padding: 10px 17px; border-radius: 100px; border: 1px solid #a9b2ab; font-size: .93rem; font-weight: 520; transition: .24s; }
+.room-choices button:hover { background: #d6e0d6; }
+.room-choices button[aria-pressed=true] { background: var(--ink); color: white; border-color: var(--ink); }
+.tour-copy .prose { margin: 24px 0; min-height: 5.1em; }
+.tour-photo { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; padding-block: 5px; border-bottom: 1px solid; }
+.tour-display { position: relative; min-width: 0; }
+.model { width: 100%; position: relative; height: clamp(490px, 43vw, 670px); overflow: hidden; border-radius: 18px; background: radial-gradient(at 50% 40%, #fffefa 10%, #e0e1d9 100%); }
+.model canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.model canvas:active { cursor: grabbing; }
+.model canvas:focus-visible { outline-offset: -5px; }
+.model-tools { position: absolute; bottom: 20px; display: flex; align-items: center; justify-content: space-between; inset-inline: 22px; pointer-events: none; }
+.model-tools > span,.model-tools > div { display: flex; align-items: center; border-radius: 999px; background: #fffefaeb; pointer-events: auto; }
+.model-tools > span { gap: 8px; font-size: .875rem; padding: 10px 15px; }
+.model-tools > div { padding: 3px; }
+.model-tools button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 100%; }
+.model-tools button:hover { background: #e1e8de; }
+.model-tools button svg { height: 19px; width: 19px; }
+.model-note { position: absolute; top: calc(100% + 12px); width: 100%; text-align: center; color: var(--muted); font-size: .825rem; }
+.loading,.model-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.loading svg { animation: spin 1s linear infinite; }
+.model-fallback { z-index: 2; }
+.model-fallback p { position: absolute; inset: auto 0 0; color: white; font-size: .9rem; text-align: center; background: #20251edb; padding: 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 1060px) {
+  .tour-layout { grid-template-columns: 1fr 1.6fr; gap: 3%; }
+  .room-choices button { padding: 8px 13px; }
+  .tour-copy .prose { min-height: 6.8em; }
+}
+@media (max-width: 880px) {
+  .tour { padding-bottom: 100px; }
+  .tour-layout { grid-template-columns: 1fr; gap: 26px; }
+  .tour-copy .prose { min-height: 0; margin: 22px 0 12px; }
+  .model { height: clamp(390px, 98vw, 560px); }
+}
+@media (max-width: 550px) {
+  .model-tools { inset-inline: 10px; bottom: 12px; gap: 5px; }
+  .model-tools button { width: 36px; height: 36px; }
+  .model-tools > span { font-size: .8rem; padding: 9px; gap: 5px; }
+  .room-choices { gap: 7px; }
+  .room-choices button { font-size: .875rem; }
+}
+@media (max-width: 360px) { .model-tools > span svg { display: none; } }
