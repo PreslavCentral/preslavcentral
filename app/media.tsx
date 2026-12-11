@@ -19,8 +19,9 @@ export function Picture({ photo, sizes, hero = false }: {
   return (
     <img
       alt={messages.photos[photo.id].alt}
-      src={imagePath(photo.id)}
-      srcSet={`${imagePath(photo.id, "-sm")} 320w, ${imagePath(photo.id, "-md")} 980w, ${imagePath(photo.id)} ${[5585,5553,5603,5535].includes(photo.id) ? 1467 : 2200}w`}
+      src={imagePath(photo)}
+      width={photo.width} height={photo.height}
+      srcSet={`${imagePath(photo, "-sm")} 320w, ${imagePath(photo, "-md")} 980w, ${imagePath(photo)} ${photo.width}w`}
       sizes={sizes}
       loading={hero ? "eager" : "lazy"}
       fetchPriority={hero ? "high" : "auto"}
@@ -78,7 +79,7 @@ export function Hero({ open }: ShowPhoto) {
       <div className="hero-images">
         <AnimatePresence initial={false}>
           <motion.div key={photo.id} className="hero-slide"
-            style={{ background: `center / cover url("${imagePath(photo.id, "-sm")}")` }}
+            style={{ background: `center / cover url("${imagePath(photo, "-sm")}")` }}
             initial={{ opacity: 0, scale: reduced ? 1 : 1.045 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -119,7 +120,7 @@ export function Hero({ open }: ShowPhoto) {
           {slides.map((item, i) => (
             <button key={item.id} aria-pressed={index === i} aria-label={`${gallery.show} · ${captions[item.id].title}`}
               onClick={() => setIndex(i)}>
-              <img src={imagePath(item.id, "-sm")} alt="" draggable="false" />
+              <img src={imagePath(item, "-sm")} width={320} height={item.width > item.height ? 213 : 480} alt="" draggable="false" />
               {index === i && <motion.span layoutId="selected-photo" transition={{ duration: .36, ease }} />}
             </button>
           ))}
@@ -132,7 +133,7 @@ export function Hero({ open }: ShowPhoto) {
 export function Gallery({ open }: ShowPhoto) {
   const { gallery, rooms } = useMessages();
   return (
-    <section id="gallery" className="section wrap">
+    <section id="gallery" className="section wrap" aria-label={gallery.heading}>
       <div className="section-heading">
         <div>
           <p className="eyebrow">{gallery.heading}</p>
@@ -228,7 +229,7 @@ export function Lightbox({ start, close }: { start: Photo; close: () => void }) 
           {photos.map((item, i) => (
             <button key={item.id} aria-label={`${gallery.photo} ${i + 1}, ${captions[item.id].title}`}
               aria-pressed={index === i} onClick={() => setIndex(i)}>
-              <img src={imagePath(item.id, "-sm")} alt="" />
+              <img src={imagePath(item, "-sm")} width={320} height={item.width > item.height ? 213 : 480} alt="" />
             </button>
           ))}
         </div>

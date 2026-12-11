@@ -28,14 +28,25 @@ The homepage checks browser preferences in order, matching regional variants to 
 
 Edit the JSON dictionaries in `app/i18n/` together. English defines the keys. Each heading uses `*` before its italic text, and `{count}` is the gallery size. The build checks the dictionaries before compilation and checks the exported language pages and browser matching afterward. The Pages workflow sets `SITE_URL` to the full site address, including the repository path, for canonical and alternate language links.
 
+## Search and link previews
+
+The default export uses `https://preslavcentral.com` for public URLs. For another host, set `SITE_URL` to the public address including the same subdirectory used for `NEXT_PUBLIC_BASE_PATH`. The build normalizes public metadata to HTTPS. The language selector at `/` points to `/en/` as its canonical page. The eight explicit language pages each have their own canonical link.
+
+The export includes `robots.txt`, `sitemap.xml` with language and image entries, and `preslav-central-varna.jpg`, the 1200 × 630 sharing card rendered from the first slide, logo and local font. The card needs no server or external image service. The structured data links each localized page to the same apartment and website.
+
+`npm run build` runs `npm run check:seo` after export. To check an existing `out/` again, run the latter with the same environment. On the public domain, check the final robots response after deployment since Cloudflare may append managed rules. A project subdirectory cannot set the host's root robots policy.
+
 ## Updating the site
 
-- `app/apartment.ts` holds the three booking URLs, the map destination, the room list and the photo catalogue. Use the booking providers to change prices and availability.
-- `app/experience.tsx` renders amenities, location and house information from the dictionaries. Update the structured property data in `app/[[...lang]]/page.tsx` if the occupancy or room count changes.
+- `app/property.json` contains confirmed property facts. The map link and geographic coordinates in the structured data use the same location. `app/apartment.ts` holds the booking URLs, room list and photo catalogue.
+- Each language uses `{guests}` for capacity and `{area}` for square metres. The build chooses the appropriate singular or plural labels for the headline counts.
 - Each full-size photo under `public/photos/` has a 320 px thumbnail and a 980 px medium version. The fonts are bundled by Next.js through Fontsource.
 - `app/model/plan.ts` follows the owner's layout sketch, with the entrance at the bottom. It defines the walls, openings, floors and balconies. `app/model/apartment.ts` places the furniture using the sketch and listing photos. All dimensions are approximate.
 - `app/model/viewer.ts` defines the camera angles and controls. Select **Floor plan** to see the apartment from above. Drag or use the arrow keys to rotate, zoom with plus and minus or reset with Home. Browsers without WebGL show photos.
-- Bedroom 2 and its balcony are shaded and excluded from current stays. When they open, update the doors and shading in `plan.ts`, the furniture, the notice and views in `app/tour.tsx`, the gallery, and the booking and occupancy details. Balcony 2 is accessible only through Bedroom 2.
+
+### Opening the second bedroom
+
+When both spaces are ready, set `secondBedroomAvailable` to `true` in `app/property.json`. This adds a bedroom and its balcony, switches the translated copy and metadata, opens the 3D doors and removes the shading and closure notice. Set `maxGuests` separately to the confirmed limit. Check `beds`, `floorAreaM2` and amenities against the new layout. Add the new photographs, room views and furniture using the actual furnishings, and update availability and listing details on the booking platforms separately.
 
 ## Listing sources
 

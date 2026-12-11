@@ -1,4 +1,5 @@
 import type { Kit } from "./materials";
+import { property } from "../property";
 
 // The owner's drawing is the reference grid, with the entrance at the bottom.
 // Keep the original coordinates so wall openings and camera targets agree.
@@ -91,11 +92,16 @@ export function structure(kit: Kit) {
   wall(938,443,938,474,.9);
   wall(938,517,938,685,.9);
   for(const z of [479,527]) jamb(657,z,false,.92);
-  slab("#938476",655,479,659,527,0,.84);
-  box("#d6b875",X(657),.658,Z(488),.152,.035,.123);
-  mat("closed",X(822.5),.002,Z(564),unit(331),unit(242));
   for(const z of [474,517]) box(trim,X(938),0,Z(z),.13,.94,.055);
-  slab("#93a7a6",937,474,939,517,.01,.84);
+  if (property.secondBedroomAvailable) {
+    mat("wood",X(797.5),.002,Z(564),unit(281),unit(242));
+    slab("#999693",938,443,988,685,-.027,.028);
+  } else {
+    slab("#938476",655,479,659,527,0,.84);
+    box("#d6b875",X(657),.658,Z(488),.152,.035,.123);
+    mat("closed",X(822.5),.002,Z(564),unit(331),unit(242));
+    slab("#93a7a6",937,474,939,517,.01,.84);
+  }
 
   // The long sides of the two occupied rooms face opposite ends of the plan.
   function glazing(x: number, top: number, bottom: number, inside: 1 | -1, openings: number[]) {

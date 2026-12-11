@@ -5,6 +5,7 @@ import { Box, Camera, Hand, LockKeyhole, Minus, Pause, Play, Plus, RotateCcw, Lo
 import { getPhoto, imagePath, photos, type Photo, type Room } from "./apartment";
 import type { TourController } from "./model/viewer";
 import { Heading, useMessages } from "./i18n/messages";
+import { property } from "./property";
 
 export type View = "all" | "plan" | Room;
 
@@ -48,7 +49,7 @@ export default function Tour({ open }: { open: (photo: Photo) => void }) {
   const overview = view === "all" || view === "plan";
   const photo = view === "balcony" ? getPhoto(5573) : photos.find(item => item.room === view) ?? photos[0];
   return (
-    <section className="tour" id="tour">
+    <section className="tour" id="tour" aria-label={tour.eyebrow}>
       <div className="wrap tour-layout">
         <div className="tour-copy">
           <p className="eyebrow"><Box size={18} /> {tour.eyebrow}</p>
@@ -69,12 +70,15 @@ export default function Tour({ open }: { open: (photo: Photo) => void }) {
         <div className="tour-display">
           <div className="model" ref={stage} data-view={view}>
             <div className="model-pins" aria-hidden="true" hidden={status !== "ready"}>
-              <span data-x="798" data-z="562" className="closed-pin"><LockKeyhole size={14} />{tour.soon}</span>
+              {!property.secondBedroomAvailable && (
+                <span data-x="798" data-z="562" className="closed-pin"><LockKeyhole size={14} />{tour.soon}</span>
+              )}
               <span data-x="492" data-z="581" className="entrance-pin">{tour.entrance}</span>
             </div>
             {status === "loading" && <div className="loading" role="status"><LoaderCircle />{tour.loading}</div>}
             {status === "fallback" && <div className="model-fallback">
-              <img src={imagePath(photo.id, "-md")} alt={captions[photo.id].alt} />
+              <img src={imagePath(photo, "-md")} width={980} height={photo.width > photo.height ? 653 : 1470}
+                alt={captions[photo.id].alt} />
               <p>{tour.fallback}</p>
             </div>}
           </div>
@@ -93,8 +97,11 @@ export default function Tour({ open }: { open: (photo: Photo) => void }) {
             </div>
           )}
           <p className="model-note">
-            {status === "ready" && <span className="swatch" aria-hidden="true" />}
-            {tour.unavailable} {status === "ready" && tour.dimensions}
+            {!property.secondBedroomAvailable && <>
+              {status === "ready" && <span className="swatch" aria-hidden="true" />}
+              {tour.unavailable}{" "}
+            </>}
+            {status === "ready" && tour.dimensions}
           </p>
         </div>
       </div>

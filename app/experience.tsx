@@ -102,7 +102,7 @@ function BookingLinks() {
     <div className="providers">
       {providers.map((provider) => (
         <a key={provider.name} href={provider.url} target="_blank" rel="noopener noreferrer">
-          <span>{provider.name}</span>
+          <span className="sr-only">{nav.book} · </span><span>{provider.name}</span>
           <span className="sr-only"> {nav.newTab}</span>
           <ExternalLink size={19} />
         </a>
@@ -126,7 +126,7 @@ function BookingContent() {
 function Amenities() {
   const { links, amenities: intro, items } = useMessages();
   return (
-    <section id="amenities" className="section wrap amenities">
+    <section id="amenities" className="section wrap amenities" aria-label={links.amenities}>
       <div>
         <p className="eyebrow">{links.amenities}</p>
         <Heading text={intro.title} />
@@ -145,9 +145,9 @@ function Amenities() {
 }
 
 function Location() {
-  const { location } = useMessages();
+  const { location, links, nav } = useMessages();
   return (
-    <section id="location" className="wrap location">
+    <section id="location" className="wrap location" aria-label={links.location}>
       <div className="location-view">
         <Picture photo={getPhoto(5571)} sizes="(max-width: 800px) 95vw, 48vw" />
         <span>{location.view}</span>
@@ -157,7 +157,7 @@ function Location() {
         <Heading text={location.title} />
         <p className="prose">{location.description}</p>
         <a className="pill outline" href={directions} target="_blank" rel="noopener noreferrer">
-          {location.maps} <ExternalLink />
+          {location.maps}<span className="sr-only"> · {location.address} · {nav.newTab}</span> <ExternalLink />
         </a>
         <div className="notes">
           <h3>{location.arrival}</h3>
@@ -191,7 +191,7 @@ function Apartment({ language }: { language: Language }) {
         <Tour open={setModal} />
         <Amenities />
         <Location />
-        <section className="booking-section">
+        <section className="booking-section" aria-label={booking.choose}>
           <div className="wrap"><BookingContent /></div>
         </section>
       </main>

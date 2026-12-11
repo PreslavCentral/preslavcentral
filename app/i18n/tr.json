@@ -1,9 +1,21 @@
 {
   "meta": {
-    "area": "Varna Eski Şehir, Bulgaristan",
-    "city": "Varna, Bulgaristan",
-    "description": "Varna’nın Eski Şehir bölgesinde, Preslav Caddesi’nde dört kişilik, tek yatak odalı daire. Fotoğraflara göz atın, daireyi 3D turla gezin ve rezervasyon sitenizi seçin.",
-    "summary": "Karadeniz’e yakın, özel balkonlu, çift kişilik yatak odası bulunan dört kişilik daire."
+    "title": "Varna merkezinde balkonlu daire",
+    "description": "Varna’nın Eski Şehir bölgesinde {guests} kişilik, tek yatak odalı, özel balkonlu ve mutfaklı daire. Fotoğraflara göz atın ve 3D turla odaları gezin.",
+    "summary": "Varna merkezindeki özel balkonlu, tek yatak odalı dairede {guests} kişiye kadar konaklayabilirsiniz. 3D turla daireyi keşfedin.",
+    "category": "Dairenin tamamı"
+  },
+  "expanded": {
+    "title": "Varna’da iki yatak odalı daire",
+    "description": "Varna’nın Eski Şehir bölgesinde {guests} kişilik daire. İki yatak odası, iki özel balkon ve mutfak. Fotoğraflara göz atın ve 3D turla odaları gezin.",
+    "summary": "Varna merkezinde her biri özel balkonlu iki yatak odası ve {guests} kişiye kadar konaklama imkânı. 3D turla daireyi keşfedin.",
+    "beds": "İki yatak odası ve açılır kanepe",
+    "ac": "Salonda ve ana yatak odasında",
+    "terrace": "İki özel balkon",
+    "bedroom": "Ana yatak odası",
+    "balcony": "Birinci balkon",
+    "overview": "Girişin solunda ana yatak odası bulunur. Sağdaki koridor ikinci yatak odasına, mutfağa ve salona açılır. Her yatak odasının kendi balkonu vardır.",
+    "plan": "Banyo girişin tam karşısındadır. Her iki yatak odasına da koridordan girilir. İkinci balkona yalnızca ikinci yatak odasından çıkılır."
   },
   "nav": {
     "home": "Ana sayfa",
@@ -25,9 +37,21 @@
   "hero": {
     "overview": "Daireye genel bakış",
     "place": "Eski Şehir, Varna, Bulgaristan",
-    "guests": "4 misafir",
-    "bedroom": "1 yatak odası",
-    "bathroom": "1 banyo",
+    "guests": {
+      "one": "misafir",
+      "few": "misafir",
+      "other": "misafir"
+    },
+    "bedroom": {
+      "one": "yatak odası",
+      "few": "yatak odası",
+      "other": "yatak odası"
+    },
+    "bathroom": {
+      "one": "banyo",
+      "few": "banyo",
+      "other": "banyo"
+    },
     "explore": "3D tur",
     "gallery": "Fotoğraflar"
   },
@@ -83,7 +107,7 @@
   },
   "amenities": {
     "title": "Varna’da *evinizde gibi",
-    "description": "60 m² büyüklüğündeki dairede dört kişi konaklayabilir. Sabah kahvenizi balkonda yudumlayın ya da kitabınızla sarı koltuğa yerleşin."
+    "description": "{area} m² büyüklüğündeki dairede {guests} kişiye kadar konaklayabilirsiniz. Sabah kahvenizi balkonda yudumlayın ya da kitabınızla sarı koltuğa yerleşin."
   },
   "items": {
     "wifi": {
@@ -95,7 +119,7 @@
       "detail": "Salonda ve yatak odasında"
     },
     "beds": {
-      "title": "İki yatak",
+      "title": "Yatak düzeni",
       "detail": "Çift kişilik yatak ve açılır kanepe"
     },
     "cooking": {

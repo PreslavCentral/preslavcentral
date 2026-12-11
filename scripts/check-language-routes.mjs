@@ -16,14 +16,18 @@ function visit(languages, language) {
   return target;
 }
 
-assert.equal(visit(["fr-FR", "de-AT", "en-GB"]), base + "/de/?ref=test#tour");
+// A private-use tag keeps this fallback test independent of future translations.
+const unsupported = "x-test";
+assert.equal(visit([unsupported, "bg-BG", "en-GB"]), base + "/bg/?ref=test#tour");
 assert.equal(visit(["en-US", "bg"]), undefined);
-assert.equal(visit(["fr", "it"]), undefined);
+assert.equal(visit([unsupported]), undefined);
 assert.equal(visit([], "bg-BG"), base + "/bg/?ref=test#tour");
 assert.equal(visit([]), undefined);
 for (const code of codes) {
   const path = `${base}/${code}/`;
-  assert.equal(visit([code]), code === "en" ? undefined : path + "?ref=test#tour");
+  const destination = code === "en" ? undefined : path + "?ref=test#tour";
+  assert.equal(visit([code]), destination);
+  assert.equal(visit([unsupported, code, "en"]), destination);
   const html = readFileSync(`out/${code}/index.html`, "utf8");
   assert.ok(html.includes(`<html lang="${code}">`), path);
   assert.ok(!html.includes('id="choose-language"'), `Explicit URL must keep ${code}`);

@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type english from "./en.json";
+import type { getMessages } from "./dictionaries";
 
-export type Messages = typeof english;
+export type Messages = ReturnType<typeof getMessages>;
 const MessagesContext = createContext<Messages | null>(null);
 export const MessagesProvider = MessagesContext.Provider;
 

@@ -1,9 +1,21 @@
 {
   "meta": {
-    "area": "Altstadt von Warna, Bulgarien",
-    "city": "Warna, Bulgarien",
-    "description": "Ferienwohnung mit einem Schlafzimmer für bis zu vier Gäste in der Preslav-Straße in Warnas Altstadt. Entdecken Sie die Räume in 3D, schauen Sie sich die Fotos an und wählen Sie Ihr Buchungsportal.",
-    "summary": "Ein eigener Balkon, ein Schlafzimmer mit Doppelbett und Platz für vier in der Nähe des Schwarzen Meeres."
+    "title": "Ferienwohnung in Warnas Altstadt",
+    "description": "Ferienwohnung für bis zu {guests} Gäste in Warnas Altstadt mit separatem Schlafzimmer, eigenem Balkon und Küche. Jetzt Fotos und 3D-Rundgang ansehen.",
+    "summary": "In der Altstadt von Warna erwartet Sie eine Ferienwohnung mit eigenem Balkon und Platz für bis zu {guests} Gäste. Entdecken Sie die Räume in 3D.",
+    "category": "Ganze Ferienwohnung"
+  },
+  "expanded": {
+    "title": "Zwei Schlafzimmer in Warnas Altstadt",
+    "description": "Ferienwohnung für bis zu {guests} Gäste in Warnas Altstadt mit zwei Schlafzimmern, zwei Balkonen und Küche. Entdecken Sie die Räume im 3D-Rundgang.",
+    "summary": "Zwei Schlafzimmer mit je einem eigenen Balkon für bis zu {guests} Gäste in der Altstadt von Warna. Machen Sie einen 3D-Rundgang.",
+    "beds": "Zwei Schlafzimmer und ein Schlafsofa",
+    "ac": "Im Wohnzimmer und im Hauptschlafzimmer",
+    "terrace": "Zwei eigene Balkone",
+    "bedroom": "Hauptschlafzimmer",
+    "balcony": "Erster Balkon",
+    "overview": "Links liegt das Hauptschlafzimmer. Rechts führt der Flur zum zweiten Schlafzimmer, zur Küche und zum Wohnzimmer. Jedes Schlafzimmer hat einen eigenen Balkon.",
+    "plan": "Das Bad liegt gegenüber dem Eingang. Beide Schlafzimmer gehen vom Flur ab. Den zweiten Balkon erreichen Sie nur über das zweite Schlafzimmer."
   },
   "nav": {
     "home": "Startseite",
@@ -25,9 +37,21 @@
   "hero": {
     "overview": "Die Wohnung im Überblick",
     "place": "Altstadt, Warna, Bulgarien",
-    "guests": "4 Gäste",
-    "bedroom": "1 Schlafzimmer",
-    "bathroom": "1 Bad",
+    "guests": {
+      "one": "Gast",
+      "few": "Gäste",
+      "other": "Gäste"
+    },
+    "bedroom": {
+      "one": "Schlafzimmer",
+      "few": "Schlafzimmer",
+      "other": "Schlafzimmer"
+    },
+    "bathroom": {
+      "one": "Bad",
+      "few": "Bäder",
+      "other": "Bäder"
+    },
     "explore": "3D-Rundgang",
     "gallery": "Zur Galerie"
   },
@@ -83,7 +107,7 @@
   },
   "amenities": {
     "title": "Zu Hause *in Warna",
-    "description": "Die 60 m² große Wohnung bietet Platz für vier Personen. Genießen Sie Ihren Morgenkaffee auf dem Balkon oder machen Sie es sich mit einem Buch im gelben Sessel gemütlich."
+    "description": "Die {area} m² große Wohnung bietet Platz für bis zu {guests} Personen. Genießen Sie Ihren Morgenkaffee auf dem Balkon oder machen Sie es sich mit einem Buch im gelben Sessel gemütlich."
   },
   "items": {
     "wifi": {
@@ -95,7 +119,7 @@
       "detail": "Im Wohn- und Schlafzimmer"
     },
     "beds": {
-      "title": "Zwei Betten",
+      "title": "Schlafplätze",
       "detail": "Doppelbett und Schlafsofa"
     },
     "cooking": {

@@ -7,7 +7,10 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/lora";
 import "@fontsource-variable/lora/wght-italic.css";
 import "../globals.css";
-import { dictionaries } from "../i18n/dictionaries";
+import { getMessages } from "../i18n/dictionaries";
+import { slides } from "../apartment";
+import { property } from "../property";
+import { alternates, card, locales, pageUrl } from "../site";
 import { defaultLanguage, languages, languagePath } from "../i18n/languages";
 import { getLanguage, type Route } from "./route-language";
 
@@ -20,25 +23,27 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Route): Promise<Metadata> {
   const lang = getLanguage(await params);
-  const { meta } = dictionaries[lang];
-  const base = process.env.SITE_URL?.replace(/\/$/, "");
-  const url = (code: string) => `${base}/${code}/`;
+  const { meta, photos } = getMessages(lang);
+  const url = pageUrl(lang);
+  const preview = {
+    title: meta.title,
+    description: meta.summary,
+    images: [{ ...card, alt: `${property.name} · ${photos[slides[0].id].alt}` }],
+  };
   return {
-    title: `Preslav Central Apartment | ${meta.area}`,
+    title: meta.title,
     description: meta.description,
+    alternates: { canonical: url, languages: alternates },
+    robots: { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
-      title: `Preslav Central Apartment · ${meta.city}`,
-      description: meta.summary,
+      ...preview,
+      url,
+      siteName: property.name,
       type: "website",
-      locale: lang,
+      locale: locales[lang],
+      alternateLocale: languages.filter(code => code !== lang).map(code => locales[code]),
     },
-    alternates: base ? {
-      canonical: url(lang),
-      languages: {
-        ...Object.fromEntries(languages.map(code => [code, url(code)])),
-        "x-default": base + "/",
-      },
-    } : undefined,
+    twitter: { ...preview, card: "summary_large_image" },
   };
 }
 

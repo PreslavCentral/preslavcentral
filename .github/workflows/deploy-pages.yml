@@ -33,7 +33,9 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
 
-      - name: Build static site
+      # npm's postbuild runs the language tests and npm run check:seo
+      # against the exact artifact before it can be uploaded.
+      - name: Build and validate language pages, sitemap and SEO metadata
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}

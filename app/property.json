@@ -1,0 +1,21 @@
+{
+  "name": "Preslav Central Apartment",
+  "siteUrl": "https://preslavcentral.com",
+  "secondBedroomAvailable": false,
+  "maxGuests": 4,
+  "bathrooms": 1,
+  "floorAreaM2": 60,
+  "beds": [
+    { "typeOfBed": "Double bed", "numberOfBeds": 1 },
+    { "typeOfBed": "Sofa bed", "numberOfBeds": 1 }
+  ],
+  "address": {
+    "streetAddress": "37 Preslav Street",
+    "addressLocality": "Varna",
+    "addressCountry": "BG"
+  },
+  "geo": {
+    "latitude": 43.200806971,
+    "longitude": 27.9157077465
+  }
+}

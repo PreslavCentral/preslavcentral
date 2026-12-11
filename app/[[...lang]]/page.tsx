@@ -1,29 +1,16 @@
 import Experience from "../experience";
-import { dictionaries } from "../i18n/dictionaries";
+import { getMessages } from "../i18n/dictionaries";
+import { structuredData } from "../structured-data";
 import { getLanguage, type Route } from "./route-language";
-
-const apartment = {
-  "@context": "https://schema.org",
-  "@type": "Apartment",
-  name: "Preslav Central Apartment",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "37 Preslav Street",
-    addressLocality: "Varna",
-    addressCountry: "BG",
-  },
-  numberOfBedrooms: 1,
-  floorSize: { "@type": "QuantitativeValue", value: 60, unitCode: "MTK" },
-  numberOfBathroomsTotal: 1,
-  occupancy: { "@type": "QuantitativeValue", maxValue: 4 },
-};
 
 export default async function Home({ params }: Route) {
   const language = getLanguage(await params);
+  const messages = getMessages(language);
+  const json = JSON.stringify(structuredData(language, messages)).replace(/</g, "\\u003c");
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(apartment) }} />
-      <Experience language={language} messages={dictionaries[language]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
+      <Experience language={language} messages={messages} />
     </>
   );
 }

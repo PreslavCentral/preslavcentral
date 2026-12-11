@@ -1,9 +1,21 @@
 {
   "meta": {
-    "area": "Varna Old Town, Bulgaria",
-    "city": "Varna, Bulgaria",
-    "description": "A one-bedroom apartment for up to four guests on Preslav Street in Varna’s Old Town. Explore the rooms in 3D, see the photos and choose where to book.",
-    "summary": "A private balcony, a double bedroom and space for four near the Black Sea."
+    "title": "Varna Old Town with Balcony",
+    "description": "Stay in Varna’s Old Town on Preslav Street. This one-bedroom apartment sleeps up to {guests} and has a private balcony and kitchen. See the photos and 3D tour.",
+    "summary": "A private balcony, a separate bedroom and room for {guests} in Varna’s Old Town. Explore in 3D and choose where to book.",
+    "category": "Entire apartment"
+  },
+  "expanded": {
+    "title": "Two bedrooms in Varna Old Town",
+    "description": "Stay on Preslav Street in Varna’s Old Town. Two bedrooms, two private balconies and a kitchen for stays of up to {guests} guests. See the rooms in 3D.",
+    "summary": "Two bedrooms, each with a private balcony, for up to {guests} guests in Varna’s Old Town. Explore in 3D.",
+    "beds": "Two bedrooms and a sofa bed",
+    "ac": "Living room and main bedroom",
+    "terrace": "Two private balconies",
+    "bedroom": "Main bedroom",
+    "balcony": "Main balcony",
+    "overview": "Turn left for the main bedroom or follow the hall to the second bedroom, kitchen and living room. Each bedroom opens onto its own balcony.",
+    "plan": "The bathroom faces the entrance. Both bedrooms open off the hall, and the second balcony is accessible only through the second bedroom."
   },
   "nav": {
     "home": "Home",
@@ -25,9 +37,21 @@
   "hero": {
     "overview": "Apartment overview",
     "place": "Old Town, Varna, Bulgaria",
-    "guests": "4 guests",
-    "bedroom": "1 bedroom",
-    "bathroom": "1 bathroom",
+    "guests": {
+      "one": "guest",
+      "few": "guests",
+      "other": "guests"
+    },
+    "bedroom": {
+      "one": "bedroom",
+      "few": "bedrooms",
+      "other": "bedrooms"
+    },
+    "bathroom": {
+      "one": "bathroom",
+      "few": "bathrooms",
+      "other": "bathrooms"
+    },
     "explore": "Explore in 3D",
     "gallery": "View gallery"
   },
@@ -83,7 +107,7 @@
   },
   "amenities": {
     "title": "At home *in Varna",
-    "description": "The 60 m² apartment sleeps four. Take your morning coffee out onto the balcony or settle into the yellow armchair with a book."
+    "description": "The {area} m² apartment sleeps up to {guests}. Take your morning coffee out onto the balcony or settle into the yellow armchair with a book."
   },
   "items": {
     "wifi": {
@@ -95,7 +119,7 @@
       "detail": "Living room and bedroom"
     },
     "beds": {
-      "title": "Two beds",
+      "title": "Sleeping arrangements",
       "detail": "Double bed and sofa bed"
     },
     "cooking": {

@@ -1,9 +1,21 @@
 {
   "meta": {
-    "area": "Centrul vechi al Varnei, Bulgaria",
-    "city": "Varna, Bulgaria",
-    "description": "Apartament cu un dormitor pentru până la patru oaspeți, pe strada Preslav din centrul vechi al Varnei. Descoperă camerele în 3D, vezi fotografiile și alege unde să rezervi.",
-    "summary": "Balcon privat, dormitor cu pat dublu și loc pentru patru persoane aproape de Marea Neagră."
+    "title": "Apartament în centrul vechi al Varnei",
+    "description": "Apartament pentru până la {guests} persoane în centrul vechi al Varnei, cu dormitor separat, balcon privat și bucătărie. Vezi fotografiile și turul 3D.",
+    "summary": "Descoperă în 3D apartamentul cu balcon privat și dormitor separat de pe strada Preslav din Varna. Loc pentru până la {guests} persoane.",
+    "category": "Apartament întreg"
+  },
+  "expanded": {
+    "title": "Două dormitoare în centrul Varnei",
+    "description": "Apartament pentru până la {guests} persoane în centrul vechi al Varnei. Două dormitoare, două balcoane private și bucătărie. Vezi pozele și turul 3D.",
+    "summary": "Două dormitoare, fiecare cu balcon propriu, în centrul vechi al Varnei. Descoperă în 3D apartamentul pentru până la {guests} persoane.",
+    "beds": "Două dormitoare și o canapea extensibilă",
+    "ac": "În sufragerie și în dormitorul principal",
+    "terrace": "Două balcoane private",
+    "bedroom": "Dormitor principal",
+    "balcony": "Primul balcon",
+    "overview": "În stânga intrării se află dormitorul principal. La dreapta, holul duce spre al doilea dormitor, bucătărie și sufragerie. Fiecare dormitor are balcon propriu.",
+    "plan": "Baia este în fața intrării. Din hol se intră în ambele dormitoare. La al doilea balcon se ajunge doar prin al doilea dormitor."
   },
   "nav": {
     "home": "Acasă",
@@ -25,9 +37,21 @@
   "hero": {
     "overview": "Prezentarea apartamentului",
     "place": "Centrul vechi, Varna, Bulgaria",
-    "guests": "4 oaspeți",
-    "bedroom": "1 dormitor",
-    "bathroom": "1 baie",
+    "guests": {
+      "one": "oaspete",
+      "few": "oaspeți",
+      "other": "oaspeți"
+    },
+    "bedroom": {
+      "one": "dormitor",
+      "few": "dormitoare",
+      "other": "dormitoare"
+    },
+    "bathroom": {
+      "one": "baie",
+      "few": "băi",
+      "other": "băi"
+    },
     "explore": "Tur 3D",
     "gallery": "Vezi galeria"
   },
@@ -83,7 +107,7 @@
   },
   "amenities": {
     "title": "Ca acasă *în Varna",
-    "description": "Apartamentul de 60 m² poate găzdui până la patru persoane. Savurează cafeaua de dimineață pe balcon sau așază-te cu o carte în fotoliul galben."
+    "description": "Apartamentul de {area} m² poate găzdui până la {guests} persoane. Savurează cafeaua de dimineață pe balcon sau așază-te cu o carte în fotoliul galben."
   },
   "items": {
     "wifi": {
@@ -95,7 +119,7 @@
       "detail": "În sufragerie și în dormitor"
     },
     "beds": {
-      "title": "Două paturi",
+      "title": "Locuri de dormit",
       "detail": "Pat dublu și canapea extensibilă"
     },
     "cooking": {

@@ -1,9 +1,21 @@
 {
   "meta": {
-    "area": "Stare Miasto w Warnie, Bułgaria",
-    "city": "Warna, Bułgaria",
-    "description": "Apartament z jedną sypialnią dla maksymalnie czterech osób przy ulicy Preslav na Starym Mieście w Warnie. Obejrzyj zdjęcia i spacer 3D, a następnie wybierz serwis rezerwacyjny.",
-    "summary": "Prywatny balkon, sypialnia z podwójnym łóżkiem i miejsce dla czterech osób blisko Morza Czarnego."
+    "title": "Apartament na Starym Mieście w Warnie",
+    "description": "Apartament dla maksymalnie {guests} osób na Starym Mieście w Warnie. Osobna sypialnia, prywatny balkon i kuchnia. Zobacz zdjęcia i wybierz się na spacer 3D.",
+    "summary": "Zajrzyj do apartamentu z prywatnym balkonem i osobną sypialnią przy ulicy Preslav w Warnie. Miejsce dla maksymalnie {guests} osób.",
+    "category": "Cały apartament"
+  },
+  "expanded": {
+    "title": "Dwie sypialnie w centrum Warny",
+    "description": "Apartament dla maksymalnie {guests} osób na Starym Mieście w Warnie. Dwie sypialnie, dwa prywatne balkony i kuchnia. Zobacz zdjęcia i spacer 3D.",
+    "summary": "Dwie sypialnie z osobnymi balkonami w sercu Warny. Zobacz apartament dla maksymalnie {guests} osób podczas spaceru 3D.",
+    "beds": "Dwie sypialnie i rozkładana sofa",
+    "ac": "W salonie i głównej sypialni",
+    "terrace": "Dwa prywatne balkony",
+    "bedroom": "Główna sypialnia",
+    "balcony": "Pierwszy balkon",
+    "overview": "Na lewo od wejścia znajduje się główna sypialnia. Korytarz po prawej prowadzi do drugiej sypialni, kuchni i salonu. Każda sypialnia ma własny balkon.",
+    "plan": "Łazienka znajduje się naprzeciwko wejścia. Z korytarza można wejść do obu sypialni. Na drugi balkon wychodzi się wyłącznie z drugiej sypialni."
   },
   "nav": {
     "home": "Strona główna",
@@ -25,9 +37,21 @@
   "hero": {
     "overview": "Informacje o apartamencie",
     "place": "Stare Miasto, Warna, Bułgaria",
-    "guests": "4 gości",
-    "bedroom": "1 sypialnia",
-    "bathroom": "1 łazienka",
+    "guests": {
+      "one": "gość",
+      "few": "gości",
+      "other": "gości"
+    },
+    "bedroom": {
+      "one": "sypialnia",
+      "few": "sypialnie",
+      "other": "sypialni"
+    },
+    "bathroom": {
+      "one": "łazienka",
+      "few": "łazienki",
+      "other": "łazienek"
+    },
     "explore": "Spacer 3D",
     "gallery": "Galeria"
   },
@@ -83,7 +107,7 @@
   },
   "amenities": {
     "title": "Jak w domu *w Warnie",
-    "description": "Apartament o powierzchni 60 m² mieści cztery osoby. Wypij poranną kawę na balkonie albo usiądź z książką w żółtym fotelu."
+    "description": "W apartamencie o powierzchni {area} m² może nocować do {guests} osób. Wypij poranną kawę na balkonie albo usiądź z książką w żółtym fotelu."
   },
   "items": {
     "wifi": {
@@ -95,7 +119,7 @@
       "detail": "W salonie i sypialni"
     },
     "beds": {
-      "title": "Miejsce dla czworga",
+      "title": "Miejsca do spania",
       "detail": "Podwójne łóżko i rozkładana sofa"
     },
     "cooking": {
