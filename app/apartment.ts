@@ -61,7 +61,7 @@ export const photos: Photo[] = Object.keys(rooms).flatMap(room =>
 export const directions = "https://www.google.com/maps/search/?api=1&query=43.200806971%2C27.9157077465";
 
 export const imagePath = (id: number, size: "" | "-md" | "-sm" = "") =>
-  `/photos/${id}${size}.webp`;
+  `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/photos/${id}${size}.webp`;
 
 export const numberLabel = (value: number) => String(value).padStart(2, "0");
 export const wrap = (index: number, length: number) => (index + length) % length;

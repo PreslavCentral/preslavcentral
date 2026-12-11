@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Box, Camera, Hand, LockKeyhole, Minus, Pause, Play, Plus, RotateCcw, LoaderCircle, PanelsTopLeft } from "lucide-react";
-import { getPhoto, photos, type Photo, type Room } from "./apartment";
+import { getPhoto, imagePath, photos, type Photo, type Room } from "./apartment";
 import type { TourController } from "./model/viewer";
 
 export type View = "all" | "plan" | Room;
@@ -82,7 +82,7 @@ export default function Tour({ open }: { open: (photo: Photo) => void }) {
             </div>
             {status === "loading" && <div className="loading" role="status"><LoaderCircle />Loading the apartment…</div>}
             {status === "fallback" && <div className="model-fallback">
-              <img src={`/photos/${photo.id}-md.webp`} alt={photo.alt} />
+              <img src={imagePath(photo.id, "-md")} alt={photo.alt} />
               <p>Showing room photos because 3D is unavailable in this browser.</p>
             </div>}
           </div>

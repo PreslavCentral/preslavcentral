@@ -12,7 +12,15 @@ Use Node.js 22 and npm. From the directory containing `package.json`, run `npm c
 2. Run `npm run preview` to serve the generated `out/` directory locally.
 3. Upload the **contents** of `out/` to the web root of a static host. Keep `_next/`, `photos/` and all generated route files. On a build-based host, use `npm ci`, `npm run build` and the output directory `out`.
 
-The site uses paths relative to the domain root. Serving it under a subdirectory requires adapting the Next.js base path and the photo URLs. Serve the files over HTTP or HTTPS. The site does not require a Node.js server, database or API keys in production.
+The default build serves the site at the domain root. For a subdirectory, set `NEXT_PUBLIC_BASE_PATH` to a path such as `/preslav-central` before building. Serve the files over HTTP or HTTPS. The site does not require a Node.js server, database or API keys in production.
+
+## Deploy to GitHub Pages
+
+1. Use this project directory as the root of the GitHub repository so `.github/workflows/` and `package.json` are at the top level.
+2. In the repository's [Pages settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow), select **GitHub Actions** under **Build and deployment → Source**.
+3. Push to `main` or select **Actions → Deploy to GitHub Pages → Run workflow**. The deployment job links to the published site.
+
+The [workflow](.github/workflows/deploy-pages.yml) reads the site path from GitHub Pages, checks the TypeScript, builds the static site and publishes only `out/`. Run it again if you change the Pages domain so the asset URLs match the new address.
 
 ## Updating the site
 
