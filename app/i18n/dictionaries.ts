@@ -13,6 +13,12 @@ const dictionaries = {
   en, bg, de, ru, ro, uk, pl, tr,
 } satisfies Record<Language, typeof en>;
 
+const faqGroups = [
+  ["apartment", ["suitability", "capacity", "sleeping", "privacy", "floor", "families"]],
+  ["amenities", ["wifi", "climate", "kitchen", "linen", "household"]],
+  ["rules", ["checkIn", "pets", "smoking"]],
+] as const;
+
 // Resolve counts and availability at build time. Only the current layout
 // and the requested language cross the boundary to the client.
 export function getMessages(language: Language) {
@@ -24,21 +30,24 @@ export function getMessages(language: Language) {
     return `${n} ${form === "one" || form === "few" ? forms[form] : forms.other}`;
   }
   function fill(template: string) {
-    return template.replaceAll("{guests}", String(maxGuests)).replaceAll("{area}", String(floorAreaM2));
+    return template
+      .replaceAll("{guests}", String(maxGuests))
+      .replaceAll("{area}", String(floorAreaM2))
+      .replaceAll("{wifiMbps}", String(property.wifiMbps))
+      .replaceAll("{name}", property.name);
   }
   const meta = open ? expanded : copy.meta;
+  const answers: Partial<Record<keyof typeof en.faq.items, string>> = open ? expanded.faq : {};
   const items = {
     ...copy.items,
     wifi: {
       ...copy.items.wifi,
-      detail: copy.items.wifi.detail.replace("{wifiMbps}", String(property.wifiMbps)),
+      detail: fill(copy.items.wifi.detail),
     },
   };
   return {
     ...copy,
-    copyright: copy.copyright
-      .replace("{year}", String(new Date().getUTCFullYear()))
-      .replace("{name}", property.name),
+    copyright: fill(copy.copyright).replace("{year}", String(new Date().getUTCFullYear())),
     meta: {
       title: `${property.name} | ${meta.title}`,
       description: fill(meta.description),
@@ -52,6 +61,18 @@ export function getMessages(language: Language) {
       bathroom: count(bathrooms, copy.hero.bathroom),
     },
     amenities: { ...copy.amenities, description: fill(copy.amenities.description) },
+    faq: {
+      eyebrow: copy.faq.eyebrow,
+      title: copy.faq.title,
+      groups: faqGroups.map(([key, ids]) => ({
+        key,
+        title: copy.faq.groups[key],
+        items: ids.map(id => {
+          const { question, answer } = copy.faq.items[id];
+          return { id, question: fill(question), answer: fill(answers[id] ?? answer) };
+        }),
+      })),
+    },
     items: open ? {
       ...items,
       beds: { ...copy.items.beds, detail: expanded.beds },

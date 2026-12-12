@@ -15,7 +15,11 @@
     "bedroom": "Ana yatak odası",
     "balcony": "Birinci balkon",
     "overview": "Salon sokağa bakar. İki yatak odasının da kendi balkonu vardır. Ana yatak odasının balkonu arka bahçeye bakar.",
-    "plan": "Banyo girişin tam karşısındadır. Her iki yatak odasına da koridordan girilir. İkinci balkona yalnızca ikinci yatak odasından çıkılır."
+    "plan": "Banyo girişin tam karşısındadır. Her iki yatak odasına da koridordan girilir. İkinci balkona yalnızca ikinci yatak odasından çıkılır.",
+    "faq": {
+      "sleeping": "İki ayrı yatak odası ve salonda açılır bir kanepe var.",
+      "climate": "Evet, salondaki ve ana yatak odasındaki klimalar hem soğutma hem de ısıtma sağlıyor."
+    }
   },
   "nav": {
     "home": "Ana sayfa",
@@ -32,7 +36,8 @@
     "gallery": "Galeri",
     "tour": "3D tur",
     "amenities": "Olanaklar",
-    "location": "Konum"
+    "location": "Konum",
+    "faq": "SSS"
   },
   "hero": {
     "overview": "Daireye genel bakış",
@@ -115,7 +120,7 @@
       "detail": "{wifiMbps} Mbps"
     },
     "ac": {
-      "title": "Klima",
+      "title": "Klima ve ısıtma",
       "detail": "Salonda ve yatak odasında"
     },
     "beds": {
@@ -140,11 +145,78 @@
     },
     "tv": {
       "title": "Akıllı TV",
-      "detail": "Netflix erişimi"
+      "detail": "TV kanalları ve Netflix"
     },
     "terrace": {
       "title": "Özel balkon",
       "detail": "Yatak odasından erişim"
+    }
+  },
+  "faq": {
+    "eyebrow": "Rezervasyondan önce",
+    "title": "Sıkça sorulan *sorular",
+    "groups": {
+      "apartment": "Daire hakkında",
+      "amenities": "Sunulan olanaklar",
+      "rules": "Giriş ve ev kuralları"
+    },
+    "items": {
+      "suitability": {
+        "question": "Daire kimler için uygun?",
+        "answer": "Daire tatilciler, iş seyahatine çıkanlar ve dijital göçebeler için idealdir."
+      },
+      "capacity": {
+        "question": "{name} en fazla kaç kişiyi ağırlayabilir?",
+        "answer": "Şu anda dairede en fazla {guests} kişi konaklayabilir."
+      },
+      "sleeping": {
+        "question": "Yatak düzeni nasıl?",
+        "answer": "Yatak odasında çift kişilik bir yatak, salonda ise açılır bir kanepe var."
+      },
+      "privacy": {
+        "question": "Daire yalnızca bize mi ait olacak?",
+        "answer": "Evet, dairede yalnızca siz kalacaksınız."
+      },
+      "floor": {
+        "question": "Daire kaçıncı katta ve binada asansör var mı?",
+        "answer": "Daire ikinci katta. Daireye yalnızca merdivenle çıkılabiliyor."
+      },
+      "families": {
+        "question": "Daire çocuklu aileler için uygun mu?",
+        "answer": "Evet, her yaştan çocuğu ağırlıyoruz. Bebek arabası getirirseniz merdivenlerden yukarı taşımanız gerekecek."
+      },
+      "wifi": {
+        "question": "Wi-Fi hızı ne kadar? Uzaktan çalışma için uygun mu?",
+        "answer": "Hızlı Wi-Fi ({wifiMbps} Mbps) mevcuttur. Uzaktan çalışma, görüntülü görüşme, çevrimiçi yayın izleme ve benzeri etkinlikler için uygundur."
+      },
+      "climate": {
+        "question": "Dairede klima ve ısıtma var mı?",
+        "answer": "Evet, salondaki ve yatak odasındaki klimalar hem soğutma hem de ısıtma sağlıyor."
+      },
+      "kitchen": {
+        "question": "Mutfak tam donanımlı mı?",
+        "answer": "Evet, tabak, çatal bıçak takımı, mutfak gereçleri ve pişirme kapları sağlıyoruz. Mutfakta iki gözlü ocak, davlumbaz, fırın, buzdolabı, bulaşık makinesi, su ısıtıcısı ve kapsüllü kahve makinesi var."
+      },
+      "linen": {
+        "question": "Nevresim, havlu ve kişisel bakım ürünleri sağlanıyor mu?",
+        "answer": "Evet, temiz nevresim, havlu ve kişisel bakım ürünleri sağlıyoruz."
+      },
+      "household": {
+        "question": "Dairede başka hangi ev eşyaları var?",
+        "answer": "Dairede ütü, ütü masası, saç kurutma makinesi, el fırçası ve faraş var."
+      },
+      "checkIn": {
+        "question": "Daireye kendi başıma giriş yapabilir miyim?",
+        "answer": "Evet, anahtarları kilitli anahtar kutusundan alıp daireye kendi başınıza giriş yapabilirsiniz."
+      },
+      "pets": {
+        "question": "Evcil hayvan kabul ediliyor mu?",
+        "answer": "Hayır, daireye evcil hayvan kabul edilmiyor."
+      },
+      "smoking": {
+        "question": "Sigara içilebilir mi?",
+        "answer": "Hayır, sigara ve elektronik sigara kullanımı yasaktır."
+      }
     }
   },
   "location": {

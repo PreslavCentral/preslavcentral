@@ -15,7 +15,11 @@
     "bedroom": "Main bedroom",
     "balcony": "Main balcony",
     "overview": "The living room faces the street. Each bedroom has its own balcony, and the main bedroom’s balcony overlooks the backyard.",
-    "plan": "The bathroom faces the entrance. Both bedrooms open off the hall, and the second balcony is accessible only through the second bedroom."
+    "plan": "The bathroom faces the entrance. Both bedrooms open off the hall, and the second balcony is accessible only through the second bedroom.",
+    "faq": {
+      "sleeping": "There are two separate bedrooms and a sofa bed in the living room.",
+      "climate": "Yes. The air conditioners in the living room and main bedroom provide both cooling and heating."
+    }
   },
   "nav": {
     "home": "Home",
@@ -32,7 +36,8 @@
     "gallery": "Gallery",
     "tour": "3D Tour",
     "amenities": "Amenities",
-    "location": "Location"
+    "location": "Location",
+    "faq": "FAQ"
   },
   "hero": {
     "overview": "Apartment overview",
@@ -115,7 +120,7 @@
       "detail": "{wifiMbps} Mbps"
     },
     "ac": {
-      "title": "Air conditioning",
+      "title": "Air conditioning and heating",
       "detail": "Living room and bedroom"
     },
     "beds": {
@@ -140,11 +145,78 @@
     },
     "tv": {
       "title": "Smart TV",
-      "detail": "Netflix available"
+      "detail": "TV channels and Netflix"
     },
     "terrace": {
       "title": "Private balcony",
       "detail": "Access from the bedroom"
+    }
+  },
+  "faq": {
+    "eyebrow": "Before you book",
+    "title": "Frequently asked *questions",
+    "groups": {
+      "apartment": "The apartment",
+      "amenities": "What’s included",
+      "rules": "Check-in and house rules"
+    },
+    "items": {
+      "suitability": {
+        "question": "Who is the apartment suitable for?",
+        "answer": "The apartment is ideal for people on vacation, business travellers and digital nomads."
+      },
+      "capacity": {
+        "question": "How many guests can stay at {name}?",
+        "answer": "Currently the flat can accommodate up to {guests} guests."
+      },
+      "sleeping": {
+        "question": "What are the sleeping arrangements?",
+        "answer": "There’s a double bed in the bedroom and a sofa bed in the living room."
+      },
+      "privacy": {
+        "question": "Will we have the apartment to ourselves?",
+        "answer": "Yes. Only your group stays here."
+      },
+      "floor": {
+        "question": "Which floor is the apartment on, and is there a lift?",
+        "answer": "The apartment is on the second floor. Access is by stairs only."
+      },
+      "families": {
+        "question": "Is the apartment suitable for families with children?",
+        "answer": "Yes, children of all ages are welcome. If you bring a pushchair, you’ll need to carry it up the stairs."
+      },
+      "wifi": {
+        "question": "How fast is the Wi-Fi, and can I work remotely?",
+        "answer": "Fast Wi-Fi is available ({wifiMbps}Mbps). Suitable for remote work, video calls, streaming, etc."
+      },
+      "climate": {
+        "question": "Is there air conditioning and heating?",
+        "answer": "Yes. The air conditioners in the living room and bedroom provide both cooling and heating."
+      },
+      "kitchen": {
+        "question": "Is the kitchen fully equipped?",
+        "answer": "Yes. We provide plates, utensils and cookware. The kitchen has a two-ring hob, an extractor fan, an oven, a fridge, a dishwasher, a kettle and a pod coffee machine."
+      },
+      "linen": {
+        "question": "Are bed linen, towels and toiletries provided?",
+        "answer": "Yes. We provide fresh bed linen, towels and toiletries."
+      },
+      "household": {
+        "question": "What other household items are provided?",
+        "answer": "We provide an iron and ironing board, a hair dryer, and a dustpan and brush."
+      },
+      "checkIn": {
+        "question": "Is self check-in available?",
+        "answer": "Yes. You can collect the keys from a lockbox and let yourself in."
+      },
+      "pets": {
+        "question": "Are pets allowed?",
+        "answer": "No, pets aren’t allowed in the apartment."
+      },
+      "smoking": {
+        "question": "Is smoking allowed?",
+        "answer": "No. Smoking and vaping are not allowed."
+      }
     }
   },
   "location": {

@@ -15,7 +15,11 @@
     "bedroom": "Hauptschlafzimmer",
     "balcony": "Erster Balkon",
     "overview": "Das Wohnzimmer liegt zur Straße hin. Beide Schlafzimmer haben einen eigenen Balkon. Der Balkon des Hauptschlafzimmers geht zum Hinterhof.",
-    "plan": "Das Bad liegt gegenüber dem Eingang. Beide Schlafzimmer gehen vom Flur ab. Den zweiten Balkon erreichen Sie nur über das zweite Schlafzimmer."
+    "plan": "Das Bad liegt gegenüber dem Eingang. Beide Schlafzimmer gehen vom Flur ab. Den zweiten Balkon erreichen Sie nur über das zweite Schlafzimmer.",
+    "faq": {
+      "sleeping": "Es gibt zwei separate Schlafzimmer und ein Schlafsofa im Wohnzimmer.",
+      "climate": "Ja, mit den Klimaanlagen im Wohnzimmer und im Hauptschlafzimmer können Sie sowohl kühlen als auch heizen."
+    }
   },
   "nav": {
     "home": "Startseite",
@@ -32,7 +36,8 @@
     "gallery": "Galerie",
     "tour": "3D-Rundgang",
     "amenities": "Ausstattung",
-    "location": "Lage"
+    "location": "Lage",
+    "faq": "FAQ"
   },
   "hero": {
     "overview": "Die Wohnung im Überblick",
@@ -115,7 +120,7 @@
       "detail": "{wifiMbps} Mbit/s"
     },
     "ac": {
-      "title": "Klimaanlage",
+      "title": "Klimaanlage und Heizung",
       "detail": "Im Wohn- und Schlafzimmer"
     },
     "beds": {
@@ -140,11 +145,78 @@
     },
     "tv": {
       "title": "Smart-TV",
-      "detail": "Netflix verfügbar"
+      "detail": "TV-Sender und Netflix"
     },
     "terrace": {
       "title": "Eigener Balkon",
       "detail": "Zugang vom Schlafzimmer"
+    }
+  },
+  "faq": {
+    "eyebrow": "Vor der Buchung",
+    "title": "Häufig gestellte *Fragen",
+    "groups": {
+      "apartment": "Die Wohnung",
+      "amenities": "Ausstattung",
+      "rules": "Anreise und Hausregeln"
+    },
+    "items": {
+      "suitability": {
+        "question": "Für wen eignet sich die Wohnung?",
+        "answer": "Die Wohnung ist ideal für Urlauber, Geschäftsreisende und digitale Nomaden."
+      },
+      "capacity": {
+        "question": "Wie viele Gäste können im {name} übernachten?",
+        "answer": "Derzeit bietet die Wohnung Platz für bis zu {guests} Gäste."
+      },
+      "sleeping": {
+        "question": "Welche Schlafmöglichkeiten gibt es?",
+        "answer": "Im Schlafzimmer steht ein Doppelbett, im Wohnzimmer ein Schlafsofa."
+      },
+      "privacy": {
+        "question": "Haben wir die Wohnung für uns allein?",
+        "answer": "Ja, Sie haben die Wohnung für sich allein."
+      },
+      "floor": {
+        "question": "In welcher Etage liegt die Wohnung und gibt es einen Aufzug?",
+        "answer": "Die Wohnung liegt in der zweiten Etage und ist nur über die Treppe erreichbar."
+      },
+      "families": {
+        "question": "Ist die Wohnung für Familien mit Kindern geeignet?",
+        "answer": "Ja, Kinder jeden Alters sind willkommen. Wenn Sie einen Kinderwagen mitbringen, müssen Sie ihn die Treppe hinauftragen."
+      },
+      "wifi": {
+        "question": "Wie schnell ist das WLAN und eignet es sich fürs Homeoffice?",
+        "answer": "Schnelles WLAN ({wifiMbps} Mbit/s) ist verfügbar. Es eignet sich für die Arbeit im Homeoffice, Videoanrufe, Streaming und mehr."
+      },
+      "climate": {
+        "question": "Gibt es eine Klimaanlage und eine Heizung?",
+        "answer": "Ja, mit den Klimaanlagen im Wohnzimmer und im Schlafzimmer können Sie sowohl kühlen als auch heizen."
+      },
+      "kitchen": {
+        "question": "Ist die Küche voll ausgestattet?",
+        "answer": "Ja, Teller, Besteck, Küchenutensilien und Kochgeschirr sind vorhanden. Die Küche verfügt über ein Kochfeld mit zwei Platten, eine Dunstabzugshaube, einen Backofen, einen Kühlschrank, einen Geschirrspüler, einen Wasserkocher und eine Kapselkaffeemaschine."
+      },
+      "linen": {
+        "question": "Sind Bettwäsche, Handtücher und Pflegeprodukte vorhanden?",
+        "answer": "Ja, wir stellen frische Bettwäsche, Handtücher und Pflegeprodukte bereit."
+      },
+      "household": {
+        "question": "Welche Haushaltsartikel gibt es außerdem?",
+        "answer": "Ein Bügeleisen, ein Bügelbrett, ein Haartrockner sowie Handfeger und Kehrschaufel stehen Ihnen zur Verfügung."
+      },
+      "checkIn": {
+        "question": "Kann ich selbstständig einchecken?",
+        "answer": "Ja, Sie können die Schlüssel aus einem Schlüsseltresor nehmen und selbstständig einchecken."
+      },
+      "pets": {
+        "question": "Sind Haustiere erlaubt?",
+        "answer": "Nein, Haustiere sind in der Wohnung nicht gestattet."
+      },
+      "smoking": {
+        "question": "Ist Rauchen erlaubt?",
+        "answer": "Nein, Rauchen und Dampfen sind nicht gestattet."
+      }
     }
   },
   "location": {

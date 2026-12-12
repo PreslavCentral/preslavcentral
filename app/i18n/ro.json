@@ -15,7 +15,11 @@
     "bedroom": "Dormitor principal",
     "balcony": "Primul balcon",
     "overview": "Sufrageria are vedere spre stradă. Fiecare dormitor are balcon propriu, iar cel al dormitorului principal dă spre curtea din spate.",
-    "plan": "Baia este în fața intrării. Din hol se intră în ambele dormitoare. La al doilea balcon se ajunge doar prin al doilea dormitor."
+    "plan": "Baia este în fața intrării. Din hol se intră în ambele dormitoare. La al doilea balcon se ajunge doar prin al doilea dormitor.",
+    "faq": {
+      "sleeping": "Apartamentul are două dormitoare separate și o canapea extensibilă în sufragerie.",
+      "climate": "Da, aparatele de aer condiționat din sufragerie și din dormitorul principal asigură atât răcirea, cât și încălzirea."
+    }
   },
   "nav": {
     "home": "Acasă",
@@ -32,7 +36,8 @@
     "gallery": "Galerie",
     "tour": "Tur 3D",
     "amenities": "Facilități",
-    "location": "Localizare"
+    "location": "Localizare",
+    "faq": "Întrebări"
   },
   "hero": {
     "overview": "Prezentarea apartamentului",
@@ -115,7 +120,7 @@
       "detail": "{wifiMbps} Mbps"
     },
     "ac": {
-      "title": "Aer condiționat",
+      "title": "Aer condiționat și încălzire",
       "detail": "În sufragerie și în dormitor"
     },
     "beds": {
@@ -140,11 +145,78 @@
     },
     "tv": {
       "title": "Smart TV",
-      "detail": "Netflix disponibil"
+      "detail": "Canale TV și Netflix"
     },
     "terrace": {
       "title": "Balcon privat",
       "detail": "Acces din dormitor"
+    }
+  },
+  "faq": {
+    "eyebrow": "Înainte de rezervare",
+    "title": "Întrebări *frecvente",
+    "groups": {
+      "apartment": "Apartamentul",
+      "amenities": "Ce este inclus",
+      "rules": "Sosire și reguli"
+    },
+    "items": {
+      "suitability": {
+        "question": "Pentru cine este potrivit apartamentul?",
+        "answer": "Apartamentul este ideal pentru turiști, persoane aflate în călătorii de afaceri și nomazi digitali."
+      },
+      "capacity": {
+        "question": "Câte persoane se pot caza la {name}?",
+        "answer": "În prezent, apartamentul poate găzdui până la {guests} persoane."
+      },
+      "sleeping": {
+        "question": "Ce locuri de dormit sunt disponibile?",
+        "answer": "În dormitor este un pat dublu, iar în sufragerie o canapea extensibilă."
+      },
+      "privacy": {
+        "question": "Vom avea apartamentul doar pentru noi?",
+        "answer": "Da, apartamentul este doar pentru voi."
+      },
+      "floor": {
+        "question": "La ce etaj este apartamentul și există lift?",
+        "answer": "Apartamentul este la etajul al doilea. Accesul se face doar pe scări."
+      },
+      "families": {
+        "question": "Este apartamentul potrivit pentru familii cu copii?",
+        "answer": "Da, copiii de toate vârstele sunt bineveniți. Dacă vii cu un cărucior, va trebui să îl urci pe scări."
+      },
+      "wifi": {
+        "question": "Ce viteză are conexiunea Wi-Fi și pot lucra de la distanță?",
+        "answer": "Ai la dispoziție Wi-Fi rapid ({wifiMbps} Mbps), potrivit pentru lucrul de la distanță, apeluri video, streaming și multe altele."
+      },
+      "climate": {
+        "question": "Există aer condiționat și încălzire?",
+        "answer": "Da, aparatele de aer condiționat din sufragerie și din dormitor asigură atât răcirea, cât și încălzirea."
+      },
+      "kitchen": {
+        "question": "Bucătăria este complet utilată?",
+        "answer": "Da, ai la dispoziție farfurii, tacâmuri, ustensile și vase de gătit. Bucătăria are o plită cu două zone de gătit, hotă, cuptor, frigider, mașină de spălat vase, fierbător și espressor cu capsule."
+      },
+      "linen": {
+        "question": "Sunt incluse lenjeria de pat, prosoapele și articolele de toaletă?",
+        "answer": "Da, oferim lenjerie de pat și prosoape curate, precum și articole de toaletă."
+      },
+      "household": {
+        "question": "Ce alte articole de uz casnic sunt disponibile?",
+        "answer": "Ai la dispoziție un fier de călcat, o masă de călcat, un uscător de păr, o perie de măturat și un făraș."
+      },
+      "checkIn": {
+        "question": "Este posibilă cazarea pe cont propriu?",
+        "answer": "Da, poți lua cheile din cutia securizată și te poți caza pe cont propriu."
+      },
+      "pets": {
+        "question": "Sunt permise animalele de companie?",
+        "answer": "Nu, animalele de companie nu sunt permise în apartament."
+      },
+      "smoking": {
+        "question": "Este permis fumatul?",
+        "answer": "Nu, fumatul și utilizarea țigărilor electronice sunt interzise."
+      }
     }
   },
   "location": {

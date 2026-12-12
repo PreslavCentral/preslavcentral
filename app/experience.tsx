@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
 import {
   CalendarDays, Check, ChevronUp, Coffee, CookingPot, DoorOpen, ExternalLink,
-  MapPin, Menu, ShowerHead, Snowflake, Sofa, Tv, WashingMachine, Wifi, X,
+  House, KeyRound, MapPin, Menu, ShowerHead, Snowflake, Sofa, Tv, WashingMachine, Wifi, X,
 } from "lucide-react";
 import { directions, getPhoto, providers, type Photo } from "./apartment";
 import { Gallery, Hero, Lightbox, Modal, Picture } from "./media";
@@ -13,7 +13,7 @@ import LanguageMenu from "./language-menu";
 import type { Language } from "./i18n/languages";
 import { Heading, MessagesProvider, useMessages, type Messages } from "./i18n/messages";
 
-const sections = ["overview", "gallery", "tour", "amenities", "location"] as const;
+const sections = ["overview", "gallery", "tour", "amenities", "location", "faq"] as const;
 const amenities = [
   [Wifi, "wifi"], [Snowflake, "ac"], [Sofa, "beds"], [CookingPot, "cooking"],
   [Coffee, "coffee"], [ShowerHead, "shower"], [WashingMachine, "laundry"],
@@ -169,6 +169,36 @@ function Location() {
   );
 }
 
+const faqIcons = { apartment: House, amenities: Coffee, rules: KeyRound };
+
+function Faq() {
+  const { faq, links } = useMessages();
+  return (
+    <section id="faq" className="faq section" aria-label={links.faq}>
+      <div className="wrap">
+        <p className="eyebrow">{faq.eyebrow}</p>
+        <Heading text={faq.title} />
+        {faq.groups.map(({ key, title, items }) => {
+          const Icon = faqIcons[key];
+          return (
+            <div className="faq-group" key={key}>
+              <h3><Icon aria-hidden="true" />{title}</h3>
+              <div>
+                {items.map(({ id, question, answer }) => (
+                  <details key={id} name="faq">
+                    <summary>{question}<span aria-hidden="true" /></summary>
+                    <p className="prose">{answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export default function Experience({ language, messages }: { language: Language; messages: Messages }) {
   return (
     <MessagesProvider value={messages}>
@@ -190,6 +220,7 @@ function Apartment({ language }: { language: Language }) {
         <Tour open={setModal} />
         <Amenities />
         <Location />
+        <Faq />
         <section className="booking-section" aria-label={booking.choose}>
           <div className="wrap"><BookingContent /></div>
         </section>

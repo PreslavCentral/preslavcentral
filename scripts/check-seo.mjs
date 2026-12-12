@@ -86,7 +86,11 @@ function checkPage(path, code) {
   const description = meta("description");
   const labels = json("app/i18n/" + code + ".json");
   const copy = open ? labels.expanded : labels.meta;
-  const fill = text => text.replaceAll("{guests}", String(settings.maxGuests));
+  const fill = text => text
+    .replaceAll("{guests}", String(settings.maxGuests))
+    .replaceAll("{area}", String(settings.floorAreaM2))
+    .replaceAll("{wifiMbps}", String(settings.wifiMbps))
+    .replaceAll("{name}", settings.name);
   assert.equal(title, settings.name + " | " + copy.title);
   assert.equal(description, fill(copy.description));
   assert.equal($("html").attr("lang"), code);
@@ -115,7 +119,22 @@ function checkPage(path, code) {
   assert.deepEqual(counts, [settings.maxGuests, rooms, settings.bathrooms], "Guest and room counts in " + path);
   assert.equal($(".closed-pin").length, open ? 0 : 1);
   assert.equal($(".model-note").text().includes(labels.tour.unavailable), !open);
-  assert.ok($("main").text().includes(fill(labels.amenities.description).replace("{area}", String(settings.floorAreaM2))));
+  assert.ok($("main").text().includes(fill(labels.amenities.description)));
+
+  // The full FAQ must be readable in the static HTML, including collapsed answers.
+  assert.equal(field('nav a[href="#faq"]', "text"), labels.links.faq);
+  assert.equal(field("#faq h2", "text"), labels.faq.title.replace("*", ""));
+  const questions = $("#faq details").toArray();
+  assert.equal(questions.length, Object.keys(labels.faq.items).length, path);
+  assert.equal($("#faq details[open]").length, 0, `FAQ must start collapsed in ${path}`);
+  assert.equal($('#faq details[name="faq"]').length, questions.length, `All FAQ questions must share one group in ${path}`);
+  for (const [id, { question, answer }] of Object.entries(labels.faq.items)) {
+    const item = questions.find(el => $(el).children("summary").text() === fill(question));
+    assert.ok(item, `Missing FAQ question ${id} in ${path}`);
+    const expected = open ? labels.expanded.faq[id] ?? answer : answer;
+    assert.equal($(item).children("p").text(), fill(expected), `FAQ answer ${id} in ${path}`);
+  }
+
   assert.ok($("main img").length > 0);
   $("img").each((_, el) => {
     const { src, alt, width, height, srcset } = el.attribs;

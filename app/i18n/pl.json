@@ -15,7 +15,11 @@
     "bedroom": "Główna sypialnia",
     "balcony": "Pierwszy balkon",
     "overview": "Okna salonu wychodzą na ulicę. Każda sypialnia ma własny balkon. Z balkonu głównej sypialni widać podwórze.",
-    "plan": "Łazienka znajduje się naprzeciwko wejścia. Z korytarza można wejść do obu sypialni. Na drugi balkon wychodzi się wyłącznie z drugiej sypialni."
+    "plan": "Łazienka znajduje się naprzeciwko wejścia. Z korytarza można wejść do obu sypialni. Na drugi balkon wychodzi się wyłącznie z drugiej sypialni.",
+    "faq": {
+      "sleeping": "W apartamencie są dwie oddzielne sypialnie oraz rozkładana sofa w salonie.",
+      "climate": "Tak, klimatyzatory w salonie i głównej sypialni służą zarówno do chłodzenia, jak i ogrzewania."
+    }
   },
   "nav": {
     "home": "Strona główna",
@@ -32,7 +36,8 @@
     "gallery": "Galeria",
     "tour": "Spacer 3D",
     "amenities": "Udogodnienia",
-    "location": "Lokalizacja"
+    "location": "Lokalizacja",
+    "faq": "FAQ"
   },
   "hero": {
     "overview": "Informacje o apartamencie",
@@ -115,7 +120,7 @@
       "detail": "{wifiMbps} Mb/s"
     },
     "ac": {
-      "title": "Klimatyzacja",
+      "title": "Klimatyzacja i ogrzewanie",
       "detail": "W salonie i sypialni"
     },
     "beds": {
@@ -140,11 +145,78 @@
     },
     "tv": {
       "title": "Smart TV",
-      "detail": "Dostęp do serwisu Netflix"
+      "detail": "Kanały telewizyjne i Netflix"
     },
     "terrace": {
       "title": "Prywatny balkon",
       "detail": "Wyjście z sypialni"
+    }
+  },
+  "faq": {
+    "eyebrow": "Przed rezerwacją",
+    "title": "Najczęściej zadawane *pytania",
+    "groups": {
+      "apartment": "Apartament",
+      "amenities": "Wyposażenie",
+      "rules": "Zameldowanie i zasady pobytu"
+    },
+    "items": {
+      "suitability": {
+        "question": "Dla kogo jest odpowiedni apartament?",
+        "answer": "Apartament sprawdzi się dla osób na wakacjach, gości w podróży służbowej i cyfrowych nomadów."
+      },
+      "capacity": {
+        "question": "Ile osób może się zatrzymać w {name}?",
+        "answer": "Obecnie w apartamencie może nocować do {guests} osób."
+      },
+      "sleeping": {
+        "question": "Jakie są miejsca do spania?",
+        "answer": "W sypialni jest podwójne łóżko, a w salonie rozkładana sofa."
+      },
+      "privacy": {
+        "question": "Czy będziemy mieć apartament tylko dla siebie?",
+        "answer": "Tak, apartament jest do Waszej wyłącznej dyspozycji."
+      },
+      "floor": {
+        "question": "Na którym piętrze jest apartament i czy w budynku jest winda?",
+        "answer": "Apartament jest na drugim piętrze. Można do niego wejść wyłącznie po schodach."
+      },
+      "families": {
+        "question": "Czy apartament jest odpowiedni dla rodzin z dziećmi?",
+        "answer": "Tak, dzieci w każdym wieku są mile widziane. Jeśli zabieracie wózek dziecięcy, trzeba go będzie wnieść po schodach."
+      },
+      "wifi": {
+        "question": "Jak szybkie jest Wi-Fi i czy nadaje się do pracy zdalnej?",
+        "answer": "Dostępne jest szybkie Wi-Fi ({wifiMbps} Mb/s). Sprawdzi się m.in. do pracy zdalnej, rozmów wideo i streamingu."
+      },
+      "climate": {
+        "question": "Czy w apartamencie są klimatyzacja i ogrzewanie?",
+        "answer": "Tak, klimatyzatory w salonie i sypialni służą zarówno do chłodzenia, jak i ogrzewania."
+      },
+      "kitchen": {
+        "question": "Czy kuchnia jest w pełni wyposażona?",
+        "answer": "Tak, zapewniamy talerze, sztućce, przybory kuchenne i naczynia do gotowania. W kuchni są też dwupalnikowa płyta grzewcza, okap, piekarnik, lodówka, zmywarka, czajnik i ekspres na kapsułki."
+      },
+      "linen": {
+        "question": "Czy zapewniacie pościel, ręczniki i kosmetyki?",
+        "answer": "Tak, zapewniamy świeżą pościel, ręczniki i kosmetyki."
+      },
+      "household": {
+        "question": "Jakie inne artykuły gospodarstwa domowego są dostępne?",
+        "answer": "W apartamencie są żelazko, deska do prasowania, suszarka do włosów oraz zmiotka i szufelka."
+      },
+      "checkIn": {
+        "question": "Czy można zameldować się samodzielnie?",
+        "answer": "Tak, klucze można odebrać ze skrytki i samodzielnie wejść do apartamentu."
+      },
+      "pets": {
+        "question": "Czy można przyjechać ze zwierzętami?",
+        "answer": "Nie, pobyt ze zwierzętami jest zabroniony."
+      },
+      "smoking": {
+        "question": "Czy można palić?",
+        "answer": "Nie, obowiązuje zakaz palenia, również papierosów elektronicznych."
+      }
     }
   },
   "location": {
