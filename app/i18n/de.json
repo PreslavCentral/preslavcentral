@@ -1,20 +1,20 @@
 {
   "meta": {
-    "title": "Strandnah in Warnas Altstadt",
-    "description": "Wohnung für bis zu {guests} Gäste in Warnas Altstadt mit separatem Schlafzimmer, eigenem Balkon und Küche. Jetzt Fotos und 3D-Rundgang ansehen.",
-    "summary": "In der Altstadt von Warna erwartet Sie eine Wohnung mit eigenem Balkon und Platz für bis zu {guests} Gäste. Entdecken Sie die Räume in 3D.",
+    "title": "Strandnah im Zentrum von Warna",
+    "description": "Wohnung für bis zu {guests} Gäste im Zentrum von Warna mit separatem Schlafzimmer, eigenem Balkon und Küche. Fotos und 3D-Rundgang ansehen.",
+    "summary": "Im Zentrum von Warna erwartet Sie eine Wohnung mit eigenem Balkon und Platz für bis zu {guests} Gäste. Entdecken Sie die Räume in 3D.",
     "category": "Ganze Wohnung"
   },
   "expanded": {
-    "title": "Zwei Schlafzimmer in Warnas Altstadt",
-    "description": "Wohnung für bis zu {guests} Gäste in Warnas Altstadt mit zwei Schlafzimmern, zwei Balkonen und Küche. Entdecken Sie die Räume im 3D-Rundgang.",
-    "summary": "Zwei Schlafzimmer mit je einem eigenen Balkon für bis zu {guests} Gäste in der Altstadt von Warna. Machen Sie einen 3D-Rundgang.",
+    "title": "Zwei Schlafzimmer im Zentrum von Warna",
+    "description": "Wohnung für bis zu {guests} Gäste im Zentrum von Warna mit zwei Schlafzimmern, zwei Balkonen und Küche. Entdecken Sie die Räume im 3D-Rundgang.",
+    "summary": "Zwei Schlafzimmer mit je einem eigenen Balkon für bis zu {guests} Gäste im Zentrum von Warna. Machen Sie einen 3D-Rundgang.",
     "beds": "Zwei Schlafzimmer und ein Schlafsofa",
     "ac": "Im Wohnzimmer und im Hauptschlafzimmer",
     "terrace": "Zwei eigene Balkone",
     "bedroom": "Hauptschlafzimmer",
     "balcony": "Erster Balkon",
-    "overview": "Stellen Sie Ihre Koffer ab und fühlen Sie sich in dieser Wohnung mit zwei Schlafzimmern in Warnas Altstadt wie zu Hause.",
+    "overview": "Stellen Sie Ihre Koffer ab und fühlen Sie sich in dieser Wohnung mit zwei Schlafzimmern im Herzen von Warna wie zu Hause.",
     "plan": "Das Bad liegt gegenüber dem Eingang. Beide Schlafzimmer gehen vom Flur ab. Den zweiten Balkon erreichen Sie nur über das zweite Schlafzimmer.",
     "faq": {
       "sleeping": "Es gibt zwei separate Schlafzimmer und ein Schlafsofa im Wohnzimmer.",
@@ -41,7 +41,7 @@
   },
   "hero": {
     "overview": "Die Wohnung im Überblick",
-    "place": "Altstadt, Warna, Bulgarien",
+    "place": "Stadtzentrum, Warna, Bulgarien",
     "guests": {
       "one": "Gast",
       "few": "Gäste",
@@ -63,7 +63,7 @@
     "playSlideshow": "Diashow starten"
   },
   "introduction": {
-    "description": "Vom {name} im Herzen von Warnas Altstadt blicken Sie auf die historische {street}, einst die Hauptstraße der Stadt. Nur einen kurzen Spaziergang vom Zentralstrand und vom Meeresgarten entfernt, verbindet die Wohnung den Charme der Altstadt mit modernem Komfort. Ob Sie Urlaub machen, geschäftlich unterwegs sind oder von hier aus arbeiten – fühlen Sie sich in Warna wie zu Hause.",
+    "description": "Vom {name} im historischen Stadtzentrum von Warna blicken Sie auf die {street}, einst die Hauptstraße der Stadt. Die Wohnung verbindet den Charme des Viertels mit modernem Komfort. Zum Zentralstrand und zum Meeresgarten sind es nur wenige Minuten zu Fuß. Ob Sie Urlaub machen, geschäftlich unterwegs sind oder von hier aus arbeiten – fühlen Sie sich in Warna wie zu Hause.",
     "street": "Preslav-Straße"
   },
   "gallery": {
@@ -236,11 +236,11 @@
   },
   "location": {
     "address": "Preslav-Straße 37, Warna",
-    "title": "Zu Fuß durch die *Altstadt",
-    "description": "Starten Sie mit Spezialitätenkaffee und Brunch im {cafe} gleich die Straße hinunter. 2026 wurde es zu einem der {ranking} gekürt. In den Gassen von Warnas Altstadt entdecken Sie historische Gebäude, kleine unabhängige Cafés und lokale Restaurants.",
+    "title": "Entdecken Sie die *Stadt",
+    "description": "Starten Sie mit Spezialitätenkaffee und Brunch im {cafe} gleich die Straße hinunter. 2026 wurde es zu einem der {ranking} gekürt. Schlendern Sie an historischen Gebäuden, kleinen Cafés und lokalen Restaurants vorbei und folgen Sie der Strandpromenade über das Zentrum hinaus.",
     "ranking": "100 besten Cafés der Welt",
     "maps": "In Google Maps öffnen",
-    "mapAlt": "Karte von Warnas Altstadt mit dem Preslav Central Apartment und Sehenswürdigkeiten in der Nähe.",
+    "mapAlt": "Karte des Stadtzentrums von Warna mit dem Preslav Central Apartment und Sehenswürdigkeiten in der Nähe.",
     "sea": "Schwarzes Meer",
     "nearby": "Zu Fuß erreichbar",
     "walksNote": "Und unterwegs gibt es noch viel mehr zu entdecken …",
@@ -259,7 +259,7 @@
   },
   "copyright": "© {year} {name}. Alle Rechte vorbehalten.",
   "descriptions": {
-    "all": "Stellen Sie Ihre Koffer ab und fühlen Sie sich in dieser geräumigen Wohnung in Warnas Altstadt wie zu Hause.",
+    "all": "Stellen Sie Ihre Koffer ab und fühlen Sie sich in dieser geräumigen Wohnung im Herzen von Warna wie zu Hause.",
     "plan": "Das Bad liegt direkt gegenüber dem Eingang. Das schraffierte zweite Schlafzimmer und der dazugehörige Balkon sind für Gäste geschlossen.",
     "living": "Draußen in der Preslav-Straße wird es Abend. Machen Sie es sich im großen Wohnzimmer mit Ihrer Lieblingsserie auf dem Sofa gemütlich.",
     "bedroom": "Kuscheln Sie sich nach einem Tag am Meer ins Doppelbett und gönnen Sie sich eine wohlverdiente Pause.",
@@ -319,7 +319,7 @@
     },
     "5571": {
       "title": "Straßenansicht",
-      "alt": "Eine von Bäumen gesäumte Straße mit pastellfarbenen Fassaden in Warnas Altstadt"
+      "alt": "Eine von Bäumen gesäumte Straße mit pastellfarbenen Fassaden im Zentrum von Warna"
     },
     "5573": {
       "title": "Eigener Balkon",

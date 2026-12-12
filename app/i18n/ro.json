@@ -1,20 +1,20 @@
 {
   "meta": {
-    "title": "Centrul Varnei, aproape de plajă",
-    "description": "Apartament pentru până la {guests} persoane în centrul vechi al Varnei, cu dormitor separat, balcon privat și bucătărie. Vezi fotografiile și turul 3D.",
-    "summary": "Descoperă în 3D apartamentul cu balcon privat și dormitor separat de pe strada Preslav din Varna. Loc pentru până la {guests} persoane.",
+    "title": "În centrul Varnei, aproape de plajă",
+    "description": "Apartament pentru până la {guests} persoane în centrul Varnei, cu dormitor separat, balcon privat și bucătărie. Vezi fotografiile și turul 3D.",
+    "summary": "Descoperă în 3D apartamentul din centrul Varnei, cu dormitor separat, balcon privat și loc pentru până la {guests} persoane.",
     "category": "Apartament întreg"
   },
   "expanded": {
-    "title": "Două dormitoare în centrul Varnei",
-    "description": "Apartament pentru până la {guests} persoane în centrul vechi al Varnei. Două dormitoare, două balcoane private și bucătărie. Vezi pozele și turul 3D.",
-    "summary": "Două dormitoare, fiecare cu balcon propriu, în centrul vechi al Varnei. Descoperă în 3D apartamentul pentru până la {guests} persoane.",
+    "title": "Centrul Varnei, două dormitoare",
+    "description": "Apartament pentru până la {guests} persoane în centrul Varnei. Două dormitoare, două balcoane private și bucătărie. Vezi pozele și turul 3D.",
+    "summary": "Două dormitoare, fiecare cu balcon propriu, în centrul Varnei. Descoperă în 3D apartamentul pentru până la {guests} persoane.",
     "beds": "Două dormitoare și o canapea extensibilă",
     "ac": "În sufragerie și în dormitorul principal",
     "terrace": "Două balcoane private",
     "bedroom": "Dormitor principal",
     "balcony": "Primul balcon",
-    "overview": "Lasă bagajele și simte-te ca acasă în acest apartament cu două dormitoare din centrul vechi al Varnei.",
+    "overview": "Lasă bagajele și simte-te ca acasă în acest apartament cu două dormitoare din inima Varnei.",
     "plan": "Baia este în fața intrării. Din hol se intră în ambele dormitoare. La al doilea balcon se ajunge doar prin al doilea dormitor.",
     "faq": {
       "sleeping": "Apartamentul are două dormitoare separate și o canapea extensibilă în sufragerie.",
@@ -41,7 +41,7 @@
   },
   "hero": {
     "overview": "Prezentarea apartamentului",
-    "place": "Centrul vechi, Varna, Bulgaria",
+    "place": "Centrul orașului, Varna, Bulgaria",
     "guests": {
       "one": "oaspete",
       "few": "oaspeți",
@@ -63,7 +63,7 @@
     "playSlideshow": "Pornește prezentarea"
   },
   "introduction": {
-    "description": "În inima centrului vechi al Varnei, {name} are vedere spre {street}, odinioară principala arteră a orașului. La doar câteva minute de mers pe jos de Plaja Centrală și de Grădina Mării, apartamentul îmbină farmecul orașului vechi cu tot confortul modern. Fie că ești în vacanță, călătorești în interes de serviciu sau lucrezi de la distanță, simte-te ca acasă în Varna.",
+    "description": "Situat în centrul istoric al Varnei, {name} are vedere spre {street}, odinioară principala arteră a orașului. La doar câteva minute de mers pe jos de Plaja Centrală și de Grădina Mării, apartamentul îmbină farmecul zonei cu tot confortul modern. Fie că ești în vacanță, călătorești în interes de serviciu sau lucrezi de la distanță, simte-te ca acasă în Varna.",
     "street": "Strada Preslav"
   },
   "gallery": {
@@ -236,11 +236,11 @@
   },
   "location": {
     "address": "Strada Preslav 37, Varna",
-    "title": "La pas prin *centrul vechi",
-    "description": "Începe dimineața cu o cafea de specialitate și un brunch la {cafe}, puțin mai jos pe aceeași stradă. În 2026, a intrat în {ranking}. Pe străduțele din centrul vechi al Varnei vei descoperi clădiri istorice, cafenele independente și restaurante locale.",
+    "title": "Descoperă *orașul",
+    "description": "Începe dimineața cu o cafea de specialitate și un brunch la {cafe}, puțin mai jos pe aceeași stradă. În 2026, cafeneaua a intrat în {ranking}. Descoperă străzile istorice ale Varnei, cafenelele independente și restaurantele locale, apoi continuă plimbarea pe malul mării, dincolo de centru.",
     "ranking": "topul celor mai bune 100 de cafenele din lume",
     "maps": "Deschide în Google Maps",
-    "mapAlt": "Harta centrului vechi al Varnei, pe care sunt marcate Preslav Central Apartment și atracțiile din apropiere.",
+    "mapAlt": "Harta centrului Varnei, pe care sunt marcate Preslav Central Apartment și atracțiile din apropiere.",
     "sea": "Marea Neagră",
     "nearby": "La câteva minute de mers pe jos",
     "walksNote": "Și multe altele de descoperit pe drum…",
@@ -259,7 +259,7 @@
   },
   "copyright": "© {year} {name}. Toate drepturile rezervate.",
   "descriptions": {
-    "all": "Lasă bagajele și simte-te ca acasă în acest apartament spațios din centrul vechi al Varnei.",
+    "all": "Lasă bagajele și simte-te ca acasă în acest apartament spațios din inima Varnei.",
     "plan": "Baia este chiar în fața intrării. Al doilea dormitor și balconul său, marcate prin hașuri, sunt închise pentru oaspeți.",
     "living": "Când se lasă seara pe strada Preslav, întinde-te pe canapeaua din sufrageria spațioasă și urmărește serialul preferat.",
     "bedroom": "După o zi la mare, cuibărește-te în patul dublu și bucură-te de o odihnă binemeritată.",
@@ -319,7 +319,7 @@
     },
     "5571": {
       "title": "Vedere spre stradă",
-      "alt": "Stradă cu copaci și clădiri în culori pastelate în centrul vechi al Varnei"
+      "alt": "Stradă cu copaci și clădiri în culori pastelate în centrul Varnei"
     },
     "5573": {
       "title": "Balcon privat",

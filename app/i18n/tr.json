@@ -1,20 +1,20 @@
 {
   "meta": {
-    "title": "Varna merkezinde, plaja yakın",
-    "description": "Varna’nın Eski Şehir bölgesinde {guests} kişilik, tek yatak odalı, özel balkonlu ve mutfaklı daire. Fotoğraflara göz atın ve 3D turla odaları gezin.",
-    "summary": "Varna merkezindeki özel balkonlu, tek yatak odalı dairede {guests} kişiye kadar konaklayabilirsiniz. 3D turla daireyi keşfedin.",
+    "title": "Varna şehir merkezinde, plaja yakın",
+    "description": "Varna şehir merkezinde {guests} kişilik, tek yatak odalı, özel balkonlu ve mutfaklı daire. Fotoğraflara göz atın ve 3D turla odaları gezin.",
+    "summary": "Varna’nın merkezindeki bu tek yatak odalı, özel balkonlu dairede {guests} kişiye kadar konaklayabilirsiniz. 3D turla daireyi keşfedin.",
     "category": "Dairenin tamamı"
   },
   "expanded": {
-    "title": "Varna’da iki yatak odalı daire",
-    "description": "Varna’nın Eski Şehir bölgesinde {guests} kişilik daire. İki yatak odası, iki özel balkon ve mutfak. Fotoğraflara göz atın ve 3D turla odaları gezin.",
-    "summary": "Varna merkezinde her biri özel balkonlu iki yatak odası ve {guests} kişiye kadar konaklama imkânı. 3D turla daireyi keşfedin.",
+    "title": "Varna merkezinde iki yatak odalı daire",
+    "description": "Varna şehir merkezinde {guests} kişilik daire. İki yatak odası, iki özel balkon ve mutfak. Fotoğraflara göz atın ve 3D turla odaları gezin.",
+    "summary": "Varna’nın merkezinde, her biri özel balkonlu iki yatak odası ve {guests} kişiye kadar konaklama imkânı. 3D turla daireyi keşfedin.",
     "beds": "İki yatak odası ve açılır kanepe",
     "ac": "Salonda ve ana yatak odasında",
     "terrace": "İki özel balkon",
     "bedroom": "Ana yatak odası",
     "balcony": "Birinci balkon",
-    "overview": "Valizlerinizi bırakın ve Varna’nın tarihî merkezindeki bu iki yatak odalı dairede kendinizi evinizde hissedin.",
+    "overview": "Valizlerinizi bırakın ve Varna’nın kalbindeki bu iki yatak odalı dairede kendinizi evinizde hissedin.",
     "plan": "Banyo girişin tam karşısındadır. Her iki yatak odasına da koridordan girilir. İkinci balkona yalnızca ikinci yatak odasından çıkılır.",
     "faq": {
       "sleeping": "İki ayrı yatak odası ve salonda açılır bir kanepe var.",
@@ -41,7 +41,7 @@
   },
   "hero": {
     "overview": "Daireye genel bakış",
-    "place": "Eski Şehir, Varna, Bulgaristan",
+    "place": "Şehir merkezi, Varna, Bulgaristan",
     "guests": {
       "one": "misafir",
       "few": "misafir",
@@ -63,7 +63,7 @@
     "playSlideshow": "Slayt gösterisini başlat"
   },
   "introduction": {
-    "description": "Varna’nın Eski Şehir bölgesinin kalbinde yer alan {name}, bir zamanlar şehrin ana yolu olan tarihî {street}’ne bakar. Merkez Plajı’na ve Deniz Bahçesi’ne kısa bir yürüyüş mesafesindeki daire, eski şehrin dokusunu modern yaşamın konforuyla buluşturur. İster tatil ister iş için gelin, ister uzaktan çalışın, Varna’da kendinizi evinizde hissedin.",
+    "description": "Varna’nın tarihî merkezinde yer alan {name}, bir zamanlar şehrin ana yolu olan {street}’ne bakar. Merkez Plajı’na ve Deniz Bahçesi’ne kısa bir yürüyüş mesafesindeki daire, semtin tarihî dokusunu modern yaşamın konforuyla buluşturur. İster tatil ister iş için gelin, ister uzaktan çalışın, Varna’da kendinizi evinizde hissedin.",
     "street": "Preslav Caddesi"
   },
   "gallery": {
@@ -236,11 +236,11 @@
   },
   "location": {
     "address": "Preslav Caddesi 37, Varna",
-    "title": "Eski Şehir’de *yürüyüş",
-    "description": "Güne aynı caddenin biraz ilerisindeki {cafe}’de nitelikli kahve ve brunch ile başlayın. Burası 2026’da {ranking} arasına girdi. Varna’nın tarihi merkezinde dolaşırken eski yapıları, bağımsız kafeleri ve yerel restoranları keşfedin.",
+    "title": "Şehri *keşfedin",
+    "description": "Güne aynı caddenin biraz ilerisindeki {cafe}’de nitelikli kahve ve brunch ile başlayın. Burası 2026’da {ranking} arasına girdi. Varna’nın tarihî sokaklarında dolaşın, bağımsız kafeleri ve yerel restoranları keşfedin. Ardından sahil boyunca yürüyerek şehir merkezinin ötesine geçin.",
     "ranking": "dünyanın en iyi 100 kahve dükkânı",
     "maps": "Google Haritalar’da aç",
-    "mapAlt": "Preslav Central Apartment ve yakınındaki turistik yerleri gösteren Varna Eski Şehir haritası.",
+    "mapAlt": "Preslav Central Apartment ve yakınındaki turistik yerleri gösteren Varna şehir merkezi haritası.",
     "sea": "Karadeniz",
     "nearby": "Yürüme mesafesinde",
     "walksNote": "Yol boyunca keşfedilecek daha pek çok yer var…",
@@ -259,7 +259,7 @@
   },
   "copyright": "© {year} {name}. Tüm hakları saklıdır.",
   "descriptions": {
-    "all": "Valizlerinizi bırakın ve Varna’nın tarihî merkezindeki bu ferah dairede kendinizi evinizde hissedin.",
+    "all": "Valizlerinizi bırakın ve Varna’nın kalbindeki bu ferah dairede kendinizi evinizde hissedin.",
     "plan": "Banyo girişin tam karşısındadır. Planda taralı görünen ikinci yatak odası ve balkonu misafirlerin kullanımına kapalıdır.",
     "living": "Preslav Caddesi’nde akşam olurken geniş salondaki kanepeye uzanın ve en sevdiğiniz diziyi açın.",
     "bedroom": "Deniz kenarında geçen bir günün ardından çift kişilik yatağa uzanın ve günün yorgunluğunu atın.",
@@ -319,7 +319,7 @@
     },
     "5571": {
       "title": "Sokak manzarası",
-      "alt": "Varna’nın Eski Şehir bölgesinde ağaçlarla çevrili bir sokak ve pastel renkli binalar"
+      "alt": "Varna şehir merkezinde ağaçlarla çevrili bir sokak ve pastel renkli binalar"
     },
     "5573": {
       "title": "Özel balkon",

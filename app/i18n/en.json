@@ -1,20 +1,20 @@
 {
   "meta": {
-    "title": "Varna Old Town, Near the Beach",
-    "description": "Stay in Varna’s Old Town on Preslav Street. This one-bedroom apartment sleeps up to {guests} and has a private balcony and kitchen. See the photos and 3D tour.",
-    "summary": "A private balcony, a separate bedroom and room for {guests} in Varna’s Old Town. Explore in 3D and choose where to book.",
+    "title": "Varna City Centre, Near the Beach",
+    "description": "Stay on Preslav Street in Varna’s city centre. This one-bedroom apartment sleeps up to {guests} and has a private balcony and kitchen. See photos and a 3D tour.",
+    "summary": "A private balcony, a separate bedroom and space for {guests} guests in Varna’s city centre. Explore the apartment in 3D and choose where to book.",
     "category": "Entire apartment"
   },
   "expanded": {
-    "title": "Two bedrooms in Varna Old Town",
-    "description": "Stay on Preslav Street in Varna’s Old Town. Two bedrooms, two private balconies and a kitchen for stays of up to {guests} guests. See the rooms in 3D.",
-    "summary": "Two bedrooms, each with a private balcony, for up to {guests} guests in Varna’s Old Town. Explore in 3D.",
+    "title": "Two bedrooms in Varna City Centre",
+    "description": "Stay on Preslav Street in Varna’s city centre. Two bedrooms, two private balconies and a kitchen for up to {guests} guests. See the rooms in 3D.",
+    "summary": "Two bedrooms, each with a private balcony, for up to {guests} guests in Varna’s city centre. Explore in 3D.",
     "beds": "Two bedrooms and a sofa bed",
     "ac": "Living room and main bedroom",
     "terrace": "Two private balconies",
     "bedroom": "Main bedroom",
     "balcony": "Main balcony",
-    "overview": "Set down your bags and make yourself at home in this two-bedroom apartment in Varna’s Old Town.",
+    "overview": "Set down your bags and make yourself at home in this two-bedroom apartment in the heart of Varna.",
     "plan": "The bathroom faces the entrance. Both bedrooms open off the hall, and the second balcony is accessible only through the second bedroom.",
     "faq": {
       "sleeping": "There are two separate bedrooms and a sofa bed in the living room.",
@@ -41,7 +41,7 @@
   },
   "hero": {
     "overview": "Apartment overview",
-    "place": "Old Town, Varna, Bulgaria",
+    "place": "City Centre, Varna, Bulgaria",
     "guests": {
       "one": "guest",
       "few": "guests",
@@ -63,7 +63,7 @@
     "playSlideshow": "Play slideshow"
   },
   "introduction": {
-    "description": "Set in the heart of Varna’s Old Town, {name} overlooks historic {street}, once the city’s main thoroughfare. Just a short walk from Central Beach and the Sea Garden, the apartment combines the charm of the old town with the comforts of modern living. Whether you’re visiting for a holiday, travelling for business or working remotely, make yourself at home in Varna.",
+    "description": "Situated in Varna’s historic city centre, {name} overlooks {street}, once the city’s main thoroughfare. Just a short walk from Central Beach and the Sea Garden, the apartment combines the charm of the neighbourhood with modern comforts. Whether you’re visiting for a holiday, travelling for business or working remotely, make yourself at home in Varna.",
     "street": "Preslav Street"
   },
   "gallery": {
@@ -236,11 +236,11 @@
   },
   "location": {
     "address": "37 Preslav Street, Varna",
-    "title": "Walk the *Old Town",
-    "description": "Start your morning with specialty coffee and brunch just down the street at {cafe}, named one of {ranking} in 2026. Wander through Varna’s Old Town past historic buildings, independent cafés and local restaurants.",
+    "title": "Explore the *city",
+    "description": "Start your morning with speciality coffee and brunch just down the street at {cafe}, named one of {ranking} in 2026. Wander past historic buildings, independent cafés and local restaurants, then follow Varna’s seafront beyond the city centre.",
     "ranking": "the world’s 100 best coffee shops",
     "maps": "Open in Google Maps",
-    "mapAlt": "Map of Varna’s Old Town showing Preslav Central Apartment and nearby landmarks.",
+    "mapAlt": "Map of Varna city centre showing Preslav Central Apartment and nearby landmarks.",
     "sea": "Black Sea",
     "nearby": "Within walking distance",
     "walksNote": "And plenty more to discover along the way…",
@@ -259,7 +259,7 @@
   },
   "copyright": "© {year} {name}. All rights reserved.",
   "descriptions": {
-    "all": "Set down your bags and make yourself at home in this spacious apartment in Varna’s Old Town.",
+    "all": "Set down your bags and make yourself at home in this spacious apartment in the heart of Varna.",
     "plan": "The bathroom is straight ahead from the entrance. The shaded second bedroom and its balcony are closed to guests.",
     "living": "As evening falls on Preslav Street, stretch out on the sofa in the spacious living room and put on your favourite show.",
     "bedroom": "After a day by the sea, slip under the covers and enjoy a well-earned rest in the double bed.",
@@ -319,7 +319,7 @@
     },
     "5571": {
       "title": "Street view",
-      "alt": "A tree-lined street and pastel façades in Varna’s Old Town"
+      "alt": "A tree-lined street and pastel façades in Varna’s city centre"
     },
     "5573": {
       "title": "Private balcony",

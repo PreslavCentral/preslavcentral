@@ -1,20 +1,20 @@
 {
   "meta": {
-    "title": "Vieux Varna, près de la plage",
-    "description": "Dans le vieux Varna, rue Preslav, cet appartement avec une chambre, un balcon privé et une cuisine accueille jusqu’à {guests} personnes. Photos et visite 3D.",
-    "summary": "Une chambre séparée, un balcon privé et de la place pour {guests} personnes au cœur du vieux Varna. Visitez l’appartement en 3D et choisissez où réserver.",
+    "title": "Centre de Varna, près de la plage",
+    "description": "Rue Preslav, dans le centre de Varna, cet appartement avec une chambre, un balcon privé et une cuisine accueille jusqu’à {guests} personnes. Photos et visite 3D.",
+    "summary": "Une chambre séparée, un balcon privé et de la place pour {guests} personnes en plein centre de Varna. Visitez l’appartement en 3D et choisissez où réserver.",
     "category": "Appartement entier"
   },
   "expanded": {
-    "title": "Deux chambres dans le vieux Varna",
-    "description": "Séjournez rue Preslav, dans le vieux Varna. Deux chambres, deux balcons privés et une cuisine pour accueillir jusqu’à {guests} personnes. Visitez les pièces en 3D.",
-    "summary": "Deux chambres avec chacune un balcon privé, au cœur du vieux Varna. L’appartement accueille jusqu’à {guests} personnes. Découvrez-le en 3D.",
+    "title": "Deux chambres au centre de Varna",
+    "description": "Séjournez rue Preslav, au centre de Varna. Deux chambres, deux balcons privés et une cuisine pour accueillir jusqu’à {guests} personnes. Visite en 3D.",
+    "summary": "Deux chambres avec chacune un balcon privé, en plein centre de Varna. L’appartement accueille jusqu’à {guests} personnes. Découvrez-le en 3D.",
     "beds": "Deux chambres et un canapé-lit",
     "ac": "Salon et chambre principale",
     "terrace": "Deux balcons privés",
     "bedroom": "Chambre principale",
     "balcony": "Balcon principal",
-    "overview": "Posez vos valises et faites comme chez vous dans cet appartement de deux chambres au cœur de la vieille ville de Varna.",
+    "overview": "Posez vos valises et faites comme chez vous dans cet appartement de deux chambres au cœur de Varna.",
     "plan": "La salle d’eau se trouve en face de l’entrée. Le couloir dessert les deux chambres. Le second balcon est accessible uniquement depuis la deuxième chambre.",
     "faq": {
       "sleeping": "L’appartement dispose de deux chambres séparées et d’un canapé-lit dans le salon.",
@@ -41,7 +41,7 @@
   },
   "hero": {
     "overview": "Aperçu de l’appartement",
-    "place": "Vieille ville de Varna, Bulgarie",
+    "place": "Centre-ville, Varna, Bulgarie",
     "guests": {
       "one": "personne",
       "few": "personnes",
@@ -63,7 +63,7 @@
     "playSlideshow": "Lancer le diaporama"
   },
   "introduction": {
-    "description": "Au cœur de la vieille ville de Varna, {name} donne sur la {street}, autrefois l’artère principale de la ville. À quelques minutes à pied de la plage centrale et du Jardin maritime, l’appartement allie le charme du quartier historique au confort moderne. Que vous veniez en vacances, en voyage d’affaires ou pour télétravailler, vous vous sentirez ici chez vous.",
+    "description": "Situé dans le centre historique de Varna, {name} donne sur la {street}, autrefois l’artère principale de la ville. À quelques minutes à pied de la plage centrale et du Jardin maritime, l’appartement allie le charme du quartier au confort moderne. Que vous veniez en vacances, en voyage d’affaires ou pour télétravailler, vous vous sentirez ici chez vous.",
     "street": "rue Preslav"
   },
   "gallery": {
@@ -236,11 +236,11 @@
   },
   "location": {
     "address": "37, rue Preslav, Varna",
-    "title": "À pied dans la *vieille ville",
-    "description": "À quelques pas de l’appartement, commencez la journée par un café de spécialité et un brunch au {cafe}, classé parmi {ranking} en 2026. Flânez ensuite dans les rues du vieux Varna, entre bâtiments historiques, cafés indépendants et restaurants du quartier.",
+    "title": "Explorez la *ville",
+    "description": "À quelques pas de l’appartement, commencez la journée par un café de spécialité et un brunch au {cafe}, classé parmi {ranking} en 2026. Flânez entre les façades historiques, les cafés indépendants et les restaurants du quartier, puis longez le bord de mer au-delà du centre-ville.",
     "ranking": "les 100 meilleurs cafés du monde",
     "maps": "Ouvrir dans Google Maps",
-    "mapAlt": "Plan de la vieille ville de Varna indiquant l’emplacement de Preslav Central Apartment et les sites d’intérêt à proximité.",
+    "mapAlt": "Plan du centre-ville de Varna indiquant l’emplacement de Preslav Central Apartment et les sites d’intérêt à proximité.",
     "sea": "Mer Noire",
     "nearby": "À quelques minutes à pied",
     "walksNote": "Et bien d’autres découvertes au fil des rues…",
@@ -259,7 +259,7 @@
   },
   "copyright": "© {year} {name}. Tous droits réservés.",
   "descriptions": {
-    "all": "Posez vos valises et faites comme chez vous dans ce spacieux appartement au cœur de la vieille ville de Varna.",
+    "all": "Posez vos valises et faites comme chez vous dans ce spacieux appartement au cœur de Varna.",
     "plan": "La salle d’eau se trouve en face de l’entrée. La deuxième chambre et son balcon, en grisé sur le plan, ne sont pas accessibles aux voyageurs.",
     "living": "Le soir tombe sur la rue Preslav. Installez-vous sur le canapé du grand salon pour regarder votre série préférée.",
     "bedroom": "Après une journée au bord de la mer, glissez-vous sous la couette du lit double pour un repos bien mérité.",
@@ -319,7 +319,7 @@
     },
     "5571": {
       "title": "Vue sur la rue",
-      "alt": "Rue bordée d’arbres et façades pastel dans la vieille ville de Varna"
+      "alt": "Rue bordée d’arbres et façades pastel dans le centre de Varna"
     },
     "5573": {
       "title": "Balcon privé",

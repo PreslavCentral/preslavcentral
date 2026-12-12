@@ -1,20 +1,20 @@
 {
   "meta": {
-    "title": "Centrum Warny, blisko plaży",
-    "description": "Apartament dla maksymalnie {guests} osób na Starym Mieście w Warnie. Osobna sypialnia, prywatny balkon i kuchnia. Zobacz zdjęcia i wybierz się na spacer 3D.",
-    "summary": "Zajrzyj do apartamentu z prywatnym balkonem i osobną sypialnią przy ulicy Preslav w Warnie. Miejsce dla maksymalnie {guests} osób.",
+    "title": "W centrum Warny, blisko plaży",
+    "description": "Apartament dla maksymalnie {guests} osób w centrum Warny. Osobna sypialnia, prywatny balkon i kuchnia. Zobacz zdjęcia i wybierz się na spacer 3D.",
+    "summary": "Zajrzyj do apartamentu z prywatnym balkonem i osobną sypialnią przy ulicy Preslav w centrum Warny. Miejsce dla maksymalnie {guests} osób.",
     "category": "Cały apartament"
   },
   "expanded": {
-    "title": "Dwie sypialnie w centrum Warny",
-    "description": "Apartament dla maksymalnie {guests} osób na Starym Mieście w Warnie. Dwie sypialnie, dwa prywatne balkony i kuchnia. Zobacz zdjęcia i spacer 3D.",
-    "summary": "Dwie sypialnie z osobnymi balkonami w sercu Warny. Zobacz apartament dla maksymalnie {guests} osób podczas spaceru 3D.",
+    "title": "Centrum Warny, dwie sypialnie",
+    "description": "Apartament dla maksymalnie {guests} osób w centrum Warny. Dwie sypialnie, dwa prywatne balkony i kuchnia. Obejrzyj zdjęcia i wybierz się na spacer 3D.",
+    "summary": "Dwie sypialnie z osobnymi balkonami w centrum Warny. Zobacz apartament dla maksymalnie {guests} osób podczas spaceru 3D.",
     "beds": "Dwie sypialnie i rozkładana sofa",
     "ac": "W salonie i głównej sypialni",
     "terrace": "Dwa prywatne balkony",
     "bedroom": "Główna sypialnia",
     "balcony": "Pierwszy balkon",
-    "overview": "Witaj w apartamencie z dwiema sypialniami na Starym Mieście w Warnie. Odstaw walizki i poczuj się jak w domu.",
+    "overview": "Witaj w apartamencie z dwiema sypialniami w sercu Warny. Odstaw walizki i poczuj się jak w domu.",
     "plan": "Łazienka znajduje się naprzeciwko wejścia. Z korytarza można wejść do obu sypialni. Na drugi balkon wychodzi się wyłącznie z drugiej sypialni.",
     "faq": {
       "sleeping": "W apartamencie są dwie oddzielne sypialnie oraz rozkładana sofa w salonie.",
@@ -41,7 +41,7 @@
   },
   "hero": {
     "overview": "Informacje o apartamencie",
-    "place": "Stare Miasto, Warna, Bułgaria",
+    "place": "Centrum, Warna, Bułgaria",
     "guests": {
       "one": "gość",
       "few": "gości",
@@ -63,7 +63,7 @@
     "playSlideshow": "Uruchom pokaz slajdów"
   },
   "introduction": {
-    "description": "{name} mieści się w sercu Starego Miasta w Warnie. Z okien widać zabytkową {street}, niegdyś główną arterię miasta. Apartament łączy urok starej Warny z nowoczesnymi udogodnieniami, a od Plaży Centralnej i Parku Nadmorskiego dzieli go krótki spacer. Niezależnie od tego, czy jesteś na wakacjach, w podróży służbowej, czy pracujesz zdalnie, poczuj się w Warnie jak w domu.",
+    "description": "{name} mieści się w historycznym centrum Warny. Z okien widać {street}, niegdyś główną arterię miasta. Apartament łączy urok tej części miasta z nowoczesnymi udogodnieniami, a od Plaży Centralnej i Parku Nadmorskiego dzieli go krótki spacer. Niezależnie od tego, czy jesteś na wakacjach, w podróży służbowej, czy pracujesz zdalnie, poczuj się w Warnie jak w domu.",
     "street": "ulicę Preslav"
   },
   "gallery": {
@@ -236,11 +236,11 @@
   },
   "location": {
     "address": "ul. Preslav 37, Warna",
-    "title": "Spacer po *Starym Mieście",
-    "description": "Zacznij dzień od kawy specialty i brunchu w {cafe}, kilka kroków dalej przy tej samej ulicy. W 2026 roku lokal znalazł się wśród {ranking}. Spacerując uliczkami Starego Miasta w Warnie, odkryjesz zabytkowe kamienice, niezależne kawiarnie i lokalne restauracje.",
+    "title": "Odkryj *miasto",
+    "description": "Zacznij dzień od kawy specialty i brunchu w {cafe}, kilka kroków dalej przy tej samej ulicy. W 2026 roku lokal znalazł się wśród {ranking}. Na zabytkowych uliczkach Warny odkryjesz niezależne kawiarnie i lokalne restauracje. Potem rusz wzdłuż wybrzeża poza centrum miasta.",
     "ranking": "100 najlepszych kawiarni na świecie",
     "maps": "Otwórz w Mapach Google",
-    "mapAlt": "Mapa Starego Miasta w Warnie z zaznaczoną lokalizacją Preslav Central Apartment i pobliskimi atrakcjami.",
+    "mapAlt": "Mapa centrum Warny z zaznaczoną lokalizacją Preslav Central Apartment i pobliskimi atrakcjami.",
     "sea": "Morze Czarne",
     "nearby": "W zasięgu spaceru",
     "walksNote": "A po drodze odkryjesz jeszcze więcej…",
@@ -259,7 +259,7 @@
   },
   "copyright": "© {year} {name}. Wszelkie prawa zastrzeżone.",
   "descriptions": {
-    "all": "Witaj w przestronnym apartamencie na Starym Mieście w Warnie. Odstaw walizki i poczuj się jak w domu.",
+    "all": "Witaj w przestronnym apartamencie w sercu Warny. Odstaw walizki i poczuj się jak w domu.",
     "plan": "Łazienka jest naprzeciwko wejścia. Zakreskowana druga sypialnia i przylegający do niej balkon są zamknięte dla gości.",
     "living": "Gdy na ulicy Preslav zapada zmrok, rozsiądź się na kanapie w przestronnym salonie i włącz ulubiony serial.",
     "bedroom": "Po dniu nad morzem wskocz pod kołdrę i pozwól sobie na zasłużony odpoczynek w podwójnym łóżku.",
@@ -319,7 +319,7 @@
     },
     "5571": {
       "title": "Widok na ulicę",
-      "alt": "Wysadzana drzewami ulica i pastelowe fasady kamienic na Starym Mieście w Warnie"
+      "alt": "Wysadzana drzewami ulica i pastelowe fasady kamienic w centrum Warny"
     },
     "5573": {
       "title": "Prywatny balkon",
