@@ -241,6 +241,7 @@
     "mapAlt": "Map of Varna’s Old Town showing Preslav Central Apartment and nearby landmarks.",
     "sea": "Black Sea",
     "nearby": "Within walking distance",
+    "walksNote": "And plenty more to discover along the way…",
     "time": "≈ {minutes} min",
     "places": {
       "baths": "Roman Baths",

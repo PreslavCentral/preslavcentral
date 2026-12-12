@@ -316,6 +316,7 @@ function Location() {
               );
             })}
           </ul>
+          <p className="walks-note">{location.walksNote}</p>
         </div>
       </div>
     </section>

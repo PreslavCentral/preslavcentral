@@ -285,6 +285,12 @@ dialog::backdrop { background: #121915a8; backdrop-filter: blur(7px); }
 .location-copy a[data-link="cafe"] { white-space: nowrap; }
 .walks { margin-top: 34px; container-type: inline-size; }
 .walks h3 { margin-bottom: 12px; }
+.walks-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font: italic 400 .9375rem/1.45 var(--serif);
+  text-wrap: balance;
+}
 .walks li { border-top: 1px solid var(--rule); }
 .walks a {
   display: grid;

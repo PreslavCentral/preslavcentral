@@ -165,6 +165,7 @@ function checkPage(path, code) {
     assert.equal(field(selector, "aria-label"), `${label} · ${labels.nav.newTab}`);
   }
   assert.equal(field("#location h3", "text"), location.nearby);
+  assert.equal(field("#location .walks ul + .walks-note", "text"), location.walksNote);
   const routes = $("#location li a").toArray();
   assert.equal(routes.length, Object.keys(walks).length, path);
   for (const [id, { minutes, destination }] of Object.entries(walks)) {
