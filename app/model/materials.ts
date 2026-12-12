@@ -173,12 +173,12 @@ export function modelKit() {
     transform.rotation.set(pitch, 0, tilt, "YXZ");
     add("pillow", pillowGeometry, color);
   }
-  function rod(color: string, a: Point, b: Point, thickness: number) {
+  function rod(color: string, a: Point, b: Point, thickness: number, sides = 10) {
     const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
     transform.position.lerpVectors(start, end, .5);
     transform.scale.set(thickness, start.distanceTo(end), thickness);
     transform.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.sub(start).normalize());
-    add("rod", () => new THREE.CylinderGeometry(1, 1, 1, 10), color);
+    add("rod" + sides, () => new THREE.CylinderGeometry(1, 1, 1, sides), color);
   }
   function mat(type: "wood" | "rug" | "shade" | "closed", x: number, y: number, z: number, w: number, d: number) {
     const mesh = new THREE.Mesh(plane, { wood, rug, shade, closed }[type]);

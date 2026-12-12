@@ -38,7 +38,6 @@ function living(kit: Kit) {
   for (const [i,color] of [gold,flax,"#175247"].entries()) {
     box(color,-.54,.445,-1.61 + i*.342,.19,.4,.39,.2,.08*i,-.25,.16 * (i-1));
   }
-  for (let i = 0; i < 3; i++) box(trim,-.765,.463 + i*.047,-2.36,.346,.045,.23,.16);
 
   // Pull the wingback forward so the matching floor lamp fits behind its back.
   const chairX = -1.09;
@@ -143,7 +142,27 @@ function diningCabinet({ place, box, cylinder, rod, glassPane }: Kit) {
 // Local X runs along the kitchen units towards the hall.
 const kitchenOrigin = 443, kitchenScale = 53.6;
 
-function kitchen({ box, cylinder, rod, mat, contact }: Kit) {
+// The front loader faces the table (+X), with the detergent drawer on the left.
+function washingMachine({ box, rod, ball }: Kit, z: number) {
+  const front = -3.27, enamel = "#f5f5f0";
+  box(enamel,front-.02,.01,z,.04,.698,.55,.035);
+  box(enamel,front-.02,.712,z,.04,.13,.55,.035);
+  box("#bdc1c1",front,.74,z+.166,.007,.033,.123,.12);
+  rod("#b2b7b8",[front,.774,z],[front+.012,.774,z],.038);
+  rod(enamel,[front+.012,.774,z],[front+.026,.774,z],.03);
+  box("#24292c",front,.752,z-.186,.01,.058,.085,.08);
+
+  // Raised white door rim, rubber seal and tinted drum window.
+  const y = .44;
+  rod("#d3d4d0",[front,y,z],[front+.015,y,z],.237,32);
+  rod(enamel,[front+.015,y,z],[front+.047,y,z],.23,32);
+  rod("#373d40",[front+.047,y,z],[front+.053,y,z],.162,32);
+  ball("#536168",front+.053,y,z,.019,.144,.149);
+  box(enamel,front+.05,y-.048,z-.167,.019,.096,.05,.2);
+}
+
+function kitchen(kit: Kit) {
+  const { box, cylinder, rod, mat, contact } = kit;
   const graphite = "#545353", face = "#636061";
   // Fit the fridge and oven against the doorway wall. Only the run between
   // the oven and the corner changes length when that wall moves.
@@ -158,6 +177,10 @@ function kitchen({ box, cylinder, rod, mat, contact }: Kit) {
   box(oak,-3.571,.866,1.85,.613,.054,2.493);
   for (let i=0; i<4; i++) {
     const z = 1.02 + i * .576;
+    if (i === 2) {
+      washingMachine(kit, z);
+      continue;
+    }
     box(face,-3.297,.079,z,.05,.761,.551);
     box(graphite,-3.266,.152,z,.018,.613,.43);
     box(brass,-3.24,.76,z,.04,.023,.167);
@@ -353,13 +376,28 @@ function bathroom({ box, cylinder, rod, ball, contact }: Kit) {
   for (let i=0; i<5; i++) for (let j=0; j<4; j++) {
     box("#eae7e2",4.19,j*.247,1.066+i*.566,.057,.242,.558);
   }
-  box("#baab98",3.33,.026,1.364,1.647,.025,1.056);
-  box("#7e7f80",3.33,.055,1.909,1.657,.039,.055);
-  box("#b1c4c3",3.884,.087,1.91,.578,1.12,.029,.028);
-  rod("#969ca1",[3.439,.21,.879],[3.439,1.273,.879],.022);
-  rod("#969ca1",[3.439,1.273,.879],[3.439,1.273,1.124],.018);
-  cylinder("#a4a8a3",3.439,1.238,1.127,.108,.038);
-  box("#8b8b82",3.334,.055,1.281,.095,.003,.095);
+  const endWall = .836, divider = 1.65, shower = (endWall + divider)/2;
+  box("#baab98",3.33,.026,shower,1.647,.025,divider-endWall);
+  box("#7e7f80",3.33,.051,divider,1.657,.039,.055);
+  box("#b1c4c3",3.884,.09,divider,.578,1.12,.029,.028);
+  box("#8b8b82",3.334,.051,shower,.095,.003,.068);
+
+  // Handheld shower on the vanity wall. The rail is fixed above the mixer.
+  const chrome = "#979fa3";
+  for (const y of [.72,1.31]) rod(chrome,[4.2,y,shower],[4.092,y,shower],.025);
+  rod(chrome,[4.092,.72,shower],[4.092,1.31,shower],.016);
+  const handle = shower-.08, head = handle-.045;
+  rod(chrome,[4.092,.993,shower],[4.005,.993,handle],.027);
+  rod(chrome,[4.026,.97,handle],[3.8,1.225,head],.022);
+  rod("#b9c2c6",[3.792,1.251,head],[3.778,1.212,head],.08,32);
+  rod("#7e8789",[3.778,1.212,head],[3.775,1.204,head],.069,32);
+  for (const side of [-.062,.062]) rod(chrome,[4.17,.5,shower+side],[4.065,.5,shower+side],.023);
+  rod(chrome,[4.065,.5,shower-.09],[4.065,.5,shower+.09],.034);
+  // The hose hangs in a loose loop from the handle to the mixer.
+  const hose = (t: number): [number,number,number] =>
+    [4.026 + .039*t, .97 - .47*t - 2.08*t*(1-t), handle + .08*t - .084*Math.sin(Math.PI*t)];
+  for (let i=0; i<16; i++) rod("#71797d",hose(i/16),hose((i+1)/16),.011);
+
   contact(3.721,2.41,1,1.23);
   box("#dfded7",3.907,.067,2.396,.483,.706,.724,.045);
   box("#fffefa",3.891,.77,2.396,.53,.125,.771,.081);
