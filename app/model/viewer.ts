@@ -10,16 +10,17 @@ export type TourController = {
   dispose: () => void;
 };
 
-// The apartment's diagonal is 16.34. Keep a small margin for the wall
-// tops when tilted, with the same fixed scale throughout a full turn.
-const overviewSpan = 16.85;
+// The opening view projects to roughly 16 × 9.7. An 18 × 12 frame fills
+// about 89% of the width and leaves space below for the controls.
+const overviewSpan = 18;
+const overviewHeight = 12;
 type Shot = { x: number; z: number; yaw: number; pitch: number; span: number; height: number };
 function shot(x: number, z: number, yaw: number, pitch: number, span: number, height = .9 * span): Shot {
   return { x: X(x), z: Z(z), yaw, pitch, span, height };
 }
 const shots: Record<View, Shot> = {
-  all:      shot(578, 458, -.38, 1.23, overviewSpan, overviewSpan),
-  plan:     shot(578, 458, 0, Math.PI / 2, overviewSpan, overviewSpan),
+  all:      shot(585, 439, -.30, 1.23, overviewSpan, overviewHeight),
+  plan:     shot(578, 458, 0, Math.PI / 2, overviewSpan, overviewHeight),
   living:   shot(862, 337, -2.14, .94, 6.88),
   bedroom:  shot(325, 429, 2.26, 1.04, 6.78),
   kitchen:  shot(638, 338, 1.04, 1, 5.83),
@@ -68,7 +69,7 @@ export function createViewer(host: HTMLDivElement, label: string, onStop: () => 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const target = { ...shots.all, zoom: 1 };
   const current = { ...target };
-  if (!reduced.matches) current.yaw += .62;
+  if (!reduced.matches) current.yaw = 0;
   let visible = false;
   let spinning = false;
   let aspect = 1;
@@ -79,6 +80,11 @@ export function createViewer(host: HTMLDivElement, label: string, onStop: () => 
 
   function request() {
     if (visible && !frame) frame = requestAnimationFrame(render);
+  }
+
+  // Only the viewport and the chosen shot determine the fit, never the orbit.
+  function frameHeight({ span, height }: Shot) {
+    return Math.max(height, span / aspect);
   }
 
   function render(time: number) {
@@ -93,9 +99,8 @@ export function createViewer(host: HTMLDivElement, label: string, onStop: () => 
       if (Math.abs(diff) < .0004) current[field] = target[field];
       else current[field] += diff * mix;
     }
-    const { x, z, pitch, yaw, span, height } = current;
-    // Orbiting changes only the camera pose, never its orthographic scale.
-    const half = .5 * Math.max(height, span / aspect) / current.zoom;
+    const { x, z, pitch, yaw } = current;
+    const half = .5 * frameHeight(current) / current.zoom;
     Object.assign(camera, { left: -half * aspect, right: half * aspect, top: half, bottom: -half });
     camera.updateProjectionMatrix();
     const r = 22 * Math.cos(pitch);
@@ -138,7 +143,8 @@ export function createViewer(host: HTMLDivElement, label: string, onStop: () => 
     request();
   }
   function zoom(direction: 1 | -1) {
-    target.zoom = limit(target.zoom * 1.19 ** direction, target.span / 23, target.span / 2.7);
+    const shortSide = frameHeight(target) * Math.min(1, aspect);
+    target.zoom = limit(target.zoom * 1.19 ** direction, shortSide / 23, shortSide / 2.7);
     request();
   }
   function orbit(dx: number, dy: number) {
