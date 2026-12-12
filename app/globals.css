@@ -207,8 +207,8 @@ h1 em.appear { animation-delay: .15s; }
 .tile { position: relative; border-radius: 14px; overflow: hidden; isolation: isolate; background: #ece8df; }
 .tile:first-child { grid-row: span 2; }
 .tile img { position: absolute; inset: 0; transition: transform .8s var(--ease); }
-.tile::after,.location-view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 56%, #0f0d09a6); }
-.tile span,.location-view span { position: absolute; z-index: 1; bottom: 19px; left: 22px; font-size: 1rem; font-weight: 550; color: white; }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 56%, #0f0d09a6); }
+.tile span { position: absolute; z-index: 1; bottom: 19px; left: 22px; font-size: 1rem; font-weight: 550; color: white; }
 dialog { color: var(--ink); border: 0; padding: 0; }
 dialog[open] { animation: appear .32s var(--ease) both; }
 dialog::backdrop { background: #121915a8; backdrop-filter: blur(7px); }
@@ -235,7 +235,6 @@ dialog::backdrop { background: #121915a8; backdrop-filter: blur(7px); }
 .location { display: grid; grid-template-columns: 1fr .94fr; gap: 7%; padding-bottom: clamp(76px, 8.3vw, 138px); }
 .location-view { position: relative; border-radius: 16px; overflow: hidden; }
 .location-view img { position: absolute; inset: 0; object-position: 32% center; }
-.location-view::after { background: linear-gradient(transparent 74%, #11120896); }
 .location-copy { padding: 42px 0; }
 .location-copy .prose { margin: 18px 0 26px; max-width: 520px; }
 .notes { border-top: 1px solid var(--rule); margin-top: 38px; padding-top: 29px; }
@@ -258,9 +257,11 @@ dialog::backdrop { background: #121915a8; backdrop-filter: blur(7px); }
 .booking-modal .providers a { background: white; border: 1px solid #c8cec9; width: 100%; }
 .booking-modal .close { width: 38px; height: 38px; right: 16px; top: 16px; }
 .booking-modal .close svg { width: 20px; }
-footer .wrap { border-top: 1px solid #ffffff32; display: flex; align-items: center; justify-content: space-between; padding-block: 38px; }
-footer .wrap > span { color: #ffffffb8; font-size: .94rem; }
-.back { display: flex; gap: 10px; align-items: center; font-weight: 550; }
+footer .wrap { border-top: 1px solid #ffffff32; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 20px; padding-block: 38px; }
+footer .brand { justify-self: start; }
+.footer-details { color: #ffffffd9; font-size: .94rem; text-align: center; line-height: 1.5; text-wrap: balance; }
+.footer-details small { display: block; margin-top: 4px; color: #ffffffb8; font-size: .84rem; }
+.back { display: flex; gap: 10px; align-items: center; justify-self: end; font-weight: 550; white-space: nowrap; }
 @media (hover: hover) {
   .light:hover { background: #efe4c8; transform: translateY(-2px); }
   .glass:hover { background-color: #fffcf738; border-color: white; }
@@ -394,7 +395,7 @@ footer .wrap > span { color: #ffffffb8; font-size: .94rem; }
   .providers { flex-direction: column; width: min(410px, 100%); margin-inline: auto; }
   .providers a { width: 100%; }
   .booking-modal > div { padding: 64px 24px 28px; }
-  footer .wrap { flex-direction: column; gap: 26px; }
+  footer .wrap { display: flex; flex-direction: column; gap: 26px; }
 }
 @media (max-width: 480px) {
   .nav-inner { margin-inline: 4vw; }

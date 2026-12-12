@@ -14,7 +14,7 @@
     "terrace": "Dwa prywatne balkony",
     "bedroom": "Główna sypialnia",
     "balcony": "Pierwszy balkon",
-    "overview": "Na lewo od wejścia znajduje się główna sypialnia. Korytarz po prawej prowadzi do drugiej sypialni, kuchni i salonu. Każda sypialnia ma własny balkon.",
+    "overview": "Okna salonu wychodzą na ulicę. Każda sypialnia ma własny balkon. Z balkonu głównej sypialni widać podwórze.",
     "plan": "Łazienka znajduje się naprzeciwko wejścia. Z korytarza można wejść do obu sypialni. Na drugi balkon wychodzi się wyłącznie z drugiej sypialni."
   },
   "nav": {
@@ -111,8 +111,8 @@
   },
   "items": {
     "wifi": {
-      "title": "Wi-Fi",
-      "detail": "Internet bezprzewodowy"
+      "title": "Szybkie Wi-Fi",
+      "detail": "{wifiMbps} Mb/s"
     },
     "ac": {
       "title": "Klimatyzacja",
@@ -144,11 +144,10 @@
     },
     "terrace": {
       "title": "Prywatny balkon",
-      "detail": "Widok na Stare Miasto"
+      "detail": "Wyjście z sypialni"
     }
   },
   "location": {
-    "view": "Widok z balkonu",
     "address": "ul. Preslav 37, Warna",
     "title": "Spacer po *Starym Mieście",
     "description": "Zacznij od piekarni i kawiarni przy ulicy Preslav. Dojdź do term rzymskich, a potem zejdź uliczkami do parku nadmorskiego i na brzeg Morza Czarnego.",
@@ -159,14 +158,15 @@
     "rules": "Zakaz palenia, pobytu ze zwierzętami i organizowania imprez",
     "footer": "ul. Preslav 37 · Warna, Bułgaria"
   },
+  "copyright": "© {year} {name}. Wszelkie prawa zastrzeżone.",
   "descriptions": {
-    "all": "Od wejścia skręć w lewo do sypialni i na balkon lub idź korytarzem w prawo do kuchni i salonu.",
+    "all": "Po lewej stronie jest sypialnia z balkonem od strony podwórza. Po prawej korytarz prowadzi do kuchni i salonu z widokiem na ulicę.",
     "plan": "Łazienka jest naprzeciwko wejścia. Zakreskowana druga sypialnia i przylegający do niej balkon są zamknięte dla gości.",
-    "living": "Sofa rozkłada się do spania. Obok stoi żółty fotel do czytania, a przy wejściu do kuchni gitara.",
+    "living": "Okna salonu wychodzą na ulicę. W salonie znajdziesz rozkładaną sofę, żółty fotel do czytania i gitarę przy wejściu do kuchni.",
     "bedroom": "Podwójne łóżko, szafa z lustrem i zaciszny kącik do czytania przy balkonie.",
-    "kitchen": "Przy stole stoją cztery turkusowe krzesła. Tuż obok są piekarnik, zmywarka i ekspres do kawy.",
+    "kitchen": "Przy stole stoją cztery turkusowe krzesła. Dwa pola grzewcze są ustawione jedno za drugim, a zlew znajduje się przy narożniku blatu.",
     "bathroom": "Jasne płytki imitujące marmur, prysznic bez brodzika i podświetlane lustro nad umywalką.",
-    "balcony": "Z sypialni wyjdź na balkon z widokiem na korony drzew i dachy domów przy ulicy Preslav.",
+    "balcony": "Z sypialni wychodzi się na wyłożony płytkami balkon z widokiem na drzewa na podwórzu.",
     "entrance": "Zostaw buty przy ławce w przedpokoju w kształcie litery L. Na wprost jest łazienka, a po lewej drzwi do sypialni."
   },
   "photos": {
@@ -219,8 +219,8 @@
       "alt": "Lustro w korytarzu i drewniane drzwi do kuchni i sypialni"
     },
     "5571": {
-      "title": "Widok z balkonu",
-      "alt": "Dachy Starego Miasta i wysadzana drzewami ulica widziane z balkonu"
+      "title": "Widok na ulicę",
+      "alt": "Wysadzana drzewami ulica i pastelowe fasady kamienic na Starym Mieście w Warnie"
     },
     "5573": {
       "title": "Prywatny balkon",

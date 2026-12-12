@@ -4,20 +4,22 @@ import { buildApartment } from "./apartment";
 import { X, Z } from "./plan";
 
 export type TourController = {
-  goTo: (view: View) => void;
+  goTo: (view: View, resetZoom?: boolean) => void;
   spin: (enabled: boolean) => void;
-  zoom: (factor: number) => void;
+  zoom: (direction: 1 | -1) => void;
   dispose: () => void;
 };
 
-// Orthographic framing keeps the rooms at a consistent scale while orbiting.
-type Shot = { x: number; z: number; yaw: number; pitch: number; span: number; wide: number; zoom: number };
-function shot(x: number, z: number, yaw: number, pitch: number, span: number, wide = 0): Shot {
-  return { x: X(x), z: Z(z), yaw, pitch, span, wide, zoom: 1 };
+// The apartment's diagonal is 16.34. Keep a small margin for the wall
+// tops when tilted, with the same fixed scale throughout a full turn.
+const overviewSpan = 16.85;
+type Shot = { x: number; z: number; yaw: number; pitch: number; span: number; height: number };
+function shot(x: number, z: number, yaw: number, pitch: number, span: number, height = .9 * span): Shot {
+  return { x: X(x), z: Z(z), yaw, pitch, span, height };
 }
 const shots: Record<View, Shot> = {
-  all:      shot(578, 458, -.26, 1.23, 16.95, 1),
-  plan:     shot(578, 458, 0, Math.PI / 2, 15.4, 1),
+  all:      shot(578, 458, -.38, 1.23, overviewSpan, overviewSpan),
+  plan:     shot(578, 458, 0, Math.PI / 2, overviewSpan, overviewSpan),
   living:   shot(862, 337, -2.14, .94, 6.88),
   bedroom:  shot(325, 429, 2.26, 1.04, 6.78),
   kitchen:  shot(638, 338, 1.04, 1, 5.83),
@@ -64,19 +66,16 @@ export function createViewer(host: HTMLDivElement, label: string, onStop: () => 
   const projected = new THREE.Vector3();
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const target = { ...shots.all };
+  const target = { ...shots.all, zoom: 1 };
   const current = { ...target };
-  if (!reduced.matches) {
-    current.yaw += .62;
-    current.zoom = .89;
-  }
+  if (!reduced.matches) current.yaw += .62;
   let visible = false;
   let spinning = false;
   let aspect = 1;
   let frame = 0;
   let last = 0;
   let drag: { id: number; x: number; y: number } | undefined;
-  const fields = Object.keys(target) as (keyof Shot)[];
+  const fields = Object.keys(target) as (keyof typeof target)[];
 
   function request() {
     if (visible && !frame) frame = requestAnimationFrame(render);
@@ -94,16 +93,10 @@ export function createViewer(host: HTMLDivElement, label: string, onStop: () => 
       if (Math.abs(diff) < .0004) current[field] = target[field];
       else current[field] += diff * mix;
     }
-    const { x, z, pitch, yaw, span, wide } = current;
-    // Fit the rotated outline, including the cutaway walls, without
-    // changing the scale of the close-up room views.
-    const s = Math.abs(Math.sin(yaw)), c = Math.abs(Math.cos(yaw));
-    const outline = (14.3*s + 8*c) * Math.sin(pitch) + 2.1 * Math.cos(pitch);
-    const height = THREE.MathUtils.lerp(.9 * span, outline + 1.3, wide);
-    const width = THREE.MathUtils.lerp(span, Math.max(span, 14.3*c + 8*s + .72), wide);
-    const half = .5 * Math.max(height, width / aspect) / current.zoom;
-    const offset = half * (.05 - .05 * wide * Math.max(0, Math.cos(yaw)) * Math.sin(2 * pitch));
-    Object.assign(camera, { left: -half * aspect, right: half * aspect, top: half - offset, bottom: -half - offset });
+    const { x, z, pitch, yaw, span, height } = current;
+    // Orbiting changes only the camera pose, never its orthographic scale.
+    const half = .5 * Math.max(height, span / aspect) / current.zoom;
+    Object.assign(camera, { left: -half * aspect, right: half * aspect, top: half, bottom: -half });
     camera.updateProjectionMatrix();
     const r = 22 * Math.cos(pitch);
     camera.position.set(x + Math.sin(yaw) * r, .54 + Math.sin(pitch) * 22, z + Math.cos(yaw) * r);
@@ -137,14 +130,15 @@ export function createViewer(host: HTMLDivElement, label: string, onStop: () => 
     if (spinning) onStop();
     spinning = false;
   }
-  function goTo(view: View) {
+  function goTo(view: View, resetZoom = false) {
     stop();
     const shot = shots[view];
+    if (resetZoom || target.span !== shot.span) target.zoom = 1;
     Object.assign(target, shot, { yaw: current.yaw + angle(shot.yaw - current.yaw) });
     request();
   }
-  function zoom(factor: number) {
-    target.zoom = limit(target.zoom * factor, target.span / 23, target.span / 2.7);
+  function zoom(direction: 1 | -1) {
+    target.zoom = limit(target.zoom * 1.19 ** direction, target.span / 23, target.span / 2.7);
     request();
   }
   function orbit(dx: number, dy: number) {
@@ -175,9 +169,9 @@ export function createViewer(host: HTMLDivElement, label: string, onStop: () => 
       case "ArrowRight": orbit(.17, 0); break;
       case "ArrowUp": orbit(0, .1); break;
       case "ArrowDown": orbit(0, -.1); break;
-      case "=": case "+": zoom(1.16); break;
-      case "-": zoom(.86); break;
-      case "Home": goTo("all"); onReset(); break;
+      case "=": case "+": zoom(1); break;
+      case "-": zoom(-1); break;
+      case "Home": goTo("all", true); onReset(); break;
       default: return;
     }
     e.preventDefault();

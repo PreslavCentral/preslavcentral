@@ -14,7 +14,7 @@
     "terrace": "İki özel balkon",
     "bedroom": "Ana yatak odası",
     "balcony": "Birinci balkon",
-    "overview": "Girişin solunda ana yatak odası bulunur. Sağdaki koridor ikinci yatak odasına, mutfağa ve salona açılır. Her yatak odasının kendi balkonu vardır.",
+    "overview": "Salon sokağa bakar. İki yatak odasının da kendi balkonu vardır. Ana yatak odasının balkonu arka bahçeye bakar.",
     "plan": "Banyo girişin tam karşısındadır. Her iki yatak odasına da koridordan girilir. İkinci balkona yalnızca ikinci yatak odasından çıkılır."
   },
   "nav": {
@@ -111,8 +111,8 @@
   },
   "items": {
     "wifi": {
-      "title": "Wi-Fi",
-      "detail": "Kablosuz internet"
+      "title": "Hızlı Wi-Fi",
+      "detail": "{wifiMbps} Mbps"
     },
     "ac": {
       "title": "Klima",
@@ -144,11 +144,10 @@
     },
     "terrace": {
       "title": "Özel balkon",
-      "detail": "Eski Şehir manzarası"
+      "detail": "Yatak odasından erişim"
     }
   },
   "location": {
-    "view": "Balkondan manzara",
     "address": "Preslav Caddesi 37, Varna",
     "title": "Eski Şehir’de *yürüyüş",
     "description": "Gezinize Preslav Caddesi’ndeki fırın ve kafelerin arasından başlayın. Roma Hamamları’na yürüyün, ardından ara sokaklardan Deniz Bahçesi’ne ve Karadeniz kıyısına inin.",
@@ -159,14 +158,15 @@
     "rules": "Sigara içmek, evcil hayvan getirmek ve parti düzenlemek yasaktır",
     "footer": "Preslav Caddesi 37 · Varna, Bulgaristan"
   },
+  "copyright": "© {year} {name}. Tüm hakları saklıdır.",
   "descriptions": {
-    "all": "Girişten sola dönerek yatak odasına ve balkona, koridoru sağa doğru takip ederek mutfağa ve salona ulaşabilirsiniz.",
+    "all": "Solda, balkonu arka bahçeye bakan yatak odası yer alır. Sağdaki koridor mutfağa ve sokağa bakan salona açılır.",
     "plan": "Banyo girişin tam karşısındadır. Planda taralı görünen ikinci yatak odası ve balkonu misafirlerin kullanımına kapalıdır.",
-    "living": "Kanepe açıldığında ikinci bir yatağa dönüşür. Yanında sarı bir okuma koltuğu, mutfak girişinde ise bir gitar var.",
+    "living": "Salon sokağa bakar. Burada açılır kanepe, sarı bir okuma koltuğu ve mutfak girişinde bir gitar bulunur.",
     "bedroom": "Çift kişilik yatak, aynalı gardırop ve balkonun yanında sessiz bir okuma köşesi.",
-    "kitchen": "Yemek masasının etrafında dört turkuaz sandalye var. Fırın, bulaşık makinesi ve kahve makinesi hemen yanınızda.",
+    "kitchen": "Masanın etrafında dört turkuaz sandalye var. Ocağın iki gözü önlü arkalı, lavabo ise tezgâhın köşesine yakın.",
     "bathroom": "Açık renkli mermer görünümlü fayanslar, eşiksiz duş ve lavabonun üzerinde arkadan aydınlatmalı ayna.",
-    "balcony": "Yatak odasından balkona çıkıp Preslav Caddesi’ndeki yemyeşil ağaçların ve çatıların manzarasını seyredin.",
+    "balcony": "Yatak odasından arka bahçedeki ağaçlara bakan, zemini fayans kaplı balkona çıkabilirsiniz.",
     "entrance": "Ayakkabılarınızı L şeklindeki antrede bankın yanına bırakın. Banyo karşınızda, yatak odasının kapısı solda."
   },
   "photos": {
@@ -219,8 +219,8 @@
       "alt": "Koridorda ayna, mutfağa ve yatak odasına açılan ahşap kapılar"
     },
     "5571": {
-      "title": "Balkon manzarası",
-      "alt": "Balkondan görünen Eski Şehir çatıları ve ağaçlı cadde"
+      "title": "Sokak manzarası",
+      "alt": "Varna’nın Eski Şehir bölgesinde ağaçlarla çevrili bir sokak ve pastel renkli binalar"
     },
     "5573": {
       "title": "Özel balkon",

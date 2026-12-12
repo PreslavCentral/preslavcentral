@@ -14,7 +14,7 @@
     "terrace": "Two private balconies",
     "bedroom": "Main bedroom",
     "balcony": "Main balcony",
-    "overview": "Turn left for the main bedroom or follow the hall to the second bedroom, kitchen and living room. Each bedroom opens onto its own balcony.",
+    "overview": "The living room faces the street. Each bedroom has its own balcony, and the main bedroom’s balcony overlooks the backyard.",
     "plan": "The bathroom faces the entrance. Both bedrooms open off the hall, and the second balcony is accessible only through the second bedroom."
   },
   "nav": {
@@ -111,8 +111,8 @@
   },
   "items": {
     "wifi": {
-      "title": "Wi-Fi",
-      "detail": "Wireless internet"
+      "title": "Fast Wi-Fi",
+      "detail": "{wifiMbps} Mbps"
     },
     "ac": {
       "title": "Air conditioning",
@@ -144,11 +144,10 @@
     },
     "terrace": {
       "title": "Private balcony",
-      "detail": "Views over the Old Town"
+      "detail": "Access from the bedroom"
     }
   },
   "location": {
-    "view": "View from the balcony",
     "address": "37 Preslav Street, Varna",
     "title": "Walk the *Old Town",
     "description": "Start among the bakeries and cafés on Preslav Street. Walk to the Roman Baths, then follow the streets down to the Sea Garden and the Black Sea shore.",
@@ -159,14 +158,15 @@
     "rules": "No smoking, pets or parties",
     "footer": "37 Preslav Street · Varna, Bulgaria"
   },
+  "copyright": "© {year} {name}. All rights reserved.",
   "descriptions": {
-    "all": "From the entrance, turn left for the bedroom and balcony or follow the hall to the right for the kitchen and living room.",
+    "all": "On the left, the bedroom opens onto a balcony overlooking the backyard. To the right, the hall leads to the kitchen and the street-facing living room.",
     "plan": "The bathroom is straight ahead from the entrance. The shaded second bedroom and its balcony are closed to guests.",
-    "living": "A sofa that opens into a second bed, a yellow reading chair and a guitar by the kitchen doorway.",
+    "living": "The living room faces the street. There’s a sofa bed, a yellow reading chair and a guitar by the kitchen doorway.",
     "bedroom": "A double bed, a mirrored wardrobe and a quiet reading nook beside the balcony.",
-    "kitchen": "Four teal chairs around the dining table, with the oven, dishwasher and coffee machine close at hand.",
+    "kitchen": "Four teal chairs surround the dining table. The two cooking rings sit one behind the other, with the sink near the corner.",
     "bathroom": "Light marble-effect tiles, a walk-in shower and a backlit mirror above the vanity.",
-    "balcony": "Step out from the bedroom for a view of leafy trees and the rooftops along Preslav Street.",
+    "balcony": "The bedroom opens onto a tiled balcony overlooking the trees in the backyard.",
     "entrance": "Leave your shoes by the bench in the L-shaped hall. The bathroom is ahead, and the bedroom door is on your left."
   },
   "photos": {
@@ -219,8 +219,8 @@
       "alt": "Hallway mirror and wood doors to the kitchen and bedroom"
     },
     "5571": {
-      "title": "Balcony view",
-      "alt": "Old Town rooftops and the tree-lined street seen from the balcony"
+      "title": "Street view",
+      "alt": "A tree-lined street and pastel façades in Varna’s Old Town"
     },
     "5573": {
       "title": "Private balcony",

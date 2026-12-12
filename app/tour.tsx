@@ -40,9 +40,9 @@ export default function Tour({ open }: { open: (photo: Photo) => void }) {
     };
   }, [controls.canvas]);
 
-  function focus(id: View) {
+  function focus(id: View, resetZoom = false) {
     setView(id);
-    controller.current?.goTo(id);
+    controller.current?.goTo(id, resetZoom);
     setSpinning(false);
   }
 
@@ -90,9 +90,9 @@ export default function Tour({ open }: { open: (photo: Photo) => void }) {
                   onClick={() => { controller.current?.spin(!spinning); setSpinning(!spinning); }}>
                   {spinning ? <Pause /> : <Play />}
                 </button>
-                <button aria-label={controls.zoomOut} title={controls.zoomOut} onClick={() => controller.current?.zoom(.84)}><Minus /></button>
-                <button aria-label={controls.zoomIn} title={controls.zoomIn} onClick={() => controller.current?.zoom(1.19)}><Plus /></button>
-                <button aria-label={controls.reset} title={controls.reset} onClick={() => focus("all")}><RotateCcw /></button>
+                <button aria-label={controls.zoomOut} title={controls.zoomOut} onClick={() => controller.current?.zoom(-1)}><Minus /></button>
+                <button aria-label={controls.zoomIn} title={controls.zoomIn} onClick={() => controller.current?.zoom(1)}><Plus /></button>
+                <button aria-label={controls.reset} title={controls.reset} onClick={() => focus("all", true)}><RotateCcw /></button>
               </div>
             </div>
           )}

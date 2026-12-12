@@ -14,7 +14,7 @@
     "terrace": "Zwei eigene Balkone",
     "bedroom": "Hauptschlafzimmer",
     "balcony": "Erster Balkon",
-    "overview": "Links liegt das Hauptschlafzimmer. Rechts führt der Flur zum zweiten Schlafzimmer, zur Küche und zum Wohnzimmer. Jedes Schlafzimmer hat einen eigenen Balkon.",
+    "overview": "Das Wohnzimmer liegt zur Straße hin. Beide Schlafzimmer haben einen eigenen Balkon. Der Balkon des Hauptschlafzimmers geht zum Hinterhof.",
     "plan": "Das Bad liegt gegenüber dem Eingang. Beide Schlafzimmer gehen vom Flur ab. Den zweiten Balkon erreichen Sie nur über das zweite Schlafzimmer."
   },
   "nav": {
@@ -111,8 +111,8 @@
   },
   "items": {
     "wifi": {
-      "title": "WLAN",
-      "detail": "Drahtloser Internetzugang"
+      "title": "Schnelles WLAN",
+      "detail": "{wifiMbps} Mbit/s"
     },
     "ac": {
       "title": "Klimaanlage",
@@ -144,11 +144,10 @@
     },
     "terrace": {
       "title": "Eigener Balkon",
-      "detail": "Blick über die Altstadt"
+      "detail": "Zugang vom Schlafzimmer"
     }
   },
   "location": {
-    "view": "Blick vom Balkon",
     "address": "Preslav-Straße 37, Warna",
     "title": "Zu Fuß durch die *Altstadt",
     "description": "Beginnen Sie bei den Bäckereien und Cafés in der Preslav-Straße. Spazieren Sie zu den römischen Thermen und weiter durch die Gassen zum Meeresgarten und ans Schwarze Meer.",
@@ -159,14 +158,15 @@
     "rules": "Rauchen, Haustiere und Partys sind nicht gestattet",
     "footer": "Preslav-Straße 37 · Warna, Bulgarien"
   },
+  "copyright": "© {year} {name}. Alle Rechte vorbehalten.",
   "descriptions": {
-    "all": "Vom Eingang geht es links ins Schlafzimmer und auf den Balkon. Rechts führt der Flur zur Küche und ins Wohnzimmer.",
+    "all": "Links liegt das Schlafzimmer mit Balkon zum Hinterhof. Rechts führt der Flur zur Küche und zum Wohnzimmer mit Blick auf die Straße.",
     "plan": "Das Bad liegt direkt gegenüber dem Eingang. Das schraffierte zweite Schlafzimmer und der dazugehörige Balkon sind für Gäste geschlossen.",
-    "living": "Das Sofa lässt sich in ein zweites Bett verwandeln. Daneben steht ein gelber Lesesessel, am Durchgang zur Küche eine Gitarre.",
+    "living": "Das Wohnzimmer liegt zur Straße hin. Hier stehen ein Schlafsofa, ein gelber Lesesessel und eine Gitarre am Durchgang zur Küche.",
     "bedroom": "Ein Doppelbett, ein Spiegelschrank und eine ruhige Leseecke am Balkon.",
-    "kitchen": "Vier blaugrüne Stühle stehen am Esstisch. Backofen, Geschirrspüler und Kaffeemaschine sind nur wenige Schritte entfernt.",
+    "kitchen": "Vier blaugrüne Stühle stehen am Esstisch. Die beiden Kochfelder liegen hintereinander, die Spüle befindet sich nahe der Ecke.",
     "bathroom": "Helle Fliesen in Marmoroptik, eine bodengleiche Dusche und ein hinterleuchteter Spiegel über dem Waschtisch.",
-    "balcony": "Vom Schlafzimmer gelangen Sie auf den Balkon mit Blick auf die grünen Baumkronen und die Dächer entlang der Preslav-Straße.",
+    "balcony": "Vom Schlafzimmer gelangen Sie auf den gefliesten Balkon mit Blick auf die Bäume im Hinterhof.",
     "entrance": "Stellen Sie Ihre Schuhe neben die Bank im L-förmigen Flur. Geradeaus liegt das Bad, links die Tür zum Schlafzimmer."
   },
   "photos": {
@@ -219,8 +219,8 @@
       "alt": "Flurspiegel und Holztüren zur Küche und zum Schlafzimmer"
     },
     "5571": {
-      "title": "Blick vom Balkon",
-      "alt": "Blick vom Balkon über die Dächer der Altstadt und die von Bäumen gesäumte Straße"
+      "title": "Straßenansicht",
+      "alt": "Eine von Bäumen gesäumte Straße mit pastellfarbenen Fassaden in Warnas Altstadt"
     },
     "5573": {
       "title": "Eigener Balkon",

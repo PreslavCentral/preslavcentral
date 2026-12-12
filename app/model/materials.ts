@@ -172,7 +172,30 @@ export function modelKit() {
     mat("shade", x, y, z, w, d);
   }
 
-  return { box, cylinder, ball, rod, mat, contact, place, finish };
+  // The mirror and cabinet glass share a soft reflection of the warm floor.
+  function glassPane(x: number, y: number, z: number, w: number, h: number, opacity = 1) {
+    const map = texture((ctx, size) => {
+      const sheen = ctx.createLinearGradient(0, 0, size*.48, size);
+      sheen.addColorStop(0, "#a5b0b5");
+      sheen.addColorStop(.32, "#d3dcde");
+      sheen.addColorStop(.33, "#edf1f0");
+      sheen.addColorStop(.45, "#e0e7e7");
+      sheen.addColorStop(.46, "#bac6c9");
+      sheen.addColorStop(.72, "#a5afb0");
+      sheen.addColorStop(1, "#b59d83");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, size, size);
+    }, 128);
+    const glass = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({
+      map, opacity, transparent: opacity < 1, depthWrite: opacity === 1,
+    }));
+    glass.position.set(x, y+h/2, z);
+    glass.scale.set(w, h, 1);
+    glass.applyMatrix4(placement);
+    root.add(glass);
+  }
+
+  return { box, cylinder, ball, rod, mat, contact, glassPane, place, finish };
 }
 
 export type Kit = ReturnType<typeof modelKit>;

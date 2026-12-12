@@ -150,7 +150,6 @@ function Location() {
     <section id="location" className="wrap location" aria-label={links.location}>
       <div className="location-view">
         <Picture photo={getPhoto(5571)} sizes="(max-width: 800px) 95vw, 48vw" />
-        <span>{location.view}</span>
       </div>
       <div className="location-copy">
         <p className="eyebrow"><MapPin size={17} />{location.address}</p>
@@ -179,7 +178,7 @@ export default function Experience({ language, messages }: { language: Language;
 }
 
 function Apartment({ language }: { language: Language }) {
-  const { booking, location, nav } = useMessages();
+  const { booking, location, nav, copyright } = useMessages();
   const [modal, setModal] = useState<Photo | "book" | null>(null);
   const close = () => setModal(null);
   return (
@@ -198,7 +197,10 @@ function Apartment({ language }: { language: Language }) {
       <footer>
         <div className="wrap">
           <Brand />
-          <span>{location.footer}</span>
+          <div className="footer-details">
+            <p>{location.footer}</p>
+            <small>{copyright}</small>
+          </div>
           <a className="back" href="#overview">{nav.back} <ChevronUp size={18} /></a>
         </div>
       </footer>

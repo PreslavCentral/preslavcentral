@@ -14,7 +14,7 @@
     "terrace": "Două balcoane private",
     "bedroom": "Dormitor principal",
     "balcony": "Primul balcon",
-    "overview": "În stânga intrării se află dormitorul principal. La dreapta, holul duce spre al doilea dormitor, bucătărie și sufragerie. Fiecare dormitor are balcon propriu.",
+    "overview": "Sufrageria are vedere spre stradă. Fiecare dormitor are balcon propriu, iar cel al dormitorului principal dă spre curtea din spate.",
     "plan": "Baia este în fața intrării. Din hol se intră în ambele dormitoare. La al doilea balcon se ajunge doar prin al doilea dormitor."
   },
   "nav": {
@@ -111,8 +111,8 @@
   },
   "items": {
     "wifi": {
-      "title": "Wi-Fi",
-      "detail": "Internet wireless"
+      "title": "Wi-Fi rapid",
+      "detail": "{wifiMbps} Mbps"
     },
     "ac": {
       "title": "Aer condiționat",
@@ -144,11 +144,10 @@
     },
     "terrace": {
       "title": "Balcon privat",
-      "detail": "Vedere spre centrul vechi"
+      "detail": "Acces din dormitor"
     }
   },
   "location": {
-    "view": "Vedere de pe balcon",
     "address": "Strada Preslav 37, Varna",
     "title": "La pas prin *centrul vechi",
     "description": "Începe plimbarea printre brutăriile și cafenelele de pe strada Preslav. Mergi până la Termele Romane, apoi coboară pe străduțe spre Grădina Mării și țărmul Mării Negre.",
@@ -159,14 +158,15 @@
     "rules": "Fumatul, animalele de companie și petrecerile sunt interzise",
     "footer": "Strada Preslav 37 · Varna, Bulgaria"
   },
+  "copyright": "© {year} {name}. Toate drepturile rezervate.",
   "descriptions": {
-    "all": "De la intrare, mergi la stânga spre dormitor și balcon sau urmează holul spre dreapta pentru a ajunge în bucătărie și sufragerie.",
+    "all": "În stânga este dormitorul cu balcon spre curtea din spate. La dreapta, holul duce la bucătărie și la sufrageria cu vedere spre stradă.",
     "plan": "Baia este chiar în fața intrării. Al doilea dormitor și balconul său, marcate prin hașuri, sunt închise pentru oaspeți.",
-    "living": "Canapeaua devine al doilea pat. Alături se află un fotoliu galben pentru citit, iar lângă intrarea în bucătărie, o chitară.",
+    "living": "Sufrageria are vedere spre stradă. Aici găsești o canapea extensibilă, un fotoliu galben pentru citit și o chitară lângă intrarea în bucătărie.",
     "bedroom": "Un pat dublu, un dulap cu oglindă și un colț liniștit pentru citit lângă balcon.",
-    "kitchen": "În jurul mesei sunt patru scaune turcoaz. Ai la îndemână cuptorul, mașina de spălat vase și aparatul de cafea.",
+    "kitchen": "În jurul mesei sunt patru scaune turcoaz. Cele două zone de gătit sunt una în spatele celeilalte, iar chiuveta este aproape de colțul blatului.",
     "bathroom": "Plăci deschise la culoare cu aspect de marmură, duș fără prag și oglindă iluminată deasupra lavoarului.",
-    "balcony": "Ieși din dormitor pe balcon pentru a admira copacii înfrunziți și acoperișurile de pe strada Preslav.",
+    "balcony": "Din dormitor ieși pe un balcon cu pardoseală din gresie și vedere spre copacii din curtea din spate.",
     "entrance": "Lasă pantofii lângă banca din holul în formă de L. Baia este în față, iar ușa dormitorului se află în stânga."
   },
   "photos": {
@@ -219,8 +219,8 @@
       "alt": "Oglindă pe hol și uși din lemn spre bucătărie și dormitor"
     },
     "5571": {
-      "title": "Vedere de pe balcon",
-      "alt": "Acoperișurile centrului vechi și strada mărginită de copaci, văzute de pe balcon"
+      "title": "Vedere spre stradă",
+      "alt": "Stradă cu copaci și clădiri în culori pastelate în centrul vechi al Varnei"
     },
     "5573": {
       "title": "Balcon privat",

@@ -1,4 +1,4 @@
-import { structure, unit, X, Z } from "./plan";
+import { diningNiche, structure, unit, X, Z } from "./plan";
 import { modelKit, type Kit } from "./materials";
 
 const trim = "#fffaf1", oak = "#d3a367", walnut = "#885c37";
@@ -69,7 +69,9 @@ function living(kit: Kit) {
   }
   box("#a7733f",-1.865,.45,-1.827,.27,.083,.195,.15,.1);
   box("#e4c8a3",-1.865,.533,-1.827,.21,.005,.149,.15,.1);
+}
 
+function mediaWall({ box, ball, rod, cylinder, contact }: Kit) {
   // TV and oak console.
   contact(-3.58,-1.73,1.08,2.5);
   box(oak,-3.582,.045,-1.714,.51,.525,1.953,.037);
@@ -99,12 +101,58 @@ function living(kit: Kit) {
   for (let i=0;i<6;i++) rod(brass,[-3.548,.23,.097+i*.012],[-3.596,1,.106+i*.008],.002);
 }
 
+// The oak display and the narrow charcoal cupboard share a recess. Looking
+// from the table, the charcoal door is on the right, next to the kitchen door.
+function diningCabinet({ place, box, cylinder, rod, glassPane }: Kit) {
+  const { hallSide, livingSide, front, back } = diningNiche;
+  const width = unit(livingSide-hallSide-9), depth = unit(back-front-8);
+  const display = width*.68, cupboard = width-display;
+  const oakCenter = -cupboard/2, split = display-width/2;
+  const stile = .069, inset = display-2*stile;
+  place(X((hallSide+livingSide)/2), Z(back-4.5), Math.PI, 1, 1, () => {
+    box(ink,0,.001,depth/2,width-.04,.052,depth-.05);
+    box("#45474a",display/2,.053,depth/2,cupboard-.008,1.374,depth,.018);
+    box("#343639",display/2,1.427,depth/2,cupboard-.008,.017,depth);
+
+    for (const side of [-1,1]) {
+      box(oak,oakCenter+side*(display-stile)/2,.053,depth/2,stile,1.344,depth);
+    }
+    box(oak,oakCenter,1.397,depth/2,display,.047,depth+.01);
+    box(oak,oakCenter,1.174,depth/2,inset,.221,depth);
+    for (const y of [.053,.265]) box(oak,oakCenter,y,depth/2,inset,.205,depth,.018);
+
+    // Recessed shelves, a vase and a stack of books behind the tinted glass.
+    box("#604731",oakCenter,.47,(depth-.18)/2,inset,.704,depth-.18);
+    for (const y of [.47,.708,.94]) box("#ae8c64",oakCenter,y,depth-.095,inset,.016,.173);
+    cylinder("#bd9155",oakCenter-.14,.486,depth-.1,.061,.114,.045);
+    cylinder("#cba368",oakCenter-.14,.6,depth-.1,.029,.055);
+    for (const [i,color] of ["#dcc185","#8e4536","#33383d"].entries()) {
+      box(color,oakCenter+.077,.486+i*.034,depth-.1,.206,.033,.128);
+    }
+    glassPane(oakCenter,.47,depth-.008,inset,.704,.22);
+
+    for (const x of [split-.036,split+.061]) {
+      for (const y of [.65,.798]) rod(ink,[x,y,depth],[x,y,depth+.037],.009);
+      rod(ink,[x,.65,depth+.037],[x,.798,depth+.037],.012);
+    }
+  });
+}
+
+// Local X runs along the kitchen units towards the hall.
+const kitchenOrigin = 443, kitchenScale = 53.6;
+
 function kitchen({ box, cylinder, rod, mat, contact }: Kit) {
   const graphite = "#545353", face = "#636061";
+  // Fit the fridge and oven against the doorway wall. Only the run between
+  // the oven and the corner changes length when that wall moves.
+  const fridge = (diningNiche.front-kitchenOrigin)/kitchenScale - .414;
+  const oven = fridge - .662;
+  const counterEnd = oven - .327;
+  const bay = (counterEnd + 3.25)/3;
   // L-shaped worktop, shaker doors, oven and integrated dishwasher.
-  box(graphite,-2.536,0,3.336,2.647,.87,.566);
+  box(graphite,(counterEnd-3.86)/2,0,3.336,counterEnd+3.86,.87,.566);
   box(graphite,-3.586,0,1.849,.566,.87,2.493);
-  box(oak,-2.55,.866,3.329,2.641,.054,.623);
+  box(oak,(counterEnd-3.87)/2,.866,3.329,counterEnd+3.87,.054,.623);
   box(oak,-3.571,.866,1.85,.613,.054,2.493);
   for (let i=0; i<4; i++) {
     const z = 1.02 + i * .576;
@@ -113,37 +161,46 @@ function kitchen({ box, cylinder, rod, mat, contact }: Kit) {
     box(brass,-3.24,.76,z,.04,.023,.167);
   }
   for (const [i,color] of [face, "#f1eee7",face].entries()) {
-    const x = -2.93 + i * .614;
-    box(color,x,.08,3.05,.586,.766,.038);
-    if (i !== 1) box(graphite,x,.175,3.026,.47,.575,.022);
+    const x = -3.25 + (i+.5)*bay;
+    box(color,x,.08,3.05,bay-.024,.766,.038);
+    if (i !== 1) box(graphite,x,.175,3.026,bay-.14,.575,.022);
     box(i === 1 ? ink : brass,x,.756,3.005,.26,.036,.035);
   }
-  box("#24292a",-3.563,.922,2.72,.487,.022,.52,.07);
-  for (const x of [-3.67,-3.46]) for (const z of [2.59,2.83]) {
-    cylinder("#626364",x,.946,z,.091,.006);
-    cylinder("#35373a",x,.953,z,.081,.005);
+  // This counter runs along local Z. The two rings line up front to back
+  // along X, with the controls facing the dining table.
+  const hob = 1.646;
+  box("#171b1e",-3.563,.921,hob,.534,.021,.304,.07);
+  for (const [x,radius] of [[-3.69,.109],[-3.46,.091]]) {
+    cylinder("#a9aaab",x,.942,hob,radius,.003);
+    cylinder("#262a2e",x,.945,hob,radius-.009,.003);
   }
-  box("#b5b6b4",-3.575,.922,1.646,.455,.01,.58,.075);
-  box("#7e8585",-3.558,.936,1.644,.39,.01,.493,.075);
-  rod("#adb3b0",[-3.784,.921,1.65],[-3.784,1.163,1.65],.018);
-  rod("#adb3b0",[-3.784,1.163,1.65],[-3.581,1.163,1.65],.018);
-  rod("#adb3b0",[-3.581,1.163,1.65],[-3.581,1.09,1.65],.018);
+  for (const dz of [-.055,0,.055]) cylinder("#b3bbc0",-3.326,.942,hob+dz,.009,.004);
 
-  box(graphite,-1.076,.01,3.322,.653,1.47,.602,.035);
-  box("#202325",-1.076,.38,3.01,.561,.48,.043,.035);
-  box("#abb0ac",-1.076,.836,2.99,.55,.081,.03);
-  box(brass,-1.076,.753,2.97,.438,.023,.04);
-  box(face,-1.076,.951,3.01,.59,.457,.018);
-  box("#ebeeed",-.414,.01,3.322,.65,1.485,.618,.035);
-  box("#919496",-.414,.487,3.005,.65,.012,.012);
+  const sink = 2.72;
+  box("#c0c5c4",-3.575,.921,sink,.456,.014,.554,.075);
+  box("#656f71",-3.551,.935,sink,.357,.006,.47,.075);
+  box("#939e9e",-3.546,.941,sink,.314,.004,.43,.075);
+  cylinder("#535a5c",-3.556,.945,sink,.035,.004);
+  rod("#adb3b0",[-3.784,.935,sink],[-3.784,1.163,sink],.018);
+  rod("#adb3b0",[-3.784,1.163,sink],[-3.581,1.163,sink],.018);
+  rod("#adb3b0",[-3.581,1.163,sink],[-3.581,1.09,sink],.018);
+
+  box(graphite,oven,.01,3.322,.653,1.47,.602,.035);
+  box("#202325",oven,.38,3.01,.561,.48,.043,.035);
+  box("#abb0ac",oven,.836,2.99,.55,.081,.03);
+  box(brass,oven,.753,2.97,.438,.023,.04);
+  box(face,oven,.951,3.01,.59,.457,.018);
+  box("#ebeeed",fridge,.01,3.322,.65,1.485,.618,.035);
+  box("#919496",fridge,.487,3.005,.65,.012,.012);
   box(graphite,-3.583,0,.925,.582,1.46,.622,.035);
   box(brass,-3.267,.562,.732,.031,.258,.032);
 
-  box("#272527",-2.216,.932,3.345,.19,.257,.218,.2);
-  cylinder(ink,-2.221,.927,3.267,.09,.035);
+  const coffee = counterEnd-.59;
+  box("#272527",coffee,.932,3.345,.19,.257,.218,.2);
+  cylinder(ink,coffee-.005,.927,3.267,.09,.035);
   cylinder("#bdbab4",-2.649,.92,3.366,.116,.236,.083);
   cylinder(ink,-2.649,1.156,3.366,.078,.019);
-  for (const x of [-1.656,-1.826]) cylinder(trim,x,.924,3.366,.068,.123);
+  for (const x of [counterEnd-.14,counterEnd-.31]) cylinder(trim,x,.924,3.366,.068,.123);
 
   mat("rug",-1.856,.012,1.613,1.756,2.092);
   box("#deb47e",-1.853,.748,1.676,.828,.068,1.339,.045);
@@ -235,8 +292,8 @@ function nook({ box, cylinder, rod, contact, mat }: Kit) {
   for (let i=0; i<3; i++) rod(brass,[3.683,.45,-2.024],[3.683+.17*Math.sin(i*2.1),0,-2.024+.17*Math.cos(i*2.1)],.015);
 }
 
-function hall({ box, cylinder, rod }: Kit) {
-  // Bench by the front door, with the cabinet across from the mirror.
+function hall({ box, cylinder, rod, glassPane }: Kit) {
+  // Bench and storage cabinet by the front door.
   box(oak,X(458),.012,Z(443),.355,.397,1.003,.036);
   box("#434446",X(469),.067,Z(443),.03,.183,.954);
   box(oak,X(448),.424,Z(443),.066,.762,.98);
@@ -244,12 +301,24 @@ function hall({ box, cylinder, rod }: Kit) {
   box(oak,X(590),0,Z(535),1.418,.794,.371,.035);
   box("#434446",X(609),.285,Z(524),.659,.456,.03);
   box("#af896a",X(565),.799,Z(535),.336,.151,.235,.08);
-  box("#e6e5df",X(571),.142,Z(447),.796,.958,.043);
-  box("#9fadb1",X(571),.189,Z(449),.707,.861,.023);
   cylinder("#ede4d0",X(600),.804,Z(536),.071,.202,.045);
   for(let i=0; i<5; i++) {
     rod("#758563",[X(600),.98,Z(536)],[X(593+i*3),1.19+(i%2)*.08,Z(535+i)],.01);
   }
+
+  // Tall mirror beside the kitchen door, with a raised silver frame.
+  const x = X(571), y = .18, z = Z(diningNiche.front+3.5);
+  const width = .62, height = 1.14, frame = .085;
+  box("#aaa8a2",x,y,z+.012,width,height,.024);
+  for (const side of [-1,1]) {
+    const edge = x + side*(width-frame)/2;
+    box("#e6e5df",edge,y,z+.035,frame,height,.034,.06);
+    box("#f9f8f3",edge+side*.028,y,z+.052,.008,height,.006);
+  }
+  for (const base of [y,y+height-frame]) {
+    box("#e6e5df",x,base,z+.035,width-2*frame,frame,.034,.06);
+  }
+  glassPane(x,y+frame,z+.026,width-2*frame,height-2*frame);
 }
 
 function bathroom({ box, cylinder, rod, ball, contact }: Kit) {
@@ -285,11 +354,13 @@ export function buildApartment() {
   const kit = modelKit();
   structure(kit);
   hall(kit);
+  diningCabinet(kit);
 
-  // The two window walls are on opposite sides of the plan. Each set of
-  // furniture retains its original orientation relative to its own window.
-  kit.place(X(754), Z(443), -halfPi, unit(53.6), unit(64.9), () => living(kit));
-  kit.place(X(748), Z(443), -halfPi, unit(53.6), unit(56), () => kitchen(kit));
+  // The seating follows the partition. The TV and guitar stay on the
+  // opposite wall alongside the kitchen units.
+  kit.place(X(754), Z(diningNiche.back), -halfPi, unit(53.6), unit(64.9), () => living(kit));
+  kit.place(X(754), Z(443), -halfPi, unit(53.6), unit(64.9), () => mediaWall(kit));
+  kit.place(X(748), Z(kitchenOrigin), -halfPi, unit(kitchenScale), unit(56), () => kitchen(kit));
   kit.place(X(405), Z(551), halfPi, unit(51.7), unit(51.8), () => bedroom(kit));
   kit.place(X(376), Z(489), halfPi, 1, 1, () => nook(kit));
   kit.place(X(241), Z(461), halfPi, unit(54), unit(80.45), () => bathroom(kit));
