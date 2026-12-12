@@ -370,7 +370,7 @@ function Apartment({ language }: { language: Language }) {
     <MotionConfig reducedMotion="user">
       <Header language={language} book={() => setModal("book")} />
       <main>
-        <Hero open={setModal} />
+        <Hero open={setModal} modalOpen={modal !== null} />
         <p className="wrap introduction">
           <LinkedText text={introduction.description} links={{ street: introduction.street }} />
         </p>

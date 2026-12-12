@@ -58,7 +58,9 @@
       "other": "băi"
     },
     "explore": "Tur 3D",
-    "gallery": "Vezi galeria"
+    "gallery": "Vezi galeria",
+    "pauseSlideshow": "Pune prezentarea pe pauză",
+    "playSlideshow": "Pornește prezentarea"
   },
   "introduction": {
     "description": "În inima centrului vechi al Varnei, {name} are vedere spre {street}, odinioară principala arteră a orașului. La doar câteva minute de mers pe jos de Plaja Centrală și de Grădina Mării, apartamentul îmbină farmecul orașului vechi cu tot confortul modern. Fie că ești în vacanță, călătorești în interes de serviciu sau lucrezi de la distanță, simte-te ca acasă în Varna.",
@@ -149,7 +151,7 @@
     },
     "tv": {
       "title": "Smart TV",
-      "detail": "Canale TV și Netflix"
+      "detail": "Uită-te la TV și la Netflix"
     },
     "terrace": {
       "title": "Balcon privat",

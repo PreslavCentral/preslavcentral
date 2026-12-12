@@ -58,7 +58,9 @@
       "other": "banyo"
     },
     "explore": "3D tur",
-    "gallery": "Fotoğraflar"
+    "gallery": "Fotoğraflar",
+    "pauseSlideshow": "Slayt gösterisini duraklat",
+    "playSlideshow": "Slayt gösterisini başlat"
   },
   "introduction": {
     "description": "Varna’nın Eski Şehir bölgesinin kalbinde yer alan {name}, bir zamanlar şehrin ana yolu olan tarihî {street}’ne bakar. Merkez Plajı’na ve Deniz Bahçesi’ne kısa bir yürüyüş mesafesindeki daire, eski şehrin dokusunu modern yaşamın konforuyla buluşturur. İster tatil ister iş için gelin, ister uzaktan çalışın, Varna’da kendinizi evinizde hissedin.",
@@ -149,7 +151,7 @@
     },
     "tv": {
       "title": "Akıllı TV",
-      "detail": "TV kanalları ve Netflix"
+      "detail": "TV ve Netflix izleyin"
     },
     "terrace": {
       "title": "Özel balkon",

@@ -58,7 +58,9 @@
       "other": "łazienek"
     },
     "explore": "Spacer 3D",
-    "gallery": "Galeria"
+    "gallery": "Galeria",
+    "pauseSlideshow": "Wstrzymaj pokaz slajdów",
+    "playSlideshow": "Uruchom pokaz slajdów"
   },
   "introduction": {
     "description": "{name} mieści się w sercu Starego Miasta w Warnie. Z okien widać zabytkową {street}, niegdyś główną arterię miasta. Apartament łączy urok starej Warny z nowoczesnymi udogodnieniami, a od Plaży Centralnej i Parku Nadmorskiego dzieli go krótki spacer. Niezależnie od tego, czy jesteś na wakacjach, w podróży służbowej, czy pracujesz zdalnie, poczuj się w Warnie jak w domu.",
@@ -149,7 +151,7 @@
     },
     "tv": {
       "title": "Smart TV",
-      "detail": "Kanały telewizyjne i Netflix"
+      "detail": "Oglądaj telewizję i Netflix"
     },
     "terrace": {
       "title": "Prywatny balkon",

@@ -58,7 +58,9 @@
       "other": "bathrooms"
     },
     "explore": "Explore in 3D",
-    "gallery": "View gallery"
+    "gallery": "View gallery",
+    "pauseSlideshow": "Pause slideshow",
+    "playSlideshow": "Play slideshow"
   },
   "introduction": {
     "description": "Set in the heart of Varna’s Old Town, {name} overlooks historic {street}, once the city’s main thoroughfare. Just a short walk from Central Beach and the Sea Garden, the apartment combines the charm of the old town with the comforts of modern living. Whether you’re visiting for a holiday, travelling for business or working remotely, make yourself at home in Varna.",
@@ -149,7 +151,7 @@
     },
     "tv": {
       "title": "Smart TV",
-      "detail": "TV channels and Netflix"
+      "detail": "Watch TV and Netflix"
     },
     "terrace": {
       "title": "Private balcony",

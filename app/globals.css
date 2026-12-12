@@ -486,9 +486,11 @@ footer .brand { justify-self: start; }
   nav a[aria-current] { font-weight: 750; }
   .scrim { display: block; position: fixed; top: calc(var(--nav) - 15px); inset-inline: 0; bottom: 0; background: #101b164a; z-index: -1; }
 }
-@media (max-width: 850px) {
+@media (max-width: 960px) {
   .hero-thumbs button { width: 7.5vw; }
   .count { margin-left: 3px; gap: 10px; }
+}
+@media (max-width: 850px) {
   h1 { font-size: 9.7vw; }
   .gallery-grid { aspect-ratio: 1.95; gap: 10px; }
   .tile span { left: 14px; bottom: 14px; }
@@ -534,11 +536,10 @@ footer .brand { justify-self: start; }
   .hero-actions .pill { min-height: 50px; font-size: .935rem; gap: 8px; padding-inline: 20px; }
   .hero-actions .pill svg { width: 18px; height: 18px; }
   .hero-controls { flex-direction: column-reverse; gap: 22px; bottom: max(26px, env(safe-area-inset-bottom)); }
-  .stepper { width: 100%; justify-content: space-between; }
-  .stepper .circle { width: 40px; height: 40px; }
-  .stepper .circle:nth-child(2) { order: 3; }
-  .count { margin: 0; gap: 15px; font-size: .875rem; }
-  .progress { width: 24vw; }
+  .stepper { width: 100%; gap: clamp(7px, 2.5vw, 12px); }
+  .stepper .circle { flex: none; width: 40px; height: 40px; }
+  .count { margin-left: auto; gap: clamp(8px, 3vw, 15px); font-size: .875rem; }
+  .progress { width: 22vw; }
   .hero-thumbs { width: 100%; justify-content: space-between; gap: 12px; }
   .hero-thumbs button { width: auto; flex: 1; min-width: 0; border-radius: 6px; max-height: 65px; }
   .hero-thumbs img { position: absolute; inset: 0; }

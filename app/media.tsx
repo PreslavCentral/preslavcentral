@@ -3,12 +3,18 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEventHandler, type ReactNode } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import {
-  Bath, BedDouble, Box, ChevronLeft, ChevronRight, Grid2X2, LoaderCircle, MapPin, UsersRound, X,
+  Bath, BedDouble, Box, ChevronLeft, ChevronRight, Grid2X2, LoaderCircle, MapPin, Pause, Play, UsersRound, X,
 } from "lucide-react";
 import { galleryTiles, imagePath, numberLabel, photos, slides, wrap, type Photo } from "./apartment";
 import { Heading, useMessages } from "./i18n/messages";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const slideInterval = 5000;
+const heroSizes = "(max-width: 760px) 145vh, 100vw";
+
+function photoSources(photo: Photo) {
+  return `${imagePath(photo, "-sm")} 320w, ${imagePath(photo, "-md")} 980w, ${imagePath(photo)} ${photo.width}w`;
+}
 
 export function Picture({ photo, sizes, priority = "auto" }: {
   photo: Photo;
@@ -21,7 +27,7 @@ export function Picture({ photo, sizes, priority = "auto" }: {
       alt={messages.photos[photo.id].alt}
       src={imagePath(photo)}
       width={photo.width} height={photo.height}
-      srcSet={`${imagePath(photo, "-sm")} 320w, ${imagePath(photo, "-md")} 980w, ${imagePath(photo)} ${photo.width}w`}
+      srcSet={photoSources(photo)}
       sizes={sizes}
       loading={priority === "auto" ? "lazy" : "eager"}
       fetchPriority={priority}
@@ -62,16 +68,48 @@ function StepButton({ direction, move }: { direction: 1 | -1; move: (delta: numb
 
 type ShowPhoto = { open: (photo: Photo) => void };
 
-export function Hero({ open }: ShowPhoto) {
+export function Hero({ open, modalOpen }: ShowPhoto & { modalOpen: boolean }) {
   const { hero, gallery, photos: captions } = useMessages();
+  const section = useRef<HTMLElement>(null);
+  const inView = useInView(section);
   const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const rotating = playing && inView && !hovered && !modalOpen;
+  const playbackLabel = playing ? hero.pauseSlideshow : hero.playSlideshow;
+  const PlaybackIcon = playing ? Pause : Play;
   const reduced = useReducedMotion();
   const move = (delta: number) => setIndex(i => wrap(i + delta, slides.length));
   const swipe = useSwipe(move);
   const photo = slides[index];
 
+  useEffect(() => {
+    if (!rotating) return;
+    const next = wrap(index + 1, slides.length);
+    let timer: number | undefined;
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+      // Warm only the next responsive image, without competing with the cover.
+      const image = new Image();
+      image.fetchPriority = "low";
+      image.sizes = heroSizes;
+      image.srcset = photoSources(slides[next]);
+      timer = window.setTimeout(() => setIndex(next), slideInterval);
+    }
+
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [index, rotating]);
+
   return (
-    <section id="overview" className="hero" aria-label={hero.overview}
+    <section ref={section} id="overview" className="hero" aria-label={hero.overview}
+      onFocus={e => { if (e.target.matches(":focus-visible")) setPlaying(false); }}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") move(-1);
         if (e.key === "ArrowRight") move(1);
@@ -84,7 +122,7 @@ export function Hero({ open }: ShowPhoto) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ opacity: { duration: 0.62 }, scale: { duration: 1.25, ease } }}>
-            <Picture photo={photo} sizes="(max-width: 760px) 145vh, 100vw" priority="high" />
+            <Picture photo={photo} sizes={heroSizes} priority="high" />
           </motion.div>
         </AnimatePresence>
       </div>
@@ -105,16 +143,22 @@ export function Hero({ open }: ShowPhoto) {
           <button className="pill glass" onClick={() => open(photo)}><Grid2X2 />{hero.gallery}</button>
         </div>
       </div>
-      <div className="hero-controls">
+      <div className="hero-controls"
+        onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }}
+        onPointerLeave={() => setHovered(false)}>
         <div className="stepper">
           <StepButton direction={-1} move={move} />
+          <button type="button" className="circle glass" aria-label={playbackLabel} title={playbackLabel}
+            onClick={() => { setPlaying(!playing); setHovered(false); }}>
+            <PlaybackIcon size={17} fill="currentColor" aria-hidden="true" />
+          </button>
           <StepButton direction={1} move={move} />
           <div className="count" aria-hidden="true">
             {numberLabel(index + 1)}
             <span className="progress"><motion.i animate={{ scaleX: (index + 1) / slides.length }} transition={{ ease, duration: .55 }} /></span>
             <span>{numberLabel(slides.length)}</span>
           </div>
-          <span className="sr-only" aria-live="polite">{captions[photo.id].title}, {gallery.photo} {index + 1} {gallery.of} {slides.length}</span>
+          <span className="sr-only" aria-live={rotating ? "off" : "polite"}>{captions[photo.id].title}, {gallery.photo} {index + 1} {gallery.of} {slides.length}</span>
         </div>
         <div className="hero-thumbs" aria-label={gallery.featured}>
           {slides.map((item, i) => (

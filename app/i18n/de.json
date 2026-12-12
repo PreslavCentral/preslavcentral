@@ -58,7 +58,9 @@
       "other": "Bäder"
     },
     "explore": "3D-Rundgang",
-    "gallery": "Zur Galerie"
+    "gallery": "Zur Galerie",
+    "pauseSlideshow": "Diashow pausieren",
+    "playSlideshow": "Diashow starten"
   },
   "introduction": {
     "description": "Vom {name} im Herzen von Warnas Altstadt blicken Sie auf die historische {street}, einst die Hauptstraße der Stadt. Nur einen kurzen Spaziergang vom Zentralstrand und vom Meeresgarten entfernt, verbindet die Wohnung den Charme der Altstadt mit modernem Komfort. Ob Sie Urlaub machen, geschäftlich unterwegs sind oder von hier aus arbeiten – fühlen Sie sich in Warna wie zu Hause.",
@@ -149,7 +151,7 @@
     },
     "tv": {
       "title": "Smart-TV",
-      "detail": "TV-Sender und Netflix"
+      "detail": "Fernsehen und Netflix schauen"
     },
     "terrace": {
       "title": "Eigener Balkon",

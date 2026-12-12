@@ -124,6 +124,8 @@ function checkPage(path, code) {
   }
 
   assert.equal(field("h1", "text"), settings.name);
+  assert.deepEqual($("#overview .stepper button").toArray().map(el => el.attribs["aria-label"]),
+    [labels.gallery.previous, labels.hero.pauseSlideshow, labels.gallery.next], path);
   const { introduction } = labels;
   assert.equal(field(".introduction", "text"), fill(introduction.description).replace("{street}", introduction.street));
   const street = ".introduction a";
@@ -138,6 +140,7 @@ function checkPage(path, code) {
   assert.equal($(".closed-pin").length, open ? 0 : 1);
   assert.equal($(".model-note").text().includes(labels.tour.unavailable), !open);
   assert.ok($("main").text().includes(fill(labels.amenities.description)));
+  assert.ok($(".amenity-grid p").toArray().some(el => $(el).text() === labels.items.tv.detail), path);
 
   // Walking times and destinations must match in the exported street guide for every language.
   const { location } = labels;
