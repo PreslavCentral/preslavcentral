@@ -269,7 +269,37 @@ function bedroom(kit: Kit) {
   }
 }
 
-function nook({ box, cylinder, rod, contact, mat }: Kit) {
+// In the bedroom photo the black hoop slopes down to the front of the seat.
+// Local +Z faces out of the nook, with the brass table to the right.
+function readingChair({ box, pillow, rod, contact }: Kit) {
+  const frame = "#211f1e";
+  const rim = (a: number): [number, number, number] =>
+    [.41*Math.cos(a), .63-.265*Math.sin(a), .36*Math.sin(a)];
+  const seat = (a: number): [number, number, number] =>
+    [.22*Math.cos(a), .36-.02*Math.sin(a), .067+.155*Math.sin(a)];
+
+  contact(0,.035,1.1,1);
+  // Open radial weave between the tilted rim and the lower support ring.
+  const cords = 48, step = 2*Math.PI/cords;
+  for (let i=0; i<cords; i++) {
+    const a = i*step;
+    rod(frame,rim(a),rim(a+step),.016);
+    rod(frame,seat(a),seat(a+step),.011);
+    rod("#302e2b",seat(a),rim(a),.005);
+  }
+  for (let i=0; i<4; i++) {
+    const a = (i+.5)*halfPi;
+    const x = .39*Math.cos(a), z = .03+.4*Math.sin(a);
+    rod(frame,seat(a),[x,.008,z],.011);
+    rod(frame,[x,0,z],[x,.029,z],.016);
+  }
+
+  // Blue-grey fitted seat pad and a single ivory throw pillow.
+  box("#688a96",0,.367,.099,.48,.065,.403,.36,0,0,.13);
+  pillow("#e5e2db",0,.592,-.09,.435,.398,.172,-.57,.055);
+}
+
+function nook({ box, cylinder, rod, mat }: Kit) {
   mat("rug",3.106,.009,-2.65,1.134,1.463);
   box("#e6dbca",3.68,0,-1.48,1.131,1.141,.389,.03);
   box(oak,3.68,1.14,-1.48,1.147,.054,.398);
@@ -280,14 +310,6 @@ function nook({ box, cylinder, rod, contact, mat }: Kit) {
   box(walnut,4.366,.79,-2.773,.043,.529,.873);
   box("#608270",4.332,.827,-2.773,.032,.458,.795);
   box(gold,4.304,.919,-2.808,.025,.161,.446,.12);
-  contact(3.653,-2.715,1,1);
-  for (const dx of [-.17,.17]) for (const dz of [-.17,.17]) {
-    rod(ink,[3.644+dx,.418,-2.712+dz],[3.644+dx*1.32,.006,-2.712+dz*1.32],.021);
-  }
-  cylinder(ink,3.644,.374,-2.712,.319,.082,.34);
-  box("#eee8dd",3.645,.44,-2.712,.611,.088,.589,.264,.33);
-  box(ink,3.937,.381,-2.839,.096,.446,.63,.265,.432);
-  box("#d6d4c8",3.711,.509,-2.75,.162,.362,.375,.21,.432,-.133);
   cylinder(brass,3.683,.451,-2.024,.207,.031);
   for (let i=0; i<3; i++) rod(brass,[3.683,.45,-2.024],[3.683+.17*Math.sin(i*2.1),0,-2.024+.17*Math.cos(i*2.1)],.015);
 }
@@ -363,6 +385,7 @@ export function buildApartment() {
   kit.place(X(748), Z(kitchenOrigin), -halfPi, unit(kitchenScale), unit(56), () => kitchen(kit));
   kit.place(X(405), Z(551), halfPi, unit(51.7), unit(51.8), () => bedroom(kit));
   kit.place(X(376), Z(489), halfPi, 1, 1, () => nook(kit));
+  kit.place(X(219), Z(278), .432, 1, 1, () => readingChair(kit));
   kit.place(X(241), Z(461), halfPi, unit(54), unit(80.45), () => bathroom(kit));
   return kit.finish();
 }

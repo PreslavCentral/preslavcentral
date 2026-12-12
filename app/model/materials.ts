@@ -72,6 +72,20 @@ function shadow(ctx: CanvasRenderingContext2D, size: number) {
 type Point = [number, number, number];
 type Batch = { geometry: THREE.BufferGeometry; matrices: THREE.Matrix4[]; colors: THREE.Color[] };
 
+// Taper both faces to a thin seam, leaving the four corners slightly proud.
+function pillowGeometry() {
+  const geometry = new THREE.BoxGeometry(1, 1, 1, 12, 12, 2);
+  const p = geometry.attributes.position;
+  for (let i=0; i<p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const u = 1-4*x*x, v = 1-4*y*y;
+    p.setXYZ(i, x*(1-.06*v-.04*Math.abs(z)), y*(1-.06*u-.04*Math.abs(z)),
+      z*(.09+.91*Math.sqrt(u*v)) + .14*x*y);
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 function hatch(ctx: CanvasRenderingContext2D, size: number) {
   ctx.fillStyle = "#a4b2ae";
   ctx.fillRect(0, 0, size, size);
@@ -152,6 +166,13 @@ export function modelKit() {
     transform.rotation.set(0, 0, 0);
     add("ball", () => new THREE.SphereGeometry(1, 18, 12), color);
   }
+  function pillow(color: string, x: number, y: number, z: number, w: number, h: number, d: number,
+    pitch: number, tilt: number) {
+    transform.position.set(x, y, z);
+    transform.scale.set(w, h, d);
+    transform.rotation.set(pitch, 0, tilt, "YXZ");
+    add("pillow", pillowGeometry, color);
+  }
   function rod(color: string, a: Point, b: Point, thickness: number) {
     const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
     transform.position.lerpVectors(start, end, .5);
@@ -195,7 +216,7 @@ export function modelKit() {
     root.add(glass);
   }
 
-  return { box, cylinder, ball, rod, mat, contact, glassPane, place, finish };
+  return { box, cylinder, ball, pillow, rod, mat, contact, glassPane, place, finish };
 }
 
 export type Kit = ReturnType<typeof modelKit>;

@@ -229,6 +229,7 @@ dialog::backdrop { background: #121915a8; backdrop-filter: blur(7px); }
 .lightbox-content { display: grid; height: 100%; grid-template-rows: 88px minmax(0,1fr) auto; }
 .lightbox-title { display: flex; align-items: center; gap: 20px; font-weight: 500; padding: 0 80px 0 32px; }
 .lightbox-title span { font-size: .875rem; font-weight: 400; color: #e1e1db; white-space: nowrap; }
+.photo-stage, .thumb-strip { -webkit-user-select: none; user-select: none; }
 .photo-stage { display: flex; align-items: center; justify-content: space-between; padding: 0 25px; gap: 26px; position: relative; touch-action: pan-y pinch-zoom; }
 .photo-frame { position: relative; height: 100%; min-width: 0; flex: 1; }
 .photo-frame img { object-fit: contain; }
