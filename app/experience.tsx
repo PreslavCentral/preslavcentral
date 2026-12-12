@@ -40,6 +40,17 @@ function Header({ book, language }: { book: () => void; language: Language }) {
   const [active, setActive] = useState("overview");
   const [solid, setSolid] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    navigation.current?.querySelector("a")?.focus({ preventScroll: true });
+    function closeOnDesktop() {
+      if (!menu.current?.offsetWidth) setOpen(false);
+    }
+    window.addEventListener("resize", closeOnDesktop);
+    return () => window.removeEventListener("resize", closeOnDesktop);
+  }, [open]);
 
   useEffect(() => {
     const elements = sections.map(id => document.getElementById(id)!);
@@ -56,33 +67,38 @@ function Header({ book, language }: { book: () => void; language: Language }) {
       const current = elements.findLast(section => section.getBoundingClientRect().top <= marker);
       setActive(current?.id ?? "overview");
     }
-    function escape(event: KeyboardEvent) {
-      if (event.key === "Escape" && open) {
-        setOpen(false);
-        menu.current?.focus();
-      }
-    }
     update();
     const resize = new ResizeObserver(update);
     resize.observe(document.body);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    window.addEventListener("keydown", escape);
     return () => {
       resize.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
-      window.removeEventListener("keydown", escape);
     };
-  }, [open]);
+  }, []);
 
   return (
-    <header className={`site-header ${solid || open ? "solid" : ""}`}>
+    <header className={`site-header ${solid || open ? "solid" : ""}`} onKeyDown={event => {
+      if (!open) return;
+      if (event.key === "Escape") {
+        setOpen(false);
+        menu.current?.focus();
+      }
+      // Keep Tab inside the visible header while the scrim covers the page.
+      if (event.key !== "Tab") return;
+      const first = event.currentTarget.querySelector("a");
+      if (event.target === (event.shiftKey ? first : menu.current)) {
+        event.preventDefault();
+        (event.shiftKey ? menu.current : first)?.focus();
+      }
+    }}>
       <div className="nav-inner" onClick={(e) => {
         if ((e.target as Element).closest("a")) setOpen(false);
       }}>
         <Brand />
-        <nav id="nav" className={open ? "open" : ""} aria-label={nav.main}>
+        <nav id="nav" ref={navigation} className={open ? "open" : ""} aria-label={nav.main}>
           {sections.map(id => (
             <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
               {links[id]}
@@ -281,11 +297,12 @@ function Apartment({ language }: { language: Language }) {
           <a className="back" href="#overview">{nav.back} <ChevronUp size={18} /></a>
         </div>
       </footer>
-      {modal === "book" ? (
+      {modal === "book" && (
         <Modal className="booking-modal" label={booking.choose} close={close}>
           <div><BookingContent /></div>
         </Modal>
-      ) : modal && <Lightbox start={modal} close={close} />}
+      )}
+      <Lightbox photo={modal === "book" ? null : modal} select={setModal} close={close} />
     </MotionConfig>
   );
 }

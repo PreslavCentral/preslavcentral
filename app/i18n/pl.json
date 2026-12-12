@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Apartament na Starym Mieście w Warnie",
+    "title": "Centrum Warny, blisko plaży",
     "description": "Apartament dla maksymalnie {guests} osób na Starym Mieście w Warnie. Osobna sypialnia, prywatny balkon i kuchnia. Zobacz zdjęcia i wybierz się na spacer 3D.",
     "summary": "Zajrzyj do apartamentu z prywatnym balkonem i osobną sypialnią przy ulicy Preslav w Warnie. Miejsce dla maksymalnie {guests} osób.",
     "category": "Cały apartament"
@@ -93,7 +93,7 @@
     "entrance": "Wejście",
     "loading": "Wczytywanie apartamentu…",
     "fallback": "Ta przeglądarka nie obsługuje widoku 3D. Możesz obejrzeć zdjęcia pomieszczeń.",
-    "unavailable": "Druga sypialnia i przylegający do niej balkon są obecnie niedostępne dla gości",
+    "unavailable": "Druga sypialnia i przylegający do niej balkon są obecnie niedostępne.",
     "dimensions": "Wymiary są orientacyjne."
   },
   "controls": {
@@ -204,6 +204,10 @@
       "household": {
         "question": "Jakie inne artykuły gospodarstwa domowego są dostępne?",
         "answer": "W apartamencie są żelazko, deska do prasowania, suszarka do włosów oraz zmiotka i szufelka."
+      },
+      "checkTimes": {
+        "question": "W jakich godzinach można się zameldować i wymeldować?",
+        "answer": "Zameldowanie jest możliwe od {checkIn}, a wymeldowanie do {checkOut}."
       },
       "checkIn": {
         "question": "Czy można zameldować się samodzielnie?",

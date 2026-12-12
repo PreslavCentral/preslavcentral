@@ -125,8 +125,9 @@ export function createViewer(host: HTMLDivElement, label: string, onStop: () => 
     }
   });
   resize.observe(host);
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  const observer = new IntersectionObserver(entries => {
+    // A fast scroll or resize can queue both exit and entry for this canvas.
+    visible = entries[entries.length - 1].isIntersecting;
     request();
   });
   observer.observe(host);

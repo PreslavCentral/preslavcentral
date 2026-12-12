@@ -20,6 +20,9 @@ for (const value of [settings.maxGuests, settings.floorAreaM2, settings.bathroom
   assert.ok(Number.isFinite(value) && value > 0, "Missing or invalid property capacity or size");
 }
 assert.ok(Number.isInteger(settings.maxGuests));
+for (const time of [settings.checkInTime, settings.checkOutTime]) {
+  assert.match(time, /^(?:[01]\d|2[0-3]):[0-5]\d$/, "Expected local time in HH:mm format");
+}
 
 function sameLinks(actual, expected, context) {
   assert.deepEqual([...actual].sort(), [...expected].sort(), context);
@@ -91,6 +94,8 @@ function checkPage(path, code) {
     .replaceAll("{guests}", String(settings.maxGuests))
     .replaceAll("{area}", String(settings.floorAreaM2))
     .replaceAll("{wifiMbps}", String(settings.wifiMbps))
+    .replaceAll("{checkIn}", settings.checkInTime)
+    .replaceAll("{checkOut}", settings.checkOutTime)
     .replaceAll("{blueZone}", labels.faq.items.parking.blueZone)
     .replaceAll("{name}", settings.name);
   assert.equal(title, settings.name + " | " + copy.title);
@@ -155,6 +160,11 @@ function checkPage(path, code) {
     assert.ok(item, `Missing FAQ question ${id} in ${path}`);
     const expected = open ? labels.expanded.faq[id] ?? answer : answer;
     assert.equal($(item).children("p").text(), fill(expected), `FAQ answer ${id} in ${path}`);
+    if (id === "checkTimes") {
+      for (const time of [settings.checkInTime, settings.checkOutTime]) {
+        assert.ok($(item).children("p").text().includes(time), `Missing time ${time} in ${path}`);
+      }
+    }
     if (id === "parking") {
       const link = $(item).find("p a");
       assert.equal(link.text(), labels.faq.items.parking.blueZone, path);
@@ -163,6 +173,14 @@ function checkPage(path, code) {
     }
   }
 
+  // Every full-size image must be discoverable before anyone opens the gallery.
+  const thumbnails = $(".thumb-strip img").toArray();
+  sameLinks(thumbnails.map(el => el.attribs.src), originals.map(file => prefix + "/photos/" + file), "Gallery sources in " + path);
+  sameLinks(thumbnails.map(el => el.attribs.alt), Object.values(labels.photos).map(photo => photo.alt), "Gallery alt text in " + path);
+  for (const { attribs } of thumbnails) {
+    assert.equal(attribs.loading, "lazy", attribs.src);
+    assert.ok(attribs.sizes && attribs.srcset?.includes(" 320w"), "Missing thumbnail variant for " + attribs.src);
+  }
   assert.ok($("main img").length > 0);
   $("img").each((_, el) => {
     const { src, alt, width, height, srcset } = el.attribs;
@@ -183,6 +201,7 @@ function checkPage(path, code) {
   const website = node("WebSite"), page = node("WebPage"), flat = node("Apartment");
   assert.equal(website.url, home);
   assert.equal(page.url, canonical);
+  assert.equal(page.name, title);
   assert.equal(page.inLanguage, code);
   assert.equal(page.isPartOf["@id"], website["@id"]);
   assert.equal(page.mainEntity["@id"], flat["@id"]);

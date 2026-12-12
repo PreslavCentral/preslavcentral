@@ -1,19 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEventHandler, type ReactNode } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import {
-  Bath, BedDouble, Box, ChevronLeft, ChevronRight, Grid2X2, MapPin, UsersRound, X,
+  Bath, BedDouble, Box, ChevronLeft, ChevronRight, Grid2X2, LoaderCircle, MapPin, UsersRound, X,
 } from "lucide-react";
 import { galleryTiles, imagePath, numberLabel, photos, slides, wrap, type Photo } from "./apartment";
 import { Heading, useMessages } from "./i18n/messages";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function Picture({ photo, sizes, hero = false }: {
+export function Picture({ photo, sizes, priority = "auto" }: {
   photo: Photo;
   sizes: string;
-  hero?: boolean;
+  priority?: "high" | "low" | "auto";
 }) {
   const messages = useMessages();
   return (
@@ -23,8 +23,8 @@ export function Picture({ photo, sizes, hero = false }: {
       width={photo.width} height={photo.height}
       srcSet={`${imagePath(photo, "-sm")} 320w, ${imagePath(photo, "-md")} 980w, ${imagePath(photo)} ${photo.width}w`}
       sizes={sizes}
-      loading={hero ? "eager" : "lazy"}
-      fetchPriority={hero ? "high" : "auto"}
+      loading={priority === "auto" ? "lazy" : "eager"}
+      fetchPriority={priority}
       draggable="false"
     />
   );
@@ -84,7 +84,7 @@ export function Hero({ open }: ShowPhoto) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ opacity: { duration: 0.62 }, scale: { duration: 1.25, ease } }}>
-            <Picture photo={photo} sizes="(max-width: 760px) 145vh, 100vw" hero />
+            <Picture photo={photo} sizes="(max-width: 760px) 145vh, 100vw" priority="high" />
           </motion.div>
         </AnimatePresence>
       </div>
@@ -160,26 +160,34 @@ export function Gallery({ open }: ShowPhoto) {
   );
 }
 
-export function Modal({ close, children, label, className }: {
+export function Modal({ open = true, close, children, label, className, onKeyDown }: {
+  open?: boolean;
   close: () => void;
   children: ReactNode;
   label: string;
   className: string;
+  onKeyDown?: KeyboardEventHandler<HTMLDialogElement>;
 }) {
   const { gallery } = useMessages();
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  // Close before React detaches the dialog so the browser can restore focus.
+  useLayoutEffect(() => {
+    if (!open) return;
     const dialog = ref.current!;
+    const opener = document.activeElement;
     dialog.showModal();
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       dialog.close();
       document.body.style.overflow = previous;
+      if (opener instanceof HTMLElement && opener.isConnected && document.activeElement !== opener) {
+        opener.focus({ preventScroll: true });
+      }
     };
-  }, []);
+  }, [open]);
   return (
-    <dialog ref={ref} className={className} aria-label={label}
+    <dialog ref={ref} className={className} aria-label={label} onKeyDown={onKeyDown}
       onCancel={(e) => { e.preventDefault(); close(); }}
       onClick={e => { if (e.target === ref.current) close(); }}>
       <button type="button" className="circle close" onClick={close} aria-label={gallery.close}><X /></button>
@@ -188,49 +196,69 @@ export function Modal({ close, children, label, className }: {
   );
 }
 
-export function Lightbox({ start, close }: { start: Photo; close: () => void }) {
+function LightboxFrame({ photo, active, alt }: { photo: Photo; active: boolean; alt: string }) {
+  const [pending, setPending] = useState(true);
+
+  return (
+    <motion.div className="photo-frame" hidden={!active} aria-busy={pending}
+      initial={{ opacity: .55 }} animate={{ opacity: active ? 1 : .55 }}>
+      {/* Keep the full file available for pinch zoom, even on small screens. */}
+      <img src={imagePath(photo)} alt={alt} width={photo.width} height={photo.height}
+        loading="eager" fetchPriority={active ? "high" : "low"} draggable={false}
+        onLoad={() => setPending(false)} onError={() => setPending(false)} />
+      {active && pending && <span className="loading" aria-hidden="true"><LoaderCircle /></span>}
+    </motion.div>
+  );
+}
+
+export function Lightbox({ photo, select, close }: {
+  photo: Photo | null;
+  select: (photo: Photo) => void;
+  close: () => void;
+}) {
   const { gallery, photos: captions } = useMessages();
-  const [index, setIndex] = useState(() => photos.indexOf(start));
   const strip = useRef<HTMLDivElement>(null);
-  const photo = photos[index];
-  const move = (delta: number) => setIndex(i => wrap(i + delta, photos.length));
+  const index = photo ? photos.indexOf(photo) : -1;
+  const move = (delta: number) => select(photos[wrap(index + delta, photos.length)]);
   const swipe = useSwipe(move);
   const reduced = useReducedMotion();
 
   useEffect(() => {
+    if (!photo) return;
     const row = strip.current!;
     const current = row.children[index] as HTMLElement;
+    if (row.contains(document.activeElement)) current.focus({ preventScroll: true });
     row.scrollTo({ left: current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2,
       behavior: reduced ? "instant" : "smooth" });
-  }, [index, reduced]);
-
-  useEffect(() => {
-    function keys(event: KeyboardEvent) {
-      if (event.key === "ArrowRight") move(1);
-      if (event.key === "ArrowLeft") move(-1);
-    }
-    window.addEventListener("keydown", keys);
-    return () => window.removeEventListener("keydown", keys);
-  }, []);
+  }, [index, photo, reduced]);
 
   return (
-    <Modal label={gallery.heading} className="lightbox" close={close}>
+    <Modal label={gallery.heading} className="lightbox" open={!!photo} close={close} onKeyDown={event => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      move(event.key === "ArrowRight" ? 1 : -1);
+    }}>
       <div className="lightbox-content">
-        <div className="lightbox-title" aria-live="polite">
-          <span>{numberLabel(index + 1)} / {photos.length}</span>{captions[photo.id].title}
-        </div>
-        <div className="photo-stage" {...swipe}>
-          <StepButton direction={-1} move={move} />
-          <motion.div key={index} className="photo-frame" initial={{ opacity: .55 }} animate={{ opacity: 1 }}>
-            <Picture photo={photo} sizes="100vw" hero />
-          </motion.div>
-          <StepButton direction={1} move={move} />
-        </div>
+        {photo && <>
+          <div className="lightbox-title" aria-live="polite">
+            <span>{numberLabel(index + 1)} / {photos.length}</span>{captions[photo.id].title}
+          </div>
+          <div className="photo-stage" {...swipe}>
+            <StepButton direction={-1} move={move} />
+            {/* Keep the adjacent frames ready to reuse when swiping in either direction. */}
+            {[-1, 0, 1].map(delta => {
+              const item = photos[wrap(index + delta, photos.length)];
+              return <LightboxFrame key={item.id} photo={item} active={delta === 0} alt={captions[item.id].alt} />;
+            })}
+            <StepButton direction={1} move={move} />
+          </div>
+        </>}
+        {/* Export the full catalogue as responsive images. Only thumbnail sizes are needed here. */}
         <div className="thumb-strip" ref={strip}>
           {photos.map((item, i) => (
             <button key={item.id} aria-label={`${gallery.photo} ${i + 1}, ${captions[item.id].title}`}
-              aria-pressed={index === i} onClick={() => setIndex(i)}>
-              <img src={imagePath(item, "-sm")} width={320} height={item.width > item.height ? 213 : 480} alt="" />
+              aria-pressed={index === i} tabIndex={index === i ? 0 : -1} onClick={() => select(item)}>
+              <Picture photo={item} sizes="80px" />
             </button>
           ))}
         </div>

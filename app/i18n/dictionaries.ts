@@ -16,7 +16,7 @@ const dictionaries = {
 const faqGroups = [
   ["apartment", ["suitability", "capacity", "sleeping", "privacy", "floor", "families"]],
   ["amenities", ["wifi", "climate", "kitchen", "linen", "household"]],
-  ["rules", ["checkIn", "parking", "pets", "smoking"]],
+  ["rules", ["checkTimes", "checkIn", "parking", "pets", "smoking"]],
 ] as const;
 
 // Resolve counts and availability at build time. Only the current layout
@@ -34,6 +34,8 @@ export function getMessages(language: Language) {
       .replaceAll("{guests}", String(maxGuests))
       .replaceAll("{area}", String(floorAreaM2))
       .replaceAll("{wifiMbps}", String(property.wifiMbps))
+      .replaceAll("{checkIn}", property.checkInTime)
+      .replaceAll("{checkOut}", property.checkOutTime)
       .replaceAll("{name}", property.name);
   }
   const meta = open ? expanded : copy.meta;

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Varna merkezinde balkonlu daire",
+    "title": "Varna merkezinde, plaja yakın",
     "description": "Varna’nın Eski Şehir bölgesinde {guests} kişilik, tek yatak odalı, özel balkonlu ve mutfaklı daire. Fotoğraflara göz atın ve 3D turla odaları gezin.",
     "summary": "Varna merkezindeki özel balkonlu, tek yatak odalı dairede {guests} kişiye kadar konaklayabilirsiniz. 3D turla daireyi keşfedin.",
     "category": "Dairenin tamamı"
@@ -93,7 +93,7 @@
     "entrance": "Giriş",
     "loading": "Daire yükleniyor…",
     "fallback": "Bu tarayıcı 3D görünümü desteklemediği için odaların fotoğraflarını görüyorsunuz.",
-    "unavailable": "İkinci yatak odası ve balkonu şu anda misafirlerin kullanımına kapalıdır",
+    "unavailable": "İkinci yatak odası ve bu odaya ait balkon şu anda kullanıma kapalıdır.",
     "dimensions": "Ölçüler yaklaşık olarak verilmiştir."
   },
   "controls": {
@@ -204,6 +204,10 @@
       "household": {
         "question": "Dairede başka hangi ev eşyaları var?",
         "answer": "Dairede ütü, ütü masası, saç kurutma makinesi, el fırçası ve faraş var."
+      },
+      "checkTimes": {
+        "question": "Giriş ve çıkış saatleri nedir?",
+        "answer": "Saat {checkIn} itibarıyla giriş yapabilirsiniz. En geç çıkış saati {checkOut}."
       },
       "checkIn": {
         "question": "Daireye kendi başıma giriş yapabilir miyim?",

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Varna Old Town with Balcony",
+    "title": "Varna Old Town, Near the Beach",
     "description": "Stay in Varna’s Old Town on Preslav Street. This one-bedroom apartment sleeps up to {guests} and has a private balcony and kitchen. See the photos and 3D tour.",
     "summary": "A private balcony, a separate bedroom and room for {guests} in Varna’s Old Town. Explore in 3D and choose where to book.",
     "category": "Entire apartment"
@@ -93,7 +93,7 @@
     "entrance": "Entrance",
     "loading": "Loading the apartment…",
     "fallback": "Showing room photos because 3D is unavailable in this browser.",
-    "unavailable": "Second bedroom and balcony are unavailable for current stays",
+    "unavailable": "The second bedroom and its balcony are currently unavailable.",
     "dimensions": "Dimensions are approximate."
   },
   "controls": {
@@ -204,6 +204,10 @@
       "household": {
         "question": "What other household items are provided?",
         "answer": "We provide an iron and ironing board, a hair dryer, and a dustpan and brush."
+      },
+      "checkTimes": {
+        "question": "What are the check-in and check-out times?",
+        "answer": "Check-in is from {checkIn} and check-out is by {checkOut}."
       },
       "checkIn": {
         "question": "Is self check-in available?",

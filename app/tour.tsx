@@ -22,8 +22,8 @@ export default function Tour({ open }: { open: (photo: Photo) => void }) {
   useEffect(() => {
     let disposed = false;
     const host = stage.current!;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries[entries.length - 1].isIntersecting) return;
       observer.disconnect();
       import("./model/viewer").then(({ createViewer }) => {
         if (disposed) return;

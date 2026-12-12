@@ -6,6 +6,8 @@
   "bathrooms": 1,
   "floorAreaM2": 60,
   "wifiMbps": 600,
+  "checkInTime": "15:00",
+  "checkOutTime": "11:00",
   "beds": [
     { "typeOfBed": "Double bed", "numberOfBeds": 1 },
     { "typeOfBed": "Sofa bed", "numberOfBeds": 1 }

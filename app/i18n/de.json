@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Ferienwohnung in Warnas Altstadt",
-    "description": "Ferienwohnung für bis zu {guests} Gäste in Warnas Altstadt mit separatem Schlafzimmer, eigenem Balkon und Küche. Jetzt Fotos und 3D-Rundgang ansehen.",
-    "summary": "In der Altstadt von Warna erwartet Sie eine Ferienwohnung mit eigenem Balkon und Platz für bis zu {guests} Gäste. Entdecken Sie die Räume in 3D.",
-    "category": "Ganze Ferienwohnung"
+    "title": "Strandnah in Warnas Altstadt",
+    "description": "Wohnung für bis zu {guests} Gäste in Warnas Altstadt mit separatem Schlafzimmer, eigenem Balkon und Küche. Jetzt Fotos und 3D-Rundgang ansehen.",
+    "summary": "In der Altstadt von Warna erwartet Sie eine Wohnung mit eigenem Balkon und Platz für bis zu {guests} Gäste. Entdecken Sie die Räume in 3D.",
+    "category": "Ganze Wohnung"
   },
   "expanded": {
     "title": "Zwei Schlafzimmer in Warnas Altstadt",
-    "description": "Ferienwohnung für bis zu {guests} Gäste in Warnas Altstadt mit zwei Schlafzimmern, zwei Balkonen und Küche. Entdecken Sie die Räume im 3D-Rundgang.",
+    "description": "Wohnung für bis zu {guests} Gäste in Warnas Altstadt mit zwei Schlafzimmern, zwei Balkonen und Küche. Entdecken Sie die Räume im 3D-Rundgang.",
     "summary": "Zwei Schlafzimmer mit je einem eigenen Balkon für bis zu {guests} Gäste in der Altstadt von Warna. Machen Sie einen 3D-Rundgang.",
     "beds": "Zwei Schlafzimmer und ein Schlafsofa",
     "ac": "Im Wohnzimmer und im Hauptschlafzimmer",
@@ -93,7 +93,7 @@
     "entrance": "Eingang",
     "loading": "Wohnung wird geladen…",
     "fallback": "Dieser Browser unterstützt die 3D-Ansicht nicht. Hier sehen Sie Fotos der Räume.",
-    "unavailable": "Das zweite Schlafzimmer und der dazugehörige Balkon stehen Gästen derzeit nicht zur Verfügung",
+    "unavailable": "Das zweite Schlafzimmer und der dazugehörige Balkon sind derzeit nicht zugänglich.",
     "dimensions": "Die Maße sind Näherungswerte."
   },
   "controls": {
@@ -204,6 +204,10 @@
       "household": {
         "question": "Welche Haushaltsartikel gibt es außerdem?",
         "answer": "Ein Bügeleisen, ein Bügelbrett, ein Haartrockner sowie Handfeger und Kehrschaufel stehen Ihnen zur Verfügung."
+      },
+      "checkTimes": {
+        "question": "Wann sind Check-in und Check-out?",
+        "answer": "Der Check-in ist ab {checkIn} Uhr möglich. Bitte checken Sie bis {checkOut} Uhr aus."
       },
       "checkIn": {
         "question": "Kann ich selbstständig einchecken?",
