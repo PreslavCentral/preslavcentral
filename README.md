@@ -57,4 +57,4 @@ When both spaces are ready, set `secondBedroomAvailable` to `true` in `app/prope
 
 ## Listing sources
 
-[Airbnb](https://www.airbnb.com/rooms/1821293261860911094) and [Varna Holiday](https://varnaholiday.bg/listing/preslav-central-apartment/) provided the room descriptions and photo references. The gallery uses Varna Holiday's high-resolution originals with locally generated responsive sizes. [Booking.com](https://www.booking.com/hotel/bg/stylish-1br-in-varna-old-town-balcony-center.en-gb.html) lists the flat at 646 square feet, approximately 60 square metres. The site links directly to all three listings.
+[Airbnb](https://www.airbnb.com/rooms/1821293261860911094) and [Varna Holiday](https://varnaholiday.bg/listing/preslav-central-apartment/) provided the room descriptions and photo references. The gallery uses Varna Holiday's high-resolution originals with locally generated responsive sizes. The site links directly to both listings and [Booking.com](https://www.booking.com/hotel/bg/stylish-1br-in-varna-old-town-balcony-center.en-gb.html). The owner confirmed the floor area recorded in `app/property.json`.

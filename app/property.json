@@ -4,7 +4,7 @@
   "secondBedroomAvailable": false,
   "maxGuests": 4,
   "bathrooms": 1,
-  "floorAreaM2": 60,
+  "floorAreaM2": 75,
   "wifiMbps": 600,
   "checkInTime": "15:00",
   "checkOutTime": "11:00",
