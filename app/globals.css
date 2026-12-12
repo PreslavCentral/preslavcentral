@@ -81,7 +81,7 @@ h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em; }
   transition: height .4s var(--ease);
 }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-transform: uppercase; }
-.brand svg { width: 42px; height: auto; }
+.brand svg { width: 33px; height: auto; }
 .brand > span {
   display: flex;
   flex-direction: column;
@@ -399,7 +399,7 @@ footer .brand { justify-self: start; }
 
 @media (max-width: 1100px) {
   :root { --gutter: 4.5vw; }
-  .brand svg { width: 36px; }
+  .brand svg { width: 29px; }
   .brand > span { font-size: 1.46rem; }
   .brand small { font-size: .525rem; }
   .brand { gap: 9px; }
@@ -464,7 +464,7 @@ footer .brand { justify-self: start; }
 }
 @media (max-width: 760px) {
   :root { --gutter: 6vw; --nav: 80px; }
-  .site-header .brand svg { width: 32px; }
+  .site-header .brand svg { width: 26px; }
   .site-header .brand > span { font-size: 1.28rem; }
   .site-header .brand small { font-size: .45rem; margin-top: 4px; }
   .nav-actions { gap: 12px; }
@@ -534,7 +534,9 @@ footer .brand { justify-self: start; }
   .language-toggle svg:first-child { display: none; }
   .language-list { right: auto; left: -55px; }
   .book { padding-inline: 12px; }
-  .site-header .brand svg { display: none; }
+  .site-header .brand { gap: 7px; }
+  .site-header .brand > span { font-size: 1.16rem; }
+  .site-header .brand small { font-size: .41rem; }
   .booking-section h2 { font-size: clamp(2.15rem, 10.7vw, 3.2rem); }
   .booking-modal h2 { font-size: clamp(2.05rem, 9.25vw, 2.65rem); }
   h2 { font-size: clamp(2.1rem, 9.7vw, 2.75rem); }
@@ -549,10 +551,12 @@ footer .brand { justify-self: start; }
   .hero-eyebrow { margin-left: 0; }
   .hero-thumbs { gap: 11px; }
 }
+@media (max-width: 400px) {
+  .site-header .brand svg { width: 30px; }
+  .site-header .brand > span { display: none; }
+}
 @media (max-width: 380px) {
   :root { --gutter: 4vw; }
-  .site-header .brand svg { display: block; width: 30px; }
-  .site-header .brand > span { display: none; }
   .language-list { left: -46px; }
   .book { padding-inline: 11px; font-size: .81rem; }
   .facts li { font-size: .8rem; }

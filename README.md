@@ -38,6 +38,7 @@ The export includes `robots.txt`, `sitemap.xml` with language and image entries,
 
 ## Updating the site
 
+- The header and footer use the `preslav` group in [public/logo.svg](public/logo.svg). The browser tab and sharing card use [app/icon.svg](app/icon.svg), with wider gaps for small sizes. The previous [logo](branding/old_logo.svg) and [icon](branding/old_icon.svg) are archived outside the public site.
 - `app/property.json` contains confirmed property facts. The map link and geographic coordinates in the structured data use the same location. `app/apartment.ts` holds the booking URLs, room list and photo catalogue.
 - Each language uses `{guests}` for capacity and `{area}` for square metres. The build chooses the appropriate singular or plural labels for the headline counts.
 - Each full-size photo under `public/photos/` has a 320 px thumbnail and a 980 px medium version. The fonts are bundled by Next.js through Fontsource.

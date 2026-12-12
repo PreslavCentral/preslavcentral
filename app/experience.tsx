@@ -26,11 +26,8 @@ function Brand() {
   const { nav } = useMessages();
   return (
     <a href="#overview" className="brand" aria-label={`Preslav Central Apartment · ${nav.home}`}>
-      <svg aria-hidden="true" viewBox="0 0 46 54" fill="none" stroke="currentColor" strokeWidth="1.6"
-        strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 46V23a20 20 0 0 1 40 0v23M7.5 40V23a15.5 15.5 0 0 1 31 0v17" />
-        <path d="M13 36a10 10 0 0 1 20 0M23 12v9m-9-6 4 7m14-7-4 7M10 23l4 3m22-3-4 3" />
-        <path d="M3 39q7.5-5 20 0t20 0M3 44q7.5-5 20 0t20 0M7 48q6-3 16 0t16 0" />
+      <svg aria-hidden="true" viewBox="0 0 736 1120">
+        <use href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/logo.svg#preslav`} />
       </svg>
       <span>Preslav<small>Central Apartment</small></span>
     </a>
