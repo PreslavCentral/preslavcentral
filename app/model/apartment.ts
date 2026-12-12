@@ -40,16 +40,18 @@ function living(kit: Kit) {
   }
   for (let i = 0; i < 3; i++) box(trim,-.765,.463 + i*.047,-2.36,.346,.045,.23,.16);
 
-  // Wingback, angled slightly towards the coffee tables.
-  const chair = "#edb316";
-  contact(-.79,.006,1.38,1.1);
-  for (const x of [-.46,-1.08]) for (const z of [-.232,.254]) cylinder(ink,x,0,z,.026,.178,.045);
-  box(chair,-.77,.141,.035,.842,.28,.764,.21,-.19);
-  box(gold,-.442,.27,.092,.23,.72,.716,.2,-.19,-.12);
-  box("#f6c535",-.87,.362,.02,.63,.126,.605,.21,-.19);
-  for (const z of [-.287,.33]) box(gold,-.75+(z<0?.05:-.05),.25,z,.78,.362,.154,.24,-.19);
-  box("#dfccb5",-.645,.45,.035,.15,.37,.372,.2,-.19,-.27);
+  // Pull the wingback forward so the matching floor lamp fits behind its back.
+  const chairX = -1.09;
+  contact(chairX-.02,.006,1.38,1.1);
+  for (const x of [chairX+.31,chairX-.31]) for (const z of [-.232,.254]) cylinder(ink,x,0,z,.026,.178,.045);
+  box("#edb316",chairX,.141,.035,.842,.28,.764,.21,-.19);
+  box(gold,chairX+.328,.27,.092,.23,.72,.716,.2,-.19,-.12);
+  box("#f6c535",chairX-.1,.362,.02,.63,.126,.605,.21,-.19);
+  for (const z of [-.287,.33]) box(gold,chairX+(z<0?.07:-.03),.25,z,.78,.362,.154,.24,-.19);
+  box("#dfccb5",chairX+.125,.45,.035,.15,.37,.372,.2,-.19,-.27);
+
   lamp(kit,-.435,-3.05,trim);
+  lamp(kit,-.31,.095,trim);
   for (const [index, color] of ["#648688","#cf9753","#708453"].entries()) {
     const pos = -2.54 + index * 1.01;
     box(brass,-.103,.919,pos,.054,.49,.54,.034);

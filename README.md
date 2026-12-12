@@ -45,6 +45,12 @@ The export includes `robots.txt`, `sitemap.xml` with language and image entries,
 - `app/model/plan.ts` follows the owner's layout sketch, with the entrance at the bottom. It defines the walls, openings, floors and balconies. `app/model/apartment.ts` places the furniture using the sketch and listing photos. All dimensions are approximate.
 - `app/model/viewer.ts` defines the camera angles and controls. Select **Floor plan** to see the apartment from above. Drag or use the arrow keys to rotate, zoom with plus and minus or reset with Home. Browsers without WebGL show photos.
 
+### Neighbourhood map
+
+The illustrated map uses a local image based on [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and original drawings in `public/varna-landmarks.svg`. The apartment marker uses `app/property.json`. The walking links and landmarks share `app/nearby.json`. The map uses the coordinates in `destination` unless a separate `pin` is set in latitude, longitude order. Use a pin for named destinations or to centre a drawing on a large site while directing walkers to its entrance.
+
+To refresh the background, save the [Old Town OSM export](https://api.openstreetmap.org/api/0.6/map.json?bbox=27.9053,43.1932,27.9268,43.2099) outside the repository. Run `node scripts/render-map.mjs path/to/export.json` from the project directory and inspect the shoreline and markers before committing `public/varna-old-town.webp`. Normal builds use the checked-in artwork and make no requests for map data.
+
 ### Opening the second bedroom
 
 When both spaces are ready, set `secondBedroomAvailable` to `true` in `app/property.json`. This adds a bedroom and its balcony, switches the translated copy and metadata, opens the 3D doors and removes the shading and closure notice. Set `maxGuests` separately to the confirmed limit. Check `beds`, `floorAreaM2` and amenities against the new layout. Add the new photographs, room views and furniture using the actual furnishings, and update availability and listing details on the booking platforms separately.

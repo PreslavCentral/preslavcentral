@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
 import {
-  Anchor, ArrowUpRight, CalendarDays, ChevronUp, Church, Coffee, CookingPot, DoorOpen, ExternalLink,
-  House, KeyRound, Landmark, MapPin, Menu, ShowerHead, Snowflake, Sofa, Theater, TrainFront, Trees, Tv,
-  WashingMachine, Waves, Wifi, X,
+  Anchor, ArrowUpRight, CalendarDays, ChevronUp, Coffee, CookingPot, DoorOpen, ExternalLink,
+  House, KeyRound, MapPin, Menu, ShowerHead, Snowflake, Sofa, Theater, TrainFront, Trees, Tv,
+  WashingMachine, Waves, Wifi, X, createLucideIcon,
 } from "lucide-react";
-import { directions, getPhoto, providers, walkingDirections, type Photo } from "./apartment";
-import { cafe, coffeeRanking, walks } from "./nearby.json";
-import { Gallery, Hero, Lightbox, Modal, Picture } from "./media";
+import { directions, providers, walkingDirections, type Photo } from "./apartment";
+import { cafe, coffeeRanking, mapBounds, walks } from "./nearby.json";
+import { property } from "./property";
+import { Gallery, Hero, Lightbox, Modal } from "./media";
 import Tour from "./tour";
 import LanguageMenu from "./language-menu";
 import type { Language } from "./i18n/languages";
@@ -189,19 +190,104 @@ function LinkedText({ text, links }: {
   });
 }
 
+// Simplified outlines of the illustrated landmarks for the 20px walking list.
+const RomanBaths = createLucideIcon("RomanBaths", [
+  ["path", { key: "ruins", d: "M2 21V10l3-2 1-4 4-1 2 4 1 5 5-1 2-2h2v12H2Z" }],
+  ["path", { key: "arches", d: "M5 21v-6a2.5 2.5 0 0 1 5 0v6m5 0v-4a2 2 0 0 1 4 0v4" }],
+]);
+
+const VarnaCathedral = createLucideIcon("VarnaCathedral", [
+  ["path", { key: "tower", d: "M2 21V10h7v11M3 10V7a2.5 2.5 0 0 1 5 0v3M5.5 13v4M4 14.5h3" }],
+  ["path", { key: "dome", d: "M12 12v-1c0-2.5 3.5-4 3.5-4S19 8.5 19 11v1M15.5 7V2M14 3.5h3" }],
+  ["path", { key: "nave", d: "M9 12h13v9H2m11 0v-4a2.5 2.5 0 0 1 5 0v4" }],
+]);
+
+const VarnaGold = createLucideIcon("VarnaGold", [
+  ["path", { key: "body", d: "M2 16V8a2 2 0 0 1 2-2h14l4 5-4-1-1 10h2v1h-4v-5a4.5 4.5 0 0 0-9 0v4h2v1H4Q6 13 5 6" }],
+  ["path", { key: "horn", d: "M18 6V4a2.5 2.5 0 0 0-5 0" }],
+]);
+
 const walkIcons = {
-  baths: Landmark, opera: Theater, station: TrainFront, garden: Trees,
-  beach: Waves, port: Anchor, cathedral: Church,
+  baths: RomanBaths, opera: Theater, station: TrainFront, garden: Trees,
+  beach: Waves, port: Anchor, cathedral: VarnaCathedral, museum: VarnaGold,
 };
-const walkIds = Object.keys(walks) as (keyof typeof walks)[];
+type WalkId = keyof typeof walks;
+const walkIds = Object.keys(walks) as WalkId[];
+
+// Both copies of a walk share a destination and highlight each other.
+function useWalkLinks() {
+  const [hovered, setHovered] = useState<WalkId | null>(null);
+  const [focused, setFocused] = useState<WalkId | null>(null);
+  return walkIds.map(id => ({
+    id,
+    link: {
+      href: walkingDirections(walks[id].destination),
+      target: "_blank",
+      rel: "noopener noreferrer",
+      "data-highlight": (hovered ?? focused) === id,
+      onMouseEnter: () => setHovered(id),
+      onMouseLeave: () => setHovered(null),
+      onFocus: () => setFocused(id),
+      onBlur: () => setFocused(null),
+    },
+  }));
+}
+
+// Use the same north-up projection as scripts/render-map.mjs.
+function mapPosition([latitude, longitude]: number[]) {
+  const { west, east, north, south } = mapBounds;
+  return {
+    left: `${100 * (longitude - west) / (east - west)}%`,
+    top: `${100 * (north - latitude) / (north - south)}%`,
+  };
+}
+
+function NeighbourhoodMap({ routes }: { routes: ReturnType<typeof useWalkLinks> }) {
+  const { location, nav } = useMessages();
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const { latitude, longitude } = property.geo;
+  return (
+    <figure className="location-view">
+      <img src={`${base}/varna-old-town.webp`} width={1800} height={1860} alt={location.mapAlt} loading="lazy" />
+      <div className="map-art">
+        <span className="map-sea" aria-hidden="true">{location.sea}</span>
+        {routes.map(({ id, link }) => {
+          const walk = walks[id];
+          const coords = "pin" in walk ? walk.pin : walk.destination.split(",").map(Number);
+          return (
+            <a key={id} {...link} className="map-landmark" data-place={id} style={mapPosition(coords)}
+              aria-label={`${location.places[id]} · ${location.maps} · ${nav.newTab}`}>
+              <svg viewBox="0 0 100 80" aria-hidden="true">
+                <use href={`${base}/varna-landmarks.svg#${id}`} />
+              </svg>
+              <span>{location.places[id]}</span>
+            </a>
+          );
+        })}
+        <a className="map-home" style={mapPosition([latitude, longitude])}
+          href={directions} target="_blank" rel="noopener noreferrer"
+          aria-label={`${property.name} · ${location.maps} · ${nav.newTab}`}>
+          <svg viewBox="0 0 56 70" aria-hidden="true">
+            <path d="M28 68C24 63 2 46 2 28a26 26 0 0 1 52 0c0 18-22 35-26 40Z"
+              fill="currentColor" stroke="#fffbef" strokeWidth="3" />
+            <use href={`${base}/logo.svg#preslav`} color="#fff6df" transform="translate(17 10) scale(.03)" />
+          </svg>
+          <span>Preslav<small>Central Apartment</small></span>
+        </a>
+      </div>
+      <a className="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+        © OpenStreetMap<span className="sr-only"> · {nav.newTab}</span>
+      </a>
+    </figure>
+  );
+}
 
 function Location() {
   const { location, links, nav } = useMessages();
+  const routes = useWalkLinks();
   return (
     <section id="location" className="wrap location" aria-label={links.location}>
-      <div className="location-view">
-        <Picture photo={getPhoto(5571)} sizes="(max-width: 800px) 95vw, 48vw" />
-      </div>
+      <NeighbourhoodMap routes={routes} />
       <div className="location-copy">
         <p className="eyebrow"><MapPin size={17} />{location.address}</p>
         <Heading text={location.title} />
@@ -214,13 +300,12 @@ function Location() {
         <div className="walks">
           <h3>{location.nearby}</h3>
           <ul>
-            {walkIds.map(id => {
+            {routes.map(({ id, link }) => {
               const Icon = walkIcons[id];
-              const { destination, minutes } = walks[id];
-              const time = location.time.replace("{minutes}", String(minutes));
+              const time = location.time.replace("{minutes}", String(walks[id].minutes));
               return (
                 <li key={id}>
-                  <a href={walkingDirections(destination)} target="_blank" rel="noopener noreferrer">
+                  <a {...link}>
                     <Icon size={20} aria-hidden="true" />
                     <span>{location.places[id]}</span>
                     <span className="walk-time">{time}</span>

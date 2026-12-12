@@ -238,6 +238,8 @@
     "description": "Zacznij dzień od kawy specialty i brunchu w {cafe}, kilka kroków dalej przy tej samej ulicy. W 2026 roku lokal znalazł się wśród {ranking}. Spacerując uliczkami Starego Miasta w Warnie, odkryjesz zabytkowe kamienice, niezależne kawiarnie i lokalne restauracje.",
     "ranking": "100 najlepszych kawiarni na świecie",
     "maps": "Otwórz w Mapach Google",
+    "mapAlt": "Mapa Starego Miasta w Warnie z zaznaczoną lokalizacją Preslav Central Apartment i pobliskimi atrakcjami.",
+    "sea": "Morze Czarne",
     "nearby": "W zasięgu spaceru",
     "time": "ok. {minutes} min",
     "places": {
@@ -246,6 +248,7 @@
       "station": "Dworzec Główny",
       "beach": "Plaża Centralna",
       "cathedral": "Katedra w Warnie",
+      "museum": "Muzeum Archeologiczne",
       "garden": "Park Nadmorski",
       "port": "Port w Warnie"
     },

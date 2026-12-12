@@ -1,4 +1,5 @@
 @import "./tour.css";
+@import "./neighbourhood-map.css";
 
 :root {
   --ink: #21332d;
@@ -279,18 +280,10 @@ dialog::backdrop { background: #121915a8; backdrop-filter: blur(7px); }
   padding-bottom: clamp(76px, 8.3vw, 138px);
   scroll-margin-top: 16px;
 }
-.location-view {
-  position: sticky;
-  top: var(--nav);
-  max-height: calc(100svh - var(--nav) - 16px);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.location-view img { position: absolute; inset: 0; object-position: 32% center; }
 .location-copy { padding-block: 24px; }
 .location-copy .prose { margin: 16px 0 24px; max-width: 56ch; }
 .location-copy a[data-link="cafe"] { white-space: nowrap; }
-.walks { margin-top: 34px; }
+.walks { margin-top: 34px; container-type: inline-size; }
 .walks h3 { margin-bottom: 12px; }
 .walks li { border-top: 1px solid var(--rule); }
 .walks a {
@@ -299,12 +292,31 @@ dialog::backdrop { background: #121915a8; backdrop-filter: blur(7px); }
   gap: clamp(8px, 1vw, 15px);
   align-items: center;
   min-height: 48px;
+  height: 100%;
   padding-block: 10px;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 .walk-time { white-space: nowrap; font-size: .91rem; font-variant-numeric: tabular-nums; color: var(--muted); }
 .walks .lucide-arrow-up-right { color: var(--muted); transition: transform .3s var(--ease), color .2s; }
+.walks a:is(:hover, :focus-visible, [data-highlight="true"]) span:first-of-type { text-decoration: underline; text-underline-offset: .22em; }
+@container (min-width: 22rem) {
+  .walks ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5cqw; }
+  .walks a {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 2px 9px;
+    font-size: .95rem;
+    line-height: 1.3;
+  }
+  .walks a svg { grid-row: 1 / 3; }
+  .walks .lucide-arrow-up-right { grid-column: 3; }
+  .walk-time { grid-column: 2; font-size: .84rem; }
+}
+@container (22rem <= width < 27rem) {
+  .walks a span:first-of-type { grid-column: 2 / 4; }
+  .walks .lucide-arrow-up-right { grid-row: 2; }
+}
 @supports (animation-timeline: view()) {
   .walks li {
     animation: appear linear both;
@@ -412,7 +424,6 @@ footer .brand { justify-self: start; }
   .glass:hover { background-color: #fffcf738; border-color: white; }
   .outline:hover,.solid .book:hover { color: white; background: #345449; border-color: #345449; }
   .providers a:hover { background: #f1ead8; }
-  .walks a:hover span:first-of-type { text-decoration: underline; text-underline-offset: .22em; }
   .faq details:not([open]) summary:hover span { background: #dce3d9; border-color: #76877b; }
   .hero-thumbs button:hover img { filter: brightness(1.08); }
   .thumb-strip button:hover { opacity: 1; }
@@ -539,7 +550,6 @@ footer .brand { justify-self: start; }
   .amenity-grid li { padding-top: 17px; }
   .amenity-grid p { font-size: .89rem; }
   .location { grid-template-columns: 1fr; gap: 32px; padding-bottom: 65px; }
-  .location-view { position: relative; top: auto; width: 100%; aspect-ratio: 1.3; }
   .location-copy { padding-block: 0; }
   .walks a { font-size: .94rem; }
   .faq-group { grid-template-columns: 1fr; padding-block: 24px 10px; }

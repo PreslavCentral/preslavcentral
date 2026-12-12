@@ -238,6 +238,8 @@
     "description": "Güne aynı caddenin biraz ilerisindeki {cafe}’de nitelikli kahve ve brunch ile başlayın. Burası 2026’da {ranking} arasına girdi. Varna’nın tarihi merkezinde dolaşırken eski yapıları, bağımsız kafeleri ve yerel restoranları keşfedin.",
     "ranking": "dünyanın en iyi 100 kahve dükkânı",
     "maps": "Google Haritalar’da aç",
+    "mapAlt": "Preslav Central Apartment ve yakınındaki turistik yerleri gösteren Varna Eski Şehir haritası.",
+    "sea": "Karadeniz",
     "nearby": "Yürüme mesafesinde",
     "time": "≈ {minutes} dk.",
     "places": {
@@ -246,6 +248,7 @@
       "station": "Merkez Tren İstasyonu",
       "beach": "Merkez Plajı",
       "cathedral": "Varna Katedrali",
+      "museum": "Arkeoloji Müzesi",
       "garden": "Deniz Bahçesi",
       "port": "Varna Limanı"
     },

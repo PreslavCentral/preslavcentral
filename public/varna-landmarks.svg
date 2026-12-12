@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <!-- Original miniatures. Each view is 100 × 80 with its ground line at y=74. -->
+  <defs>
+    <g id="cypress">
+      <path d="M0 0v-12" stroke="#5f4b36" stroke-width="2"/>
+      <path d="M0-5C-10-5-4-35 0-35S10-5 0-5" fill="#306358"/>
+      <path d="M0-35C-3-34-9-7 0-5Z" fill="#568569"/>
+    </g>
+    <g id="shrub">
+      <path d="M-11 0a5 5 0 0 1 5-6 7 7 0 0 1 13 2q5-1 5 4" fill="#608c68"/>
+      <path d="M-3 0a5 5 0 0 1 9-4q6-1 7 4" fill="#315e4c"/>
+    </g>
+    <g id="base">
+      <ellipse cx="50" cy="74" rx="44" ry="3" fill="#71583e" opacity=".22"/>
+      <path d="M7 73.5H94" stroke="#725438" stroke-linecap="round" stroke-width="1.8"/>
+    </g>
+    <g id="cathedral-dome">
+      <path d="M0-15V-7M-2.7-12.5H2.7" stroke="#82501d" stroke-width="1.65" stroke-linecap="round"/>
+      <path d="M-8 0Q-10-6 0-9Q10-6 8 0Z" fill="#e7a023" stroke="#985516" stroke-width="1.25"/>
+      <path d="M-6.8-1Q-7-5-1-8Q-4-4-3.5-1Z" fill="#fff398"/>
+      <path d="M1-8Q6-5 4-1H7Q8-5 1-8" fill="#b76719"/>
+      <path d="M-7-1.8Q0-3 7-1.8" fill="none" stroke="#ffdb63" stroke-width="1.3"/>
+      <path d="M-8 0H8" stroke="#79441e" stroke-width="2"/>
+    </g>
+    <path id="cathedral-windows" d="M0 9V2a1.6 1.6 0 0 1 3.2 0v7m2.3 0V2a1.6 1.6 0 0 1 3.2 0v7m2.3 0V2a1.6 1.6 0 0 1 3.2 0v7"
+      fill="#494746"/>
+    <g id="window">
+      <path d="M-3 0V-9a3 3 0 0 1 6 0v9Z" fill="#394e4b" stroke="#ffedc5" stroke-width="1.5"/>
+      <path d="M0 0v-11m-3 4h6" stroke="#f6cd90" stroke-width=".9"/>
+    </g>
+    <linearGradient id="varna-gold" x1="25%" y1="0%" x2="58%" y2="100%">
+      <stop stop-color="#fff0a1"/>
+      <stop offset=".18" stop-color="#f8c044"/>
+      <stop offset=".34" stop-color="#d78a17"/>
+      <stop offset=".5" stop-color="#ffd967"/>
+      <stop offset=".75" stop-color="#db921f"/>
+      <stop offset="1" stop-color="#ab6418"/>
+    </linearGradient>
+    <path id="gold-studs" fill="none" stroke-linecap="round" stroke-dasharray=".1 5.3"
+      d="M24 16Q32 16 40 17M59 17Q69 16 77 15M21.5 22L21 44L17 67
+         M20 63Q25 29 45 29Q65 29 67 66M68 62L70 36L81 24"/>
+  </defs>
+
+  <!-- Gold animal appliqué from the Varna treasure. -->
+  <g id="museum">
+    <ellipse cx="47" cy="74" rx="36" ry="2.8" fill="#71583e" opacity=".22"/>
+    <path fill="url(#varna-gold) #e8a426" stroke="#794313" stroke-width="1.9" stroke-linejoin="round" fill-rule="evenodd"
+      d="M15 58C14 39 10 28 11 19C12 10 25 12 37 13Q54 15 69 12
+         C78 11 77 5 71 5Q65 5 66 11C59 0 78-2 79 8Q80 11 79 16
+         Q84 20 89 33L88 34L83 31L84 36L78 32L74 34Q71 48 70 65
+         L77 65L74 69L78 70Q77 73 66 72Q63 72 63 67
+         C63 52 63 31 45 33C29 34 25 49 22 64Q21 67 27 68
+         L24 71L27 74Q13 74 14 68C19 52 18 36 19 21C19 15 13 16 14 22Q17 43 15 58Z
+         M42.5 19a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0
+         M50 19a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/>
+    <path fill="#ffed99" d="M24 20Q33 18 41 23L59 21Q51 27 26 28Z"/>
+    <use xlink:href="#gold-studs" y=".8" stroke="#995113" stroke-width="3.4"/>
+    <use xlink:href="#gold-studs" y="-.6" stroke="#fff2a9" stroke-width="2.7"/>
+  </g>
+
+  <!-- Cathedral seen from the square, with the bell tower on the left. -->
+  <g id="cathedral">
+    <use xlink:href="#base"/>
+    <path d="M28 73V42H84V55Q92 55 92 64V73Z" fill="#b28b67" stroke="#88664e"/>
+    <path d="M42 46V31H64V47Z" fill="#edcd9e" stroke="#986f4f" stroke-width="1.5"/>
+    <use xlink:href="#cathedral-windows" transform="translate(44 33) scale(1.27 1.2)"/>
+    <use xlink:href="#cathedral-dome" transform="translate(53 31) scale(1.44 1.18)"/>
+    <path d="M30 47L36 39H49L54 45H69L72 40H82L88 48Z" fill="#6b5245"/>
+    <use xlink:href="#cathedral-dome" transform="translate(42 38) scale(.91 .83)"/>
+    <use xlink:href="#cathedral-dome" transform="translate(78 40) scale(.84 .78)"/>
+    <path d="M32 45H86V72H32Z" fill="#ebc99f" stroke="#926d54" stroke-width="1.4"/>
+    <path d="M33 46H86M33 53H86M33 66H86" stroke="#b08867" stroke-width="2"/>
+    <use xlink:href="#cathedral-windows" x="35" y="55"/>
+    <use xlink:href="#cathedral-windows" x="71" y="55"/>
+    <path d="M50 72V47L61 37L72 47V72" fill="#ffe1b6" stroke="#a07857" stroke-width="1.5"/>
+    <path d="M48 48L61 37L74 48" fill="none" stroke="#6c5143" stroke-width="2.3"/>
+    <path d="M54 66V54a7 7 0 0 1 14 0V66" fill="#c79e76" stroke="#916848" stroke-width="1.2"/>
+    <path d="M57 65V54a4 4 0 0 1 8 0V65Z" fill="#455054"/>
+    <path d="M61 50V65M57 57H65" stroke="#ffe9b9" stroke-width="1.25"/>
+    <path d="M50 68H72M33 49H50M72 49H86" stroke="#fff0cf" stroke-width="2"/>
+    <!-- Stepped belfry, recessed cross and paired arched windows. -->
+    <path d="M10 72V44L12 41V29L16 24V14H30V24L34 29V72Z" fill="#c39972" stroke="#865c40" stroke-width="1.5"/>
+    <path d="M12 71V44L14 41V30H31V71Z" fill="#f9dbb1"/>
+    <path d="M16 14H30V24H16Z" fill="#ffe7bc"/>
+    <use xlink:href="#cathedral-windows" x="16" y="15"/>
+    <use xlink:href="#cathedral-dome" transform="translate(23 14) scale(1 .87)"/>
+    <path d="M15 25H31M10 29H35M10 43H34M10 58H34M10 70H34" stroke="#a07959" stroke-width="1.8"/>
+    <path d="M22 32V40M18 35H26" stroke="#573933" stroke-width="2.5" stroke-linecap="square"/>
+    <path d="M14 57V52a8 8 0 0 1 16 0v5" fill="#edc394" stroke="#986b4b" stroke-width="1.5"/>
+    <path d="M16.5 56V52a2.2 2.2 0 0 1 4.4 0v4m2.2 0V52a2.2 2.2 0 0 1 4.4 0v4M16.5 60H21V68H16.5ZM23 60H27.5V68H23Z" fill="#493b36"/>
+    <circle cx="22" cy="47.6" r="1.6" fill="#77442a"/>
+    <use xlink:href="#shrub" transform="translate(10 74) scale(.82)"/>
+    <use xlink:href="#shrub" transform="translate(47 74) scale(.61)"/>
+    <use xlink:href="#shrub" transform="translate(89 74) scale(.86)"/>
+  </g>
+
+  <g id="opera">
+    <use xlink:href="#base"/>
+    <path d="M7 39L12 25H88L93 39Z" fill="#52635c"/>
+    <path d="M11 37H89V73H11Z" fill="#ba503a"/>
+    <path d="M14 37V24Q21 14 28 24V37M72 37V24Q79 14 86 24V37" fill="#45605c"/>
+    <path d="M21 17v5M79 17v5" stroke="#9a7345" stroke-width="2"/>
+    <path d="M13 32H29V73H13ZM71 32H87V73H71Z" fill="#d66c4d" stroke="#f6dab2" stroke-width="2"/>
+    <path d="M8 37H92M9 54H91M10 70H90" stroke="#fde4bd" stroke-width="3"/>
+    <use xlink:href="#window" x="21" y="51"/><use xlink:href="#window" x="79" y="51"/>
+    <use xlink:href="#window" x="21" y="70"/><use xlink:href="#window" x="79" y="70"/>
+    <path d="M30 73V33L50 21L70 33V73" fill="#9e4533"/>
+    <path d="M35 32Q35 14 50 13Q65 14 65 32" fill="#334e4d"/>
+    <path d="M42 28Q42 17 50 13Q58 17 58 28" fill="#658078"/>
+    <path d="M50 8v6" stroke="#81542d" stroke-width="2"/>
+    <path d="M26 34Q40 32 43 24Q50 19 57 24Q60 32 74 34Z" fill="#d86e4d" stroke="#ffedcd" stroke-width="2.4"/>
+    <circle cx="50" cy="28" r="2.5" fill="#ffecc2"/>
+    <path d="M31 37h38M27 55h46M29 72h42" stroke="#ffdfb2" stroke-width="3"/>
+    <path d="M33 37v34m34-34v34M44 37v34M56 37v34" stroke="#ffe9c7" stroke-width="3"/>
+    <path d="M36 71v-9a2.5 2.5 0 0 1 5 0v9m6 0v-9a3 3 0 0 1 6 0v9m6 0v-9a2.5 2.5 0 0 1 5 0v9" fill="#413d32"/>
+    <use xlink:href="#window" x="38.5" y="52"/><use xlink:href="#window" x="50" y="52"/><use xlink:href="#window" x="61.5" y="52"/>
+    <use xlink:href="#shrub" transform="translate(10 74) scale(.8)"/>
+    <use xlink:href="#shrub" transform="translate(90 74) scale(.79)"/>
+  </g>
+
+  <g id="station">
+    <use xlink:href="#base"/>
+    <path d="M6 52L12 38H88L94 52" fill="#48746b"/>
+    <path d="M9 50H91V73H9Z" fill="#e9b574"/>
+    <path d="M10 50L18 33L27 50M73 50L82 33L90 50" fill="#33594f"/>
+    <path d="M6 51H94M9 69H91" stroke="#ffebbe" stroke-width="3"/>
+    <use xlink:href="#window" x="18" y="67"/><use xlink:href="#window" x="30" y="67"/>
+    <use xlink:href="#window" x="70" y="67"/><use xlink:href="#window" x="82" y="67"/>
+    <path d="M39 25H61V72H39Z" fill="#efb864" stroke="#fdf2cc" stroke-width="2"/>
+    <path d="M36 26Q43 22 44 13L50 6L56 13Q57 22 64 26Z" fill="#31594e"/>
+    <path d="M50 7L50 25H42Q46 17 46 13Z" fill="#648e76"/>
+    <path d="M50 2V8" stroke="#735236" stroke-width="2"/>
+    <path d="M37 27H63M37 47H63" stroke="#925e3c" stroke-width="2.5"/>
+    <circle cx="50" cy="37" r="8" fill="#fffae3" stroke="#695338" stroke-width="2"/>
+    <path d="M50 32V37L54 39" fill="none" stroke="#293d35" stroke-width="2"/>
+    <path d="M41 72V60a9 9 0 0 1 18 0v12" fill="#395451" stroke="#fff7d3" stroke-width="2.5"/>
+    <path d="M41 61H59M47 72V61M53 72V61" stroke="#edd9aa" stroke-width="1.7"/>
+    <use xlink:href="#shrub" transform="translate(10 74) scale(.75)"/>
+    <use xlink:href="#shrub" transform="translate(90 74) scale(.75)"/>
+  </g>
+
+  <!-- Roman Tower, brick arch rings and the lower wall of the baths. -->
+  <g id="baths">
+    <use xlink:href="#base"/>
+    <use xlink:href="#cypress" transform="translate(79 70) scale(1.22)"/>
+    <path d="M36 73V45L55 49L58 46L64 47L74 42L80 43L84 38L92 37V73Z" fill="#c69a70" stroke="#8d6249" stroke-width="1.5"/>
+    <path d="M48 52H90M48 55H91M47 65H91" stroke="#a2583e" stroke-width="2"/>
+    <path d="M52 73V61a8 8 0 0 1 16 0v12Z" fill="#493733" stroke="#f7d699" stroke-width="2.5"/>
+    <path d="M49 62a11 11 0 0 1 22 0" fill="none" stroke="#8f432c" stroke-width="3"/>
+    <path d="M8 73V42L12 34L16 33L17 26L23 22L25 16L36 11L44 14L43 19L47 22L46 30L50 34L49 40L53 47V73Z"
+      fill="#a06446" stroke="#835239" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M8 73V42L12 34L16 33L17 26L23 22L25 16L36 11L34 20L38 24L36 29L41 39V73Z" fill="#e2b67f"/>
+    <path d="M12 36H39M10 40H40M8 60H41M8 64H41M8 68H41M19 28H36" stroke="#b65a35" stroke-width="2.2"/>
+    <path d="M42 60L52 56M42 64L52 60M42 68L52 64M20 32H29M26 20H33M74 48H84M73 60H86" stroke="#f7d8a4" stroke-width="2.4"/>
+    <path d="M13 73V55a11 11 0 0 1 22 0v18Z" fill="#754330" stroke="#ffdfae" stroke-width="2.5"/>
+    <path d="M13 73V55Q14 43 26 44Q18 48 19 59V73Z" fill="#b27b53"/>
+    <path d="M19 73V59Q19 48 27 46Q35 49 35 56V73Z" fill="#433432"/>
+    <path d="M10 55a14 14 0 0 1 28 0" fill="none" stroke="#98452e" stroke-width="3.5"/>
+    <path d="M38 71V66H46V63H51V73H38ZM63 73V69H69V65H78V62H90V73Z" fill="#c98152" stroke="#9b5c37"/>
+    <path d="M43 68H51M68 70H84M76 66H88" stroke="#fadaaa" stroke-width="2.5"/>
+    <use xlink:href="#shrub" transform="translate(10 74) scale(.76)"/>
+    <use xlink:href="#shrub" transform="translate(89 74) scale(.84)"/>
+  </g>
+
+  <g id="garden">
+    <use xlink:href="#base"/>
+    <use xlink:href="#cypress" transform="translate(71 73) scale(1.8)"/>
+    <use xlink:href="#cypress" transform="translate(86 73) scale(1.15)"/>
+    <path d="M12 47Q-2 39 9 26Q6 13 21 13Q33 0 44 17Q60 15 58 30Q68 43 48 50Q35 56 12 47" fill="#336852"/>
+    <path d="M11 44Q-2 38 9 26Q6 12 21 13Q31 1 41 15Q32 13 33 24Q16 19 21 35Q9 31 11 44" fill="#85a05b"/>
+    <path d="M15 35Q17 27 27 29Q28 15 41 20Q50 21 49 31Q65 39 45 46L21 49Z" fill="#548653"/>
+    <path d="M28 72L30 30L32 72Z" fill="#794a31" stroke="#69462c" stroke-width="2"/>
+    <path d="M31 54L17 38M30 46L42 30" fill="none" stroke="#633f2a" stroke-width="3" stroke-linecap="round"/>
+    <use xlink:href="#shrub" x="17" y="74"/>
+    <use xlink:href="#shrub" x="84" y="74"/>
+    <path d="M44 53V73M63 53V73" stroke="#303e34" stroke-width="3"/>
+    <path d="M40 53H67V61H40ZM38 64H69V68H38Z" fill="#d99043" stroke="#814e29" stroke-width="1.4"/>
+    <path d="M40 57H67" stroke="#ffde82" stroke-width="1.6"/>
+  </g>
+
+  <g id="beach">
+    <ellipse cx="49" cy="71" rx="45" ry="6" fill="#e6b974"/>
+    <path d="M3 72Q15 62 48 64T94 70" fill="#ffda92"/>
+    <g transform="rotate(13 36 47)">
+      <path d="M35 14V71" stroke="#765431" stroke-width="3"/>
+      <path d="M3 39Q7 21 35 17Q64 21 67 39V44Q59 50 51 44Q43 50 35 44Q27 50 19 44Q11 50 3 44Z" fill="#d75a3c"/>
+      <path d="M19 39Q21 24 35 17V44Q27 50 19 44ZM51 39Q48 23 35 17Q60 20 67 39V44Q59 50 51 44Z" fill="#fff4d5"/>
+      <path d="M3 39H67V44Q59 50 51 44Q43 50 35 44Q27 50 19 44Q11 50 3 44Z" fill="#a34b31" opacity=".25"/>
+    </g>
+    <path d="M48 57L84 65M55 69L85 45M73 69L44 59" fill="none" stroke="#644d36" stroke-width="3" stroke-linecap="round"/>
+    <path d="M46 54Q79 59 81 40L91 43L79 61H48" fill="#367873"/>
+    <path d="M47 54L74 57L86 42" stroke="#fff1ce" fill="none" stroke-width="3"/>
+    <path d="M71 74q6-5 12 0t13 0M60 77q5-4 10 0" fill="none" stroke="#528d91" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <g id="port">
+    <path d="M6 70Q34 65 92 70L91 74H8Z" fill="#65a0a0"/>
+    <path d="M45 62V8M22 62V26" stroke="#614c36" stroke-width="2.4"/>
+    <path d="M45 7L63 12L45 16Z" fill="#c24e33"/>
+    <path d="M47 19Q74 35 83 56H47Z" fill="#fff6df" stroke="#9b7957" stroke-width="1.3"/>
+    <path d="M47 19Q75 36 83 56L71 56Q65 35 47 19" fill="#dfa148"/>
+    <path d="M42 18L15 56H42Z" fill="#d66547"/>
+    <path d="M21 29L3 56H21Z" fill="#fff4d4" stroke="#a67b55" stroke-width="1.2"/>
+    <path d="M14 59L49 61L93 57L80 71H29Z" fill="#244a48"/>
+    <path d="M19 62L48 64L89 61" stroke="#f7cd7e" stroke-width="2" fill="none"/>
+    <path d="M5 71q6-4 12 0t12 0t12 0t12 0t12 0t12 0t12 0M22 76q5-3 10 0t10 0m12 0q5-3 10 0t10 0" stroke="#43848c" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

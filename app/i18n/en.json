@@ -238,6 +238,8 @@
     "description": "Start your morning with specialty coffee and brunch just down the street at {cafe}, named one of {ranking} in 2026. Wander through Varna’s Old Town past historic buildings, independent cafés and local restaurants.",
     "ranking": "the world’s 100 best coffee shops",
     "maps": "Open in Google Maps",
+    "mapAlt": "Map of Varna’s Old Town showing Preslav Central Apartment and nearby landmarks.",
+    "sea": "Black Sea",
     "nearby": "Within walking distance",
     "time": "≈ {minutes} min",
     "places": {
@@ -246,6 +248,7 @@
       "station": "Central Train Station",
       "beach": "Central Beach",
       "cathedral": "Varna Cathedral",
+      "museum": "Archaeological Museum",
       "garden": "Sea Garden",
       "port": "Port of Varna"
     },

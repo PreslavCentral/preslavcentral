@@ -7,13 +7,15 @@
     "href": "https://theworlds100bestcoffeeshops.com/top-100-coffee-shops/",
     "language": "en"
   },
+  "mapBounds": { "west": 27.9059, "east": 27.92607, "north": 43.20895, "south": 43.19373 },
   "walks": {
-    "baths": { "destination": "Roman Thermae, Varna, Bulgaria", "minutes": 4 },
-    "opera": { "destination": "Varna State Opera, Varna, Bulgaria", "minutes": 5 },
+    "baths": { "destination": "Roman Thermae, Varna, Bulgaria", "pin": [43.20018, 27.91820], "minutes": 4 },
+    "opera": { "destination": "Varna State Opera, Varna, Bulgaria", "pin": [43.20351, 27.91223], "minutes": 5 },
     "station": { "destination": "43.19832062353434,27.913055951192536", "minutes": 6 },
-    "garden": { "destination": "43.20147082088889,27.921193072333757", "minutes": 7 },
+    "garden": { "destination": "43.20147082088889,27.921193072333757", "pin": [43.20238, 27.92265], "minutes": 7 },
     "beach": { "destination": "43.19889258388525,27.922276924375105", "minutes": 7 },
     "port": { "destination": "43.19598701766729,27.920029739309822", "minutes": 8 },
-    "cathedral": { "destination": "Dormition of the Mother of God Cathedral, Varna, Bulgaria", "minutes": 10 }
+    "cathedral": { "destination": "Dormition of the Mother of God Cathedral, Varna, Bulgaria", "pin": [43.20525, 27.90997], "minutes": 10 },
+    "museum": { "destination": "Varna Archaeological Museum, Varna, Bulgaria", "pin": [43.2073312, 27.9150494], "minutes": 11 }
   }
 }

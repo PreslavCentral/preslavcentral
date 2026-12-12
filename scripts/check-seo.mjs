@@ -42,6 +42,9 @@ const card = await sharp("out/" + share).metadata();
 assert.deepEqual([card.format, card.width, card.height], ["jpeg", 1200, 630]);
 
 const images = new Map();
+const mapPath = prefix + "/varna-old-town.webp";
+images.set(mapPath, await sharp("out/varna-old-town.webp").metadata());
+const artwork = load(read("out/varna-landmarks.svg"), { xml: true });
 const originals = [];
 for (const file of readdirSync("out/photos")) {
   if (!file.endsWith(".webp")) continue;
@@ -138,6 +141,21 @@ function checkPage(path, code) {
 
   // Walking times and destinations must match in the exported street guide for every language.
   const { location } = labels;
+  assert.equal(field(".location-view img", "src"), mapPath);
+  assert.equal(field(".location-view img", "alt"), location.mapAlt);
+  assert.equal(field(".map-sea", "text"), location.sea);
+  assert.equal(field(".map-credit", "href"), "https://www.openstreetmap.org/copyright");
+  const mapLink = new URL(field("#location .pill", "href"));
+  assert.equal(mapLink.origin + mapLink.pathname, "https://www.google.com/maps/search/");
+  assert.equal(mapLink.searchParams.get("query"), `${settings.geo.latitude},${settings.geo.longitude}`);
+  function checkMapLink(selector, name, href) {
+    assert.equal(field(selector, "href"), href);
+    assert.equal(field(selector, "target"), "_blank");
+    assert.equal(field(selector, "rel"), "noopener noreferrer");
+    assert.equal(field(selector, "aria-label"), `${name} · ${location.maps} · ${labels.nav.newTab}`);
+    assert.equal($(selector).closest('[aria-hidden="true"]').length, 0, selector);
+  }
+  checkMapLink("a.map-home", settings.name, mapLink.href);
   assert.equal(field("#location .prose", "text"),
     location.description.replace("{cafe}", cafe.label).replace("{ranking}", location.ranking));
   for (const [url, label] of [[cafe.href, cafe.label], [coffeeRanking.href, location.ranking]]) {
@@ -150,8 +168,14 @@ function checkPage(path, code) {
   const routes = $("#location li a").toArray();
   assert.equal(routes.length, Object.keys(walks).length, path);
   for (const [id, { minutes, destination }] of Object.entries(walks)) {
+    const marker = `a.map-landmark[data-place="${id}"]`;
+    assert.equal(field(marker, "text"), location.places[id]);
+    assert.equal(field(marker + " use", "href"), prefix + "/varna-landmarks.svg#" + id);
+    assert.equal(artwork(`#${id}`).length, 1, "Missing landmark artwork for " + id);
+    assert.doesNotMatch(field(marker, "style"), /NaN|Infinity/);
     const link = routes.find(el => $(el).children("span").first().text() === location.places[id]);
     assert.ok(link, `Missing walk to ${id} in ${path}`);
+    checkMapLink(marker, location.places[id], link.attribs.href);
     assert.equal($(link).find(".walk-time").text(), location.time.replace("{minutes}", String(minutes)), path);
     const url = new URL(link.attribs.href);
     assert.equal(url.origin + url.pathname, "https://www.google.com/maps/dir/");

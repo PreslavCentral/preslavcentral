@@ -238,6 +238,8 @@
     "description": "Starten Sie mit Spezialitätenkaffee und Brunch im {cafe} gleich die Straße hinunter. 2026 wurde es zu einem der {ranking} gekürt. In den Gassen von Warnas Altstadt entdecken Sie historische Gebäude, kleine unabhängige Cafés und lokale Restaurants.",
     "ranking": "100 besten Cafés der Welt",
     "maps": "In Google Maps öffnen",
+    "mapAlt": "Karte von Warnas Altstadt mit dem Preslav Central Apartment und Sehenswürdigkeiten in der Nähe.",
+    "sea": "Schwarzes Meer",
     "nearby": "Zu Fuß erreichbar",
     "time": "ca. {minutes} Min.",
     "places": {
@@ -246,6 +248,7 @@
       "station": "Hauptbahnhof",
       "beach": "Zentralstrand",
       "cathedral": "Kathedrale von Warna",
+      "museum": "Archäologisches Museum",
       "garden": "Meeresgarten",
       "port": "Hafen von Warna"
     },

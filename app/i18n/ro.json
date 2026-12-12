@@ -238,6 +238,8 @@
     "description": "Începe dimineața cu o cafea de specialitate și un brunch la {cafe}, puțin mai jos pe aceeași stradă. În 2026, a intrat în {ranking}. Pe străduțele din centrul vechi al Varnei vei descoperi clădiri istorice, cafenele independente și restaurante locale.",
     "ranking": "topul celor mai bune 100 de cafenele din lume",
     "maps": "Deschide în Google Maps",
+    "mapAlt": "Harta centrului vechi al Varnei, pe care sunt marcate Preslav Central Apartment și atracțiile din apropiere.",
+    "sea": "Marea Neagră",
     "nearby": "La câteva minute de mers pe jos",
     "time": "≈ {minutes} min",
     "places": {
@@ -246,6 +248,7 @@
       "station": "Gara Centrală",
       "beach": "Plaja Centrală",
       "cathedral": "Catedrala din Varna",
+      "museum": "Muzeul de Arheologie",
       "garden": "Grădina Mării",
       "port": "Portul Varna"
     },
