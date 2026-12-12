@@ -123,7 +123,7 @@
   "items": {
     "wifi": {
       "title": "Wi-Fi rapid",
-      "detail": "{wifiMbps} Mbps"
+      "detail": "{wifiSpeed}"
     },
     "ac": {
       "title": "Aer condiționat și încălzire",
@@ -142,7 +142,7 @@
       "detail": "Espressor cu capsule și fierbător"
     },
     "shower": {
-      "title": "Duș fără prag",
+      "title": "Duș",
       "detail": "Prosoape și articole de toaletă"
     },
     "laundry": {
@@ -193,7 +193,7 @@
       },
       "wifi": {
         "question": "Ce viteză are conexiunea Wi-Fi și pot lucra de la distanță?",
-        "answer": "Ai la dispoziție Wi-Fi rapid ({wifiMbps} Mbps), potrivit pentru lucrul de la distanță, apeluri video, streaming și multe altele."
+        "answer": "Ai la dispoziție Wi-Fi rapid ({wifiSpeed}), potrivit pentru lucrul de la distanță, apeluri video, streaming și multe altele."
       },
       "climate": {
         "question": "Există aer condiționat și încălzire?",

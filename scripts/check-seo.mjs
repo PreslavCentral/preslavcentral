@@ -101,10 +101,11 @@ function checkPage(path, code) {
   const description = meta("description");
   const labels = json("app/i18n/" + code + ".json");
   const copy = open ? labels.expanded : labels.meta;
+  const wifiSpeed = `${settings.wifiMbps} Mbps`;
   const fill = text => text
     .replaceAll("{guests}", String(settings.maxGuests))
     .replaceAll("{area}", String(settings.floorAreaM2))
-    .replaceAll("{wifiMbps}", String(settings.wifiMbps))
+    .replaceAll("{wifiSpeed}", wifiSpeed)
     .replaceAll("{checkIn}", settings.checkInTime)
     .replaceAll("{checkOut}", settings.checkOutTime)
     .replaceAll("{blueZone}", labels.faq.items.parking.blueZone)
@@ -148,7 +149,9 @@ function checkPage(path, code) {
   assert.equal($(".closed-pin").length, open ? 0 : 1);
   assert.equal($(".model-note").text().includes(labels.tour.unavailable), !open);
   assert.ok($("main").text().includes(fill(labels.amenities.description)));
-  assert.ok($(".amenity-grid p").toArray().some(el => $(el).text() === labels.items.tv.detail), path);
+  const amenityDetails = $(".amenity-grid p").toArray().map(el => $(el).text());
+  assert.ok(amenityDetails.includes(labels.items.tv.detail), path);
+  assert.ok(amenityDetails.includes(wifiSpeed), `Missing ${wifiSpeed} in amenities in ${path}`);
 
   // Walking times and destinations must match in the exported street guide for every language.
   const { location } = labels;
@@ -209,6 +212,9 @@ function checkPage(path, code) {
     assert.ok(item, `Missing FAQ question ${id} in ${path}`);
     const expected = open ? labels.expanded.faq[id] ?? answer : answer;
     assert.equal($(item).children("p").text(), fill(expected), `FAQ answer ${id} in ${path}`);
+    if (id === "wifi") {
+      assert.ok($(item).children("p").text().includes(wifiSpeed), `Missing ${wifiSpeed} in FAQ in ${path}`);
+    }
     if (id === "checkTimes") {
       for (const time of [settings.checkInTime, settings.checkOutTime]) {
         assert.ok($(item).children("p").text().includes(time), `Missing time ${time} in ${path}`);

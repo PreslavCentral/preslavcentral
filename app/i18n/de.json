@@ -123,7 +123,7 @@
   "items": {
     "wifi": {
       "title": "Schnelles WLAN",
-      "detail": "{wifiMbps} Mbit/s"
+      "detail": "{wifiSpeed}"
     },
     "ac": {
       "title": "Klimaanlage und Heizung",
@@ -142,7 +142,7 @@
       "detail": "Kapselmaschine und Wasserkocher"
     },
     "shower": {
-      "title": "Bodengleiche Dusche",
+      "title": "Dusche",
       "detail": "Handtücher und Pflegeprodukte"
     },
     "laundry": {
@@ -193,7 +193,7 @@
       },
       "wifi": {
         "question": "Wie schnell ist das WLAN und eignet es sich fürs Homeoffice?",
-        "answer": "Schnelles WLAN ({wifiMbps} Mbit/s) ist verfügbar. Es eignet sich für die Arbeit im Homeoffice, Videoanrufe, Streaming und mehr."
+        "answer": "Schnelles WLAN ({wifiSpeed}) ist verfügbar. Es eignet sich für die Arbeit im Homeoffice, Videoanrufe, Streaming und mehr."
       },
       "climate": {
         "question": "Gibt es eine Klimaanlage und eine Heizung?",

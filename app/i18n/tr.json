@@ -123,7 +123,7 @@
   "items": {
     "wifi": {
       "title": "Hızlı Wi-Fi",
-      "detail": "{wifiMbps} Mbps"
+      "detail": "{wifiSpeed}"
     },
     "ac": {
       "title": "Klima ve ısıtma",
@@ -142,7 +142,7 @@
       "detail": "Kapsüllü kahve makinesi ve su ısıtıcısı"
     },
     "shower": {
-      "title": "Eşiksiz duş",
+      "title": "Duş",
       "detail": "Havlu ve banyo malzemeleri"
     },
     "laundry": {
@@ -193,7 +193,7 @@
       },
       "wifi": {
         "question": "Wi-Fi hızı ne kadar? Uzaktan çalışma için uygun mu?",
-        "answer": "Hızlı Wi-Fi ({wifiMbps} Mbps) mevcuttur. Uzaktan çalışma, görüntülü görüşme, çevrimiçi yayın izleme ve benzeri etkinlikler için uygundur."
+        "answer": "Hızlı Wi-Fi ({wifiSpeed}) mevcuttur. Uzaktan çalışma, görüntülü görüşme, çevrimiçi yayın izleme ve benzeri etkinlikler için uygundur."
       },
       "climate": {
         "question": "Dairede klima ve ısıtma var mı?",

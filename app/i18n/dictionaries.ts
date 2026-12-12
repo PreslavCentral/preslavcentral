@@ -34,7 +34,7 @@ export function getMessages(language: Language) {
     return template
       .replaceAll("{guests}", String(maxGuests))
       .replaceAll("{area}", String(floorAreaM2))
-      .replaceAll("{wifiMbps}", String(property.wifiMbps))
+      .replaceAll("{wifiSpeed}", `${property.wifiMbps} Mbps`)
       .replaceAll("{checkIn}", property.checkInTime)
       .replaceAll("{checkOut}", property.checkOutTime)
       .replaceAll("{name}", property.name);

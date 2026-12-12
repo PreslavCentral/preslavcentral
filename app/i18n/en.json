@@ -123,7 +123,7 @@
   "items": {
     "wifi": {
       "title": "Fast Wi-Fi",
-      "detail": "{wifiMbps} Mbps"
+      "detail": "{wifiSpeed}"
     },
     "ac": {
       "title": "Air conditioning and heating",
@@ -142,7 +142,7 @@
       "detail": "Pod machine and kettle"
     },
     "shower": {
-      "title": "Walk-in shower",
+      "title": "Shower",
       "detail": "Towels and toiletries"
     },
     "laundry": {
@@ -193,7 +193,7 @@
       },
       "wifi": {
         "question": "How fast is the Wi-Fi, and can I work remotely?",
-        "answer": "Fast Wi-Fi is available ({wifiMbps}Mbps). Suitable for remote work, video calls, streaming, etc."
+        "answer": "Fast Wi-Fi is available ({wifiSpeed}). Suitable for remote work, video calls, streaming, etc."
       },
       "climate": {
         "question": "Is there air conditioning and heating?",

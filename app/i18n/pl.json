@@ -123,7 +123,7 @@
   "items": {
     "wifi": {
       "title": "Szybkie Wi-Fi",
-      "detail": "{wifiMbps} Mb/s"
+      "detail": "{wifiSpeed}"
     },
     "ac": {
       "title": "Klimatyzacja i ogrzewanie",
@@ -142,7 +142,7 @@
       "detail": "Ekspres na kapsułki i czajnik"
     },
     "shower": {
-      "title": "Prysznic bez brodzika",
+      "title": "Prysznic",
       "detail": "Ręczniki i kosmetyki"
     },
     "laundry": {
@@ -193,7 +193,7 @@
       },
       "wifi": {
         "question": "Jak szybkie jest Wi-Fi i czy nadaje się do pracy zdalnej?",
-        "answer": "Dostępne jest szybkie Wi-Fi ({wifiMbps} Mb/s). Sprawdzi się m.in. do pracy zdalnej, rozmów wideo i streamingu."
+        "answer": "Dostępne jest szybkie Wi-Fi ({wifiSpeed}). Sprawdzi się m.in. do pracy zdalnej, rozmów wideo i streamingu."
       },
       "climate": {
         "question": "Czy w apartamencie są klimatyzacja i ogrzewanie?",

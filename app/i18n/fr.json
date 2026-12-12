@@ -123,7 +123,7 @@
   "items": {
     "wifi": {
       "title": "Wi-Fi haut débit",
-      "detail": "{wifiMbps} Mbit/s"
+      "detail": "{wifiSpeed}"
     },
     "ac": {
       "title": "Climatisation et chauffage",
@@ -142,7 +142,7 @@
       "detail": "Cafetière à dosettes et bouilloire"
     },
     "shower": {
-      "title": "Douche à l’italienne",
+      "title": "Douche",
       "detail": "Serviettes et articles de toilette"
     },
     "laundry": {
@@ -193,7 +193,7 @@
       },
       "wifi": {
         "question": "Quel est le débit du Wi-Fi ? Puis-je télétravailler ?",
-        "answer": "Le Wi-Fi haut débit ({wifiMbps} Mbit/s) convient au télétravail, aux appels vidéo et au streaming."
+        "answer": "Le Wi-Fi haut débit ({wifiSpeed}) convient au télétravail, aux appels vidéo et au streaming."
       },
       "climate": {
         "question": "Y a-t-il la climatisation et le chauffage ?",
