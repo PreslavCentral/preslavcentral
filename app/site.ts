@@ -26,5 +26,5 @@ export const card = {
 };
 export const locales: Record<Language, string> = {
   en: "en_GB", bg: "bg_BG", de: "de_DE", ru: "ru_RU",
-  ro: "ro_RO", uk: "uk_UA", pl: "pl_PL", tr: "tr_TR",
+  ro: "ro_RO", uk: "uk_UA", pl: "pl_PL", tr: "tr_TR", fr: "fr_FR",
 };

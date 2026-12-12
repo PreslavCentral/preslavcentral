@@ -616,6 +616,8 @@ footer .brand { justify-self: start; }
 @media (max-width: 400px) {
   .site-header .brand svg { width: 30px; }
   .site-header .brand > span { display: none; }
+  html:lang(fr) .facts li { gap: 3px; }
+  html:lang(fr) .facts li + li::before { display: none; }
 }
 @media (max-width: 380px) {
   :root { --gutter: 4vw; }

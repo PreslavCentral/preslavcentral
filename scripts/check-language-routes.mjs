@@ -28,6 +28,8 @@ for (const code of codes) {
   const destination = code === "en" ? undefined : path + "?ref=test#tour";
   assert.equal(visit([code]), destination);
   assert.equal(visit([unsupported, code, "en"]), destination);
+  const regional = new Intl.Locale(code).maximize().toString();
+  assert.equal(visit([unsupported, regional, "en"]), destination);
   const html = readFileSync(`out/${code}/index.html`, "utf8");
   assert.ok(html.includes(`<html lang="${code}">`), path);
   assert.ok(!html.includes('id="choose-language"'), `Explicit URL must keep ${code}`);

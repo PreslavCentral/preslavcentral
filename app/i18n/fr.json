@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "title": "Vieux Varna, près de la plage",
+    "description": "Dans le vieux Varna, rue Preslav, cet appartement avec une chambre, un balcon privé et une cuisine accueille jusqu’à {guests} personnes. Photos et visite 3D.",
+    "summary": "Une chambre séparée, un balcon privé et de la place pour {guests} personnes au cœur du vieux Varna. Visitez l’appartement en 3D et choisissez où réserver.",
+    "category": "Appartement entier"
+  },
+  "expanded": {
+    "title": "Deux chambres dans le vieux Varna",
+    "description": "Séjournez rue Preslav, dans le vieux Varna. Deux chambres, deux balcons privés et une cuisine pour accueillir jusqu’à {guests} personnes. Visitez les pièces en 3D.",
+    "summary": "Deux chambres avec chacune un balcon privé, au cœur du vieux Varna. L’appartement accueille jusqu’à {guests} personnes. Découvrez-le en 3D.",
+    "beds": "Deux chambres et un canapé-lit",
+    "ac": "Salon et chambre principale",
+    "terrace": "Deux balcons privés",
+    "bedroom": "Chambre principale",
+    "balcony": "Balcon principal",
+    "overview": "Le salon donne sur la rue. Chaque chambre a son propre balcon. Celui de la chambre principale donne sur la cour arrière.",
+    "plan": "La salle d’eau se trouve en face de l’entrée. Le couloir dessert les deux chambres. Le second balcon est accessible uniquement depuis la deuxième chambre.",
+    "faq": {
+      "sleeping": "L’appartement dispose de deux chambres séparées et d’un canapé-lit dans le salon.",
+      "climate": "Oui. Les climatiseurs réversibles du salon et de la chambre principale assurent la climatisation et le chauffage."
+    }
+  },
+  "nav": {
+    "home": "Accueil",
+    "main": "Navigation principale",
+    "language": "Langue",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "book": "Réserver",
+    "newTab": "S’ouvre dans un nouvel onglet",
+    "back": "Haut de page"
+  },
+  "links": {
+    "overview": "Aperçu",
+    "gallery": "Photos",
+    "tour": "Visite 3D",
+    "amenities": "Équipements",
+    "location": "Quartier",
+    "faq": "FAQ"
+  },
+  "hero": {
+    "overview": "Aperçu de l’appartement",
+    "place": "Vieille ville de Varna, Bulgarie",
+    "guests": {
+      "one": "personne",
+      "few": "personnes",
+      "other": "personnes"
+    },
+    "bedroom": {
+      "one": "chambre",
+      "few": "chambres",
+      "other": "chambres"
+    },
+    "bathroom": {
+      "one": "salle d’eau",
+      "few": "salles d’eau",
+      "other": "salles d’eau"
+    },
+    "explore": "Visite 3D",
+    "gallery": "Voir les photos",
+    "pauseSlideshow": "Mettre le diaporama en pause",
+    "playSlideshow": "Lancer le diaporama"
+  },
+  "introduction": {
+    "description": "Au cœur de la vieille ville de Varna, {name} donne sur la {street}, autrefois l’artère principale de la ville. À quelques minutes à pied de la plage centrale et du Jardin maritime, l’appartement allie le charme du quartier historique au confort moderne. Que vous veniez en vacances, en voyage d’affaires ou pour télétravailler, vous vous sentirez ici chez vous.",
+    "street": "rue Preslav"
+  },
+  "gallery": {
+    "heading": "Galerie photo",
+    "title": "À l’intérieur de *l’appartement",
+    "all": "Voir les {count} photos",
+    "previous": "Photo précédente",
+    "next": "Photo suivante",
+    "photo": "Photo",
+    "of": "sur",
+    "featured": "Sélection de photos",
+    "show": "Afficher",
+    "view": "Voir les photos",
+    "close": "Fermer"
+  },
+  "rooms": {
+    "all": "Vue d’ensemble",
+    "plan": "Plan",
+    "living": "Salon",
+    "bedroom": "Chambre",
+    "kitchen": "Cuisine",
+    "bathroom": "Salle d’eau",
+    "balcony": "Balcon",
+    "entrance": "Entrée"
+  },
+  "tour": {
+    "eyebrow": "Visite interactive",
+    "title": "Explorez *en 3D",
+    "viewpoint": "Choisir un point de vue",
+    "apartmentPhotos": "Voir les photos de l’appartement",
+    "roomPhotos": "Voir les photos de la pièce",
+    "soon": "À venir",
+    "entrance": "Entrée",
+    "loading": "Chargement de l’appartement…",
+    "fallback": "La 3D n’est pas disponible dans ce navigateur. Vous pouvez découvrir les pièces en photos.",
+    "unavailable": "La deuxième chambre et son balcon sont actuellement indisponibles.",
+    "dimensions": "Les dimensions sont approximatives."
+  },
+  "controls": {
+    "canvas": "Maquette 3D de l’appartement. Faites glisser la maquette ou utilisez les flèches du clavier pour la faire pivoter. Utilisez les touches plus et moins pour zoomer et dézoomer.",
+    "drag": "Glissez pour pivoter",
+    "play": "Activer la rotation automatique",
+    "pause": "Mettre la rotation en pause",
+    "zoomOut": "Zoom arrière",
+    "zoomIn": "Zoom avant",
+    "reset": "Réinitialiser la vue"
+  },
+  "booking": {
+    "title": "Réservez votre *séjour",
+    "description": "Choisissez une plateforme de réservation pour consulter les disponibilités, les tarifs et les conditions d’annulation.",
+    "choose": "Choisir une plateforme de réservation"
+  },
+  "amenities": {
+    "title": "Comme chez vous *à Varna",
+    "description": "Cet appartement de {area} m² peut accueillir jusqu’à {guests} personnes. Le matin, prenez votre café sur le balcon ou installez-vous dans le fauteuil jaune avec un bon livre."
+  },
+  "items": {
+    "wifi": {
+      "title": "Wi-Fi haut débit",
+      "detail": "{wifiMbps} Mbit/s"
+    },
+    "ac": {
+      "title": "Climatisation et chauffage",
+      "detail": "Salon et chambre"
+    },
+    "beds": {
+      "title": "Couchages",
+      "detail": "Lit double et canapé-lit"
+    },
+    "cooking": {
+      "title": "Cuisine équipée",
+      "detail": "Four, réfrigérateur et lave-vaisselle"
+    },
+    "coffee": {
+      "title": "Café et thé",
+      "detail": "Cafetière à dosettes et bouilloire"
+    },
+    "shower": {
+      "title": "Douche à l’italienne",
+      "detail": "Serviettes et articles de toilette"
+    },
+    "laundry": {
+      "title": "Entretien du linge",
+      "detail": "Lave-linge et fer à repasser"
+    },
+    "tv": {
+      "title": "TV connectée",
+      "detail": "Regardez la télévision et Netflix"
+    },
+    "terrace": {
+      "title": "Balcon privé",
+      "detail": "Accès depuis la chambre"
+    }
+  },
+  "faq": {
+    "eyebrow": "Avant de réserver",
+    "title": "Questions *fréquentes",
+    "groups": {
+      "apartment": "L’appartement",
+      "amenities": "Ce qui est inclus",
+      "rules": "Arrivée et règlement intérieur"
+    },
+    "items": {
+      "suitability": {
+        "question": "À qui convient l’appartement ?",
+        "answer": "L’appartement est idéal pour les vacanciers, les voyageurs d’affaires et les nomades numériques."
+      },
+      "capacity": {
+        "question": "Combien de personnes peuvent séjourner à {name} ?",
+        "answer": "L’appartement peut actuellement accueillir jusqu’à {guests} personnes."
+      },
+      "sleeping": {
+        "question": "Quels sont les couchages disponibles ?",
+        "answer": "Vous disposez d’un lit double dans la chambre et d’un canapé-lit dans le salon."
+      },
+      "privacy": {
+        "question": "Aurons-nous l’appartement pour nous seuls ?",
+        "answer": "Oui, vous ne partagerez l’appartement avec aucun autre voyageur."
+      },
+      "floor": {
+        "question": "À quel étage se trouve l’appartement ? Y a-t-il un ascenseur ?",
+        "answer": "L’appartement se trouve au deuxième étage. L’accès se fait uniquement par l’escalier."
+      },
+      "families": {
+        "question": "L’appartement convient-il aux familles avec enfants ?",
+        "answer": "Oui, les enfants de tout âge sont les bienvenus. Si vous venez avec une poussette, il faudra la porter dans l’escalier."
+      },
+      "wifi": {
+        "question": "Quel est le débit du Wi-Fi ? Puis-je télétravailler ?",
+        "answer": "Le Wi-Fi haut débit ({wifiMbps} Mbit/s) convient au télétravail, aux appels vidéo et au streaming."
+      },
+      "climate": {
+        "question": "Y a-t-il la climatisation et le chauffage ?",
+        "answer": "Oui. Les climatiseurs réversibles du salon et de la chambre assurent la climatisation et le chauffage."
+      },
+      "kitchen": {
+        "question": "La cuisine est-elle entièrement équipée ?",
+        "answer": "Oui. Vous y trouverez des assiettes, des couverts, des ustensiles de cuisine, des casseroles et des poêles. La cuisine dispose d’une plaque de cuisson à deux foyers, d’une hotte aspirante, d’un four, d’un réfrigérateur, d’un lave-vaisselle, d’une bouilloire et d’une cafetière à dosettes."
+      },
+      "linen": {
+        "question": "Les draps, les serviettes et les articles de toilette sont-ils fournis ?",
+        "answer": "Oui, nous fournissons du linge de lit propre, des serviettes et des articles de toilette."
+      },
+      "household": {
+        "question": "Quels autres équipements sont fournis ?",
+        "answer": "Vous trouverez un fer et une planche à repasser, un sèche-cheveux ainsi qu’une pelle et une balayette."
+      },
+      "checkTimes": {
+        "question": "Quels sont les horaires d’arrivée et de départ ?",
+        "answer": "Vous pouvez arriver à partir de {checkIn}. Le jour du départ, merci de libérer l’appartement au plus tard à {checkOut}."
+      },
+      "checkIn": {
+        "question": "L’arrivée autonome est-elle possible ?",
+        "answer": "Oui, vous pouvez récupérer les clés dans une boîte à clés sécurisée et entrer dans l’appartement en toute autonomie."
+      },
+      "parking": {
+        "question": "Où peut-on se garer près de l’appartement ?",
+        "answer": "Devant l’immeuble, le stationnement sur les places délimitées de la {blueZone} est payant à l’heure et limité à 3 heures. Des parkings payants se trouvent également à proximité. L’appartement ne dispose pas de place de stationnement privée.",
+        "blueZone": "zone bleue"
+      },
+      "pets": {
+        "question": "Les animaux de compagnie sont-ils admis ?",
+        "answer": "Non, les animaux de compagnie ne sont pas admis dans l’appartement."
+      },
+      "smoking": {
+        "question": "Peut-on fumer dans l’appartement ?",
+        "answer": "Non, il est interdit de fumer et de vapoter."
+      }
+    }
+  },
+  "location": {
+    "address": "37, rue Preslav, Varna",
+    "title": "À pied dans la *vieille ville",
+    "description": "À quelques pas de l’appartement, commencez la journée par un café de spécialité et un brunch au {cafe}, classé parmi {ranking} en 2026. Flânez ensuite dans les rues du vieux Varna, entre bâtiments historiques, cafés indépendants et restaurants du quartier.",
+    "ranking": "les 100 meilleurs cafés du monde",
+    "maps": "Ouvrir dans Google Maps",
+    "mapAlt": "Plan de la vieille ville de Varna indiquant l’emplacement de Preslav Central Apartment et les sites d’intérêt à proximité.",
+    "sea": "Mer Noire",
+    "nearby": "À quelques minutes à pied",
+    "walksNote": "Et bien d’autres découvertes au fil des rues…",
+    "time": "≈ {minutes} min",
+    "places": {
+      "baths": "Thermes romains",
+      "opera": "Opéra de Varna",
+      "station": "Gare centrale",
+      "beach": "Plage centrale",
+      "cathedral": "Cathédrale de Varna",
+      "museum": "Musée archéologique",
+      "garden": "Jardin maritime",
+      "port": "Port de Varna"
+    },
+    "footer": "37, rue Preslav · Varna, Bulgarie"
+  },
+  "copyright": "© {year} {name}. Tous droits réservés.",
+  "descriptions": {
+    "all": "À gauche, la chambre s’ouvre sur un balcon qui surplombe la cour arrière. À droite, le couloir mène à la cuisine et au salon, qui donne sur la rue.",
+    "plan": "La salle d’eau se trouve en face de l’entrée. La deuxième chambre et son balcon, en grisé sur le plan, ne sont pas accessibles aux voyageurs.",
+    "living": "Le salon donne sur la rue. Il comprend un canapé-lit, un fauteuil de lecture jaune et une guitare près de l’entrée de la cuisine.",
+    "bedroom": "La chambre dispose d’un lit double, d’une armoire à portes miroir et d’un coin lecture au calme près du balcon.",
+    "kitchen": "Quatre chaises bleu canard entourent la table. Les deux foyers de la plaque de cuisson sont placés l’un derrière l’autre, et l’évier se trouve près de l’angle du plan de travail.",
+    "bathroom": "La salle d’eau est habillée de carrelage clair effet marbre, avec une douche à l’italienne et un miroir rétroéclairé au-dessus de la vasque.",
+    "balcony": "La chambre s’ouvre sur un balcon carrelé avec vue sur les arbres de la cour arrière.",
+    "entrance": "Vous pouvez laisser vos chaussures près du banc dans le couloir en L. La salle d’eau se trouve en face et la porte de la chambre sur votre gauche."
+  },
+  "photos": {
+    "5505": {
+      "title": "Cuisine",
+      "alt": "Table en chêne et chaises bleu canard dans la cuisine équipée"
+    },
+    "5508": {
+      "title": "Coin repas",
+      "alt": "Table pour quatre avec réfrigérateur, four et lave-vaisselle à l’arrière-plan"
+    },
+    "5520": {
+      "title": "Salon et coin repas",
+      "alt": "Canapé et guitare près de la grande ouverture sur la cuisine"
+    },
+    "5535": {
+      "title": "Douche",
+      "alt": "Douchette à main, fenêtre en hauteur et grands carreaux muraux"
+    },
+    "5538": {
+      "title": "Salle d’eau",
+      "alt": "Vasque, meuble de rangement, miroir éclairé et toilettes"
+    },
+    "5541": {
+      "title": "Salle d’eau",
+      "alt": "Douche à l’italienne et miroir éclairé dans la salle d’eau au carrelage effet marbre"
+    },
+    "5544": {
+      "title": "Chambre",
+      "alt": "Lit double avec un plaid bleu près de la porte-fenêtre donnant sur le balcon"
+    },
+    "5553": {
+      "title": "Coin lecture",
+      "alt": "Fauteuil et table d’appoint dans un recoin près de la fenêtre de la chambre"
+    },
+    "5556": {
+      "title": "Lit double",
+      "alt": "Coussins bleus sur le lit double et affiche représentant une voiture au-dessus du lit"
+    },
+    "5559": {
+      "title": "Chambre",
+      "alt": "Armoire, commode et coin lecture face au lit"
+    },
+    "5562": {
+      "title": "Entrée",
+      "alt": "Banc en bois, patères et rangements près de la porte d’entrée"
+    },
+    "5568": {
+      "title": "Couloir",
+      "alt": "Miroir dans le couloir et portes en bois menant à la cuisine et à la chambre"
+    },
+    "5571": {
+      "title": "Vue sur la rue",
+      "alt": "Rue bordée d’arbres et façades pastel dans la vieille ville de Varna"
+    },
+    "5573": {
+      "title": "Balcon privé",
+      "alt": "Balcon étroit et carrelé avec garde-corps en métal et vue sur les arbres"
+    },
+    "5575": {
+      "title": "Salon",
+      "alt": "Canapé capitonné et fauteuil jaune baignés de lumière grâce aux grandes fenêtres"
+    },
+    "5578": {
+      "title": "Salon",
+      "alt": "Guitare acoustique, téléviseur et parquet à bâtons rompus dans le salon"
+    },
+    "5581": {
+      "title": "Canapé-lit",
+      "alt": "Canapé-lit capitonné et fauteuil de lecture sous des tableaux encadrés"
+    },
+    "5585": {
+      "title": "Fauteuil de lecture",
+      "alt": "Fauteuil jaune à oreilles et lampadaire"
+    },
+    "5588": {
+      "title": "Guitare",
+      "alt": "Guitare acoustique dans le salon"
+    },
+    "5592": {
+      "title": "Coin café",
+      "alt": "Cafetière à dosettes et bouilloire sur le plan de travail de la cuisine"
+    },
+    "5603": {
+      "title": "Lave-linge",
+      "alt": "Lave-linge à hublot intégré dans un placard de la cuisine"
+    },
+    "5609": {
+      "title": "Lampe de chevet",
+      "alt": "Lampe de chevet noire près du lit double"
+    },
+    "5633": {
+      "title": "Rue Preslav",
+      "alt": "Façade de l’immeuble où se trouve l’appartement, dans la rue Preslav bordée d’arbres à Varna"
+    },
+    "5634": {
+      "title": "Le quartier",
+      "alt": "Rue et commerces de proximité au pied de l’immeuble"
+    }
+  }
+}

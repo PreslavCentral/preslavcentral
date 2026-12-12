@@ -8,9 +8,10 @@ import ro from "./ro.json";
 import uk from "./uk.json";
 import pl from "./pl.json";
 import tr from "./tr.json";
+import fr from "./fr.json";
 
 const dictionaries = {
-  en, bg, de, ru, ro, uk, pl, tr,
+  en, bg, de, ru, ro, uk, pl, tr, fr,
 } satisfies Record<Language, typeof en>;
 
 const faqGroups = [

@@ -30,7 +30,7 @@ Edit the JSON dictionaries in `app/i18n/` together. English defines the keys. Ea
 
 ## Search and link previews
 
-The default export uses `https://preslavcentral.com` for public URLs. For another host, set `SITE_URL` to the public address including the same subdirectory used for `NEXT_PUBLIC_BASE_PATH`. The build normalizes public metadata to HTTPS. The language selector at `/` points to `/en/` as its canonical page. The eight explicit language pages each have their own canonical link.
+The default export uses `https://preslavcentral.com` for public URLs. For another host, set `SITE_URL` to the public address including the same subdirectory used for `NEXT_PUBLIC_BASE_PATH`. The build normalizes public metadata to HTTPS. The language selector at `/` points to `/en/` as its canonical page. Each language page has its own canonical link.
 
 The export includes `robots.txt`, `sitemap.xml` with language and image entries, and `preslav-central-varna.jpg`, the 1200 × 630 sharing card rendered from the first slide, logo and local font. The card needs no server or external image service. The structured data links each localized page to the same apartment and website.
 
