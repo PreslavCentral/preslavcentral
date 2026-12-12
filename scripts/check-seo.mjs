@@ -62,6 +62,14 @@ for (const file of originals) {
 }
 const photoUrls = originals.map(file => home + "photos/" + file);
 
+for (const file of readdirSync("out/previews")) {
+  const dimensions = await sharp("out/previews/" + file).metadata();
+  assert.equal(dimensions.format, "webp", file);
+  assert.ok(file.endsWith(`-${dimensions.width}.webp`), file);
+  if (file.includes("-portrait-")) assert.equal(dimensions.height, dimensions.width * 1.5, file);
+  images.set(prefix + "/previews/" + file, dimensions);
+}
+
 const xml = read("out/sitemap.xml");
 new SaxesParser({ xmlns: true }).write(xml).close();
 const sitemap = load(xml, { xml: true });
@@ -223,15 +231,27 @@ function checkPage(path, code) {
     assert.ok(attribs.sizes && attribs.srcset?.includes(" 320w"), "Missing thumbnail variant for " + attribs.src);
   }
   assert.ok($("main img").length > 0);
+  const mobile = "#overview picture source";
+  const cover = "#overview picture img";
+  const mobileMedia = field(mobile, "media");
+  const preloads = $('link[rel="preload"][as="image"][fetchpriority="high"]');
+  assert.equal(preloads.length, 2, path);
+  for (const [selector, media] of [[mobile, mobileMedia], [cover, "not all and " + mobileMedia]]) {
+    const preload = preloads.filter((_, link) => link.attribs.media === media);
+    assert.equal(preload.attr("imagesrcset"), field(selector, "srcset"), path);
+    assert.equal(preload.attr("imagesizes"), field(selector, "sizes"), path);
+  }
   $("img").each((_, el) => {
-    const { src, alt, width, height, srcset } = el.attribs;
+    const { src, alt, width, height } = el.attribs;
     const image = images.get(src);
     assert.ok(image, "Missing image " + src);
     assert.equal(+width, image.width, src);
     assert.equal(+height, image.height, src);
     const decorative = $(el).closest(".hero-thumbs button[aria-label]").length > 0;
     assert.ok(alt?.trim() || (decorative && alt === ""), "Missing alt text on " + src);
-    if (srcset) for (const candidate of srcset.split(",")) {
+  });
+  $("[srcset]").each((_, el) => {
+    for (const candidate of el.attribs.srcset.split(",")) {
       const [url, size] = candidate.trim().split(/\s+/);
       assert.ok(images.has(url) && images.get(url).width + "w" === size, candidate);
     }

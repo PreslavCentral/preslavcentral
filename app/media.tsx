@@ -7,30 +7,24 @@ import {
 } from "lucide-react";
 import { galleryTiles, imagePath, numberLabel, photos, slides, wrap, type Photo } from "./apartment";
 import { Heading, useMessages } from "./i18n/messages";
+import {
+  landscapeSizes, landscapeSources, portraitMedia, portraitSizes, portraitSources,
+  previewPath, thumbWidth, tileSources,
+} from "./previews/variants";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const slideInterval = 5000;
-const heroSizes = "(max-width: 760px) 145vh, 100vw";
 
-function photoSources(photo: Photo) {
-  return `${imagePath(photo, "-sm")} 320w, ${imagePath(photo, "-md")} 980w, ${imagePath(photo)} ${photo.width}w`;
-}
-
-export function Picture({ photo, sizes, priority = "auto" }: {
-  photo: Photo;
-  sizes: string;
-  priority?: "high" | "low" | "auto";
-}) {
+function Picture({ photo, sizes }: { photo: Photo; sizes?: string }) {
   const messages = useMessages();
   return (
     <img
       alt={messages.photos[photo.id].alt}
       src={imagePath(photo)}
       width={photo.width} height={photo.height}
-      srcSet={photoSources(photo)}
-      sizes={sizes}
-      loading={priority === "auto" ? "lazy" : "eager"}
-      fetchPriority={priority}
+      srcSet={sizes ? tileSources(photo) : `${imagePath(photo, "-sm")} 320w`}
+      sizes={sizes ?? "80px"}
+      loading="lazy"
       draggable="false"
     />
   );
@@ -84,25 +78,42 @@ export function Hero({ open, modalOpen }: ShowPhoto & { modalOpen: boolean }) {
   const photo = slides[index];
 
   useEffect(() => {
-    if (!rotating) return;
+    // During a crossfade both slides are mounted. Only time the incoming one.
+    const current = section.current?.querySelector<HTMLImageElement>(`img[data-slide="${index}"]`);
+    if (!rotating || !current) return;
     const next = wrap(index + 1, slides.length);
     let timer: number | undefined;
+    let warmup: number | undefined;
 
-    function schedule() {
+    function cancel() {
       window.clearTimeout(timer);
-      if (document.hidden) return;
-      // Warm only the next responsive image, without competing with the cover.
+      window.clearTimeout(warmup);
+    }
+
+    function warmNext() {
+      const portrait = window.matchMedia(portraitMedia).matches;
       const image = new Image();
       image.fetchPriority = "low";
-      image.sizes = heroSizes;
-      image.srcset = photoSources(slides[next]);
+      image.sizes = portrait ? portraitSizes : landscapeSizes;
+      image.srcset = portrait ? portraitSources(slides[next]) : landscapeSources(slides[next]);
+    }
+
+    function schedule() {
+      cancel();
+      if (document.hidden || !current?.complete) return;
+      // Give the current slide and the heading priority before fetching another photo.
+      warmup = window.setTimeout(warmNext, 1500);
       timer = window.setTimeout(() => setIndex(next), slideInterval);
     }
 
     schedule();
+    current.addEventListener("load", schedule);
+    current.addEventListener("error", schedule);
     document.addEventListener("visibilitychange", schedule);
     return () => {
-      window.clearTimeout(timer);
+      cancel();
+      current.removeEventListener("load", schedule);
+      current.removeEventListener("error", schedule);
       document.removeEventListener("visibilitychange", schedule);
     };
   }, [index, rotating]);
@@ -117,12 +128,17 @@ export function Hero({ open, modalOpen }: ShowPhoto & { modalOpen: boolean }) {
       <div className="hero-images">
         <AnimatePresence initial={false}>
           <motion.div key={photo.id} className="hero-slide"
-            style={{ background: `center / cover url("${imagePath(photo, "-sm")}")` }}
+            style={{ backgroundImage: `url("${previewPath(photo, thumbWidth)}")` }}
             initial={{ opacity: 0, scale: reduced ? 1 : 1.045 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ opacity: { duration: 0.62 }, scale: { duration: 1.25, ease } }}>
-            <Picture photo={photo} sizes={heroSizes} priority="high" />
+            <picture>
+              <source media={portraitMedia} srcSet={portraitSources(photo)} sizes={portraitSizes} />
+              <img data-slide={index} alt={captions[photo.id].alt} src={imagePath(photo)}
+                width={photo.width} height={photo.height} srcSet={landscapeSources(photo)} sizes={landscapeSizes}
+                fetchPriority="high" loading="eager" draggable="false" />
+            </picture>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -130,8 +146,8 @@ export function Hero({ open, modalOpen }: ShowPhoto & { modalOpen: boolean }) {
       <div className="hero-copy">
         <p className="eyebrow hero-eyebrow appear"><MapPin size={17} /> {hero.place}</p>
         <h1>
-          <span className="appear">Preslav Central</span>{" "}
-          <em className="appear">Apartment</em>
+          <span>Preslav Central</span>{" "}
+          <em>Apartment</em>
         </h1>
         <ul className="facts appear">
           <li><UsersRound />{hero.guests}</li>
@@ -164,7 +180,10 @@ export function Hero({ open, modalOpen }: ShowPhoto & { modalOpen: boolean }) {
           {slides.map((item, i) => (
             <button key={item.id} aria-pressed={index === i} aria-label={`${gallery.show} · ${captions[item.id].title}`}
               onClick={() => setIndex(i)}>
-              <img src={imagePath(item, "-sm")} width={320} height={item.width > item.height ? 213 : 480} alt="" draggable="false" />
+              <img src={previewPath(item, thumbWidth)} width={thumbWidth} height={Math.round(thumbWidth * item.height / item.width)}
+                srcSet={`${previewPath(item, thumbWidth)} ${thumbWidth}w, ${imagePath(item, "-sm")} 320w`}
+                sizes="(max-width: 760px) calc(18vw - 10px), (max-width: 960px) 7.5vw, clamp(74px, 6.8vw, 125px)"
+                fetchPriority="low" alt="" draggable="false" />
               {index === i && <motion.span layoutId="selected-photo" transition={{ duration: .36, ease }} />}
             </button>
           ))}
@@ -194,7 +213,7 @@ export function Gallery({ open }: ShowPhoto) {
           return (
             <button key={photo.id} className="tile" onClick={() => open(photo)}
               aria-label={`${gallery.view} · ${rooms[photo.room]}`}>
-              <Picture photo={photo} sizes={index === 0 ? "(max-width: 760px) 94vw, 46vw" : "(max-width: 760px) 46vw, 23vw"} />
+              <Picture photo={photo} sizes={index === 0 ? "(max-width: 760px) 92vw, min(60vw, 950px)" : "(max-width: 760px) 50vw, min(30vw, 470px)"} />
               <span>{rooms[photo.room]}</span>
             </button>
           );
@@ -302,7 +321,7 @@ export function Lightbox({ photo, select, close }: {
           {photos.map((item, i) => (
             <button key={item.id} aria-label={`${gallery.photo} ${i + 1}, ${captions[item.id].title}`}
               aria-pressed={index === i} tabIndex={index === i ? 0 : -1} onClick={() => select(item)}>
-              <Picture photo={item} sizes="80px" />
+              <Picture photo={item} />
             </button>
           ))}
         </div>

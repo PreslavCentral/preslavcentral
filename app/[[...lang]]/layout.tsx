@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource-variable/dm-sans";
-import "@fontsource-variable/newsreader/standard.css";
-import "@fontsource-variable/newsreader/standard-italic.css";
+import "@fontsource-variable/newsreader/wght.css";
+import "@fontsource-variable/newsreader/wght-italic.css";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/lora";
 import "@fontsource-variable/lora/wght-italic.css";
 import "../globals.css";
 import { getMessages } from "../i18n/dictionaries";
 import { slides } from "../apartment";
+import { landscapeSizes, landscapeSources, portraitMedia, portraitSizes, portraitSources } from "../previews/variants";
 import { property } from "../property";
 import { alternates, card, locales, pageUrl } from "../site";
 import { defaultLanguage, languages, languagePath } from "../i18n/languages";
@@ -67,6 +68,10 @@ export default async function Layout({ children, params }: Route & { children: R
     <html lang={getLanguage(route)}>
       <head>
         {!route.lang?.length && <script id="choose-language" dangerouslySetInnerHTML={{ __html: chooseLanguage }} />}
+        <link rel="preload" as="image" fetchPriority="high" media={portraitMedia}
+          imageSrcSet={portraitSources(slides[0])} imageSizes={portraitSizes} />
+        <link rel="preload" as="image" fetchPriority="high" media={`not all and ${portraitMedia}`}
+          imageSrcSet={landscapeSources(slides[0])} imageSizes={landscapeSizes} />
       </head>
       <body>{children}</body>
     </html>
