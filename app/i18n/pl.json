@@ -14,7 +14,7 @@
     "terrace": "Dwa prywatne balkony",
     "bedroom": "Główna sypialnia",
     "balcony": "Pierwszy balkon",
-    "overview": "Okna salonu wychodzą na ulicę. Każda sypialnia ma własny balkon. Z balkonu głównej sypialni widać podwórze.",
+    "overview": "Witaj w apartamencie z dwiema sypialniami na Starym Mieście w Warnie. Odstaw walizki i poczuj się jak w domu.",
     "plan": "Łazienka znajduje się naprzeciwko wejścia. Z korytarza można wejść do obu sypialni. Na drugi balkon wychodzi się wyłącznie z drugiej sypialni.",
     "faq": {
       "sleeping": "W apartamencie są dwie oddzielne sypialnie oraz rozkładana sofa w salonie.",
@@ -259,14 +259,14 @@
   },
   "copyright": "© {year} {name}. Wszelkie prawa zastrzeżone.",
   "descriptions": {
-    "all": "Po lewej stronie jest sypialnia z balkonem od strony podwórza. Po prawej korytarz prowadzi do kuchni i salonu z widokiem na ulicę.",
+    "all": "Witaj w przestronnym apartamencie na Starym Mieście w Warnie. Odstaw walizki i poczuj się jak w domu.",
     "plan": "Łazienka jest naprzeciwko wejścia. Zakreskowana druga sypialnia i przylegający do niej balkon są zamknięte dla gości.",
-    "living": "Okna salonu wychodzą na ulicę. W salonie znajdziesz rozkładaną sofę, żółty fotel do czytania i gitarę przy wejściu do kuchni.",
-    "bedroom": "Podwójne łóżko, szafa z lustrem i zaciszny kącik do czytania przy balkonie.",
-    "kitchen": "Przy stole stoją cztery turkusowe krzesła. Dwa pola grzewcze są ustawione jedno za drugim, a zlew znajduje się przy narożniku blatu.",
-    "bathroom": "Jasne płytki imitujące marmur, prysznic bez brodzika i podświetlane lustro nad umywalką.",
-    "balcony": "Z sypialni wychodzi się na wyłożony płytkami balkon z widokiem na drzewa na podwórzu.",
-    "entrance": "Zostaw buty przy ławce w przedpokoju w kształcie litery L. Na wprost jest łazienka, a po lewej drzwi do sypialni."
+    "living": "Gdy na ulicy Preslav zapada zmrok, rozsiądź się na kanapie w przestronnym salonie i włącz ulubiony serial.",
+    "bedroom": "Po dniu nad morzem wskocz pod kołdrę i pozwól sobie na zasłużony odpoczynek w podwójnym łóżku.",
+    "kitchen": "Przygotuj ulubione danie i zasiądź z bliskimi do wspólnego stołu.",
+    "bathroom": "Zacznij dzień od ciepłego prysznica i przygotuj się do wyjścia we własnym tempie.",
+    "balcony": "Wypij poranną kawę na balkonie z widokiem na podwórze i poczuj delikatny powiew wiatru.",
+    "entrance": "Załóż buty i przygotuj się na zwiedzanie Warny."
   },
   "photos": {
     "5505": {

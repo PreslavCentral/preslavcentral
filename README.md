@@ -43,7 +43,7 @@ The export includes `robots.txt`, `sitemap.xml` with language and image entries,
 - Each language uses `{guests}` for capacity and `{area}` for square metres. The build chooses the appropriate singular or plural labels for the headline counts.
 - Each full-size photo under `public/photos/` has a 320 px thumbnail and a 980 px medium version. The static route in `app/previews/[file]/route.ts` uses Sharp to generate smaller slideshow thumbnails, phone crops and additional gallery sizes from the originals during export. The full-screen gallery always uses the originals. The fonts are bundled by Next.js through Fontsource.
 - `app/model/plan.ts` follows the owner's layout sketch, with the entrance at the bottom. It defines the walls, openings, floors and balconies. `app/model/apartment.ts` places the furniture using the sketch and listing photos. All dimensions are approximate.
-- `app/model/viewer.ts` defines the camera angles and controls. Select **Floor plan** to see the apartment from above. Drag or use the arrow keys to rotate, zoom with plus and minus or reset with Home. Browsers without WebGL show photos.
+- `app/model/viewer.ts` defines the camera angles and controls. Drag or use the arrow keys to rotate, zoom with plus and minus or reset with Home. Browsers without WebGL show photos. To restore the hidden **Floor plan** button, set `showFloorPlan` to `true` in `app/tour.tsx`.
 
 ### Neighbourhood map
 

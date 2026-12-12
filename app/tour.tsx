@@ -9,6 +9,7 @@ import { property } from "./property";
 
 export type View = "all" | "plan" | Room;
 
+const showFloorPlan = false;
 const views: View[] = ["all", "plan", "living", "bedroom", "kitchen", "bathroom", "balcony", "entrance"];
 
 export default function Tour({ open }: { open: (photo: Photo) => void }) {
@@ -55,7 +56,7 @@ export default function Tour({ open }: { open: (photo: Photo) => void }) {
           <p className="eyebrow"><Box size={18} /> {tour.eyebrow}</p>
           <Heading text={tour.title} />
           <div className="room-choices" aria-label={tour.viewpoint}>
-            {views.filter(id => status !== "fallback" || id !== "plan").map(id => (
+            {views.filter(id => id !== "plan" || (showFloorPlan && status !== "fallback")).map(id => (
               <button key={id} aria-pressed={id === view} onClick={() => focus(id)}
                 disabled={status === "loading"}>
                 {id === "plan" && <PanelsTopLeft size={16} aria-hidden="true" />}{rooms[id]}

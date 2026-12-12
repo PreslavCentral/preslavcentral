@@ -14,7 +14,7 @@
     "terrace": "Două balcoane private",
     "bedroom": "Dormitor principal",
     "balcony": "Primul balcon",
-    "overview": "Sufrageria are vedere spre stradă. Fiecare dormitor are balcon propriu, iar cel al dormitorului principal dă spre curtea din spate.",
+    "overview": "Lasă bagajele și simte-te ca acasă în acest apartament cu două dormitoare din centrul vechi al Varnei.",
     "plan": "Baia este în fața intrării. Din hol se intră în ambele dormitoare. La al doilea balcon se ajunge doar prin al doilea dormitor.",
     "faq": {
       "sleeping": "Apartamentul are două dormitoare separate și o canapea extensibilă în sufragerie.",
@@ -259,14 +259,14 @@
   },
   "copyright": "© {year} {name}. Toate drepturile rezervate.",
   "descriptions": {
-    "all": "În stânga este dormitorul cu balcon spre curtea din spate. La dreapta, holul duce la bucătărie și la sufrageria cu vedere spre stradă.",
+    "all": "Lasă bagajele și simte-te ca acasă în acest apartament spațios din centrul vechi al Varnei.",
     "plan": "Baia este chiar în fața intrării. Al doilea dormitor și balconul său, marcate prin hașuri, sunt închise pentru oaspeți.",
-    "living": "Sufrageria are vedere spre stradă. Aici găsești o canapea extensibilă, un fotoliu galben pentru citit și o chitară lângă intrarea în bucătărie.",
-    "bedroom": "Un pat dublu, un dulap cu oglindă și un colț liniștit pentru citit lângă balcon.",
-    "kitchen": "În jurul mesei sunt patru scaune turcoaz. Cele două zone de gătit sunt una în spatele celeilalte, iar chiuveta este aproape de colțul blatului.",
-    "bathroom": "Plăci deschise la culoare cu aspect de marmură, duș fără prag și oglindă iluminată deasupra lavoarului.",
-    "balcony": "Din dormitor ieși pe un balcon cu pardoseală din gresie și vedere spre copacii din curtea din spate.",
-    "entrance": "Lasă pantofii lângă banca din holul în formă de L. Baia este în față, iar ușa dormitorului se află în stânga."
+    "living": "Când se lasă seara pe strada Preslav, întinde-te pe canapeaua din sufrageria spațioasă și urmărește serialul preferat.",
+    "bedroom": "După o zi la mare, cuibărește-te în patul dublu și bucură-te de o odihnă binemeritată.",
+    "kitchen": "Pregătește mâncarea ta preferată și savureaz-o la masă alături de cei dragi.",
+    "bathroom": "Începe ziua cu un duș cald și pregătește-te în ritmul tău.",
+    "balcony": "Savurează-ți cafeaua de dimineață în adierea ușoară a vântului, pe balconul cu vedere spre curtea din spate.",
+    "entrance": "Încalță-te și pregătește-te să descoperi Varna."
   },
   "photos": {
     "5505": {

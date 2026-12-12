@@ -14,7 +14,7 @@
     "terrace": "İki özel balkon",
     "bedroom": "Ana yatak odası",
     "balcony": "Birinci balkon",
-    "overview": "Salon sokağa bakar. İki yatak odasının da kendi balkonu vardır. Ana yatak odasının balkonu arka bahçeye bakar.",
+    "overview": "Valizlerinizi bırakın ve Varna’nın tarihî merkezindeki bu iki yatak odalı dairede kendinizi evinizde hissedin.",
     "plan": "Banyo girişin tam karşısındadır. Her iki yatak odasına da koridordan girilir. İkinci balkona yalnızca ikinci yatak odasından çıkılır.",
     "faq": {
       "sleeping": "İki ayrı yatak odası ve salonda açılır bir kanepe var.",
@@ -259,14 +259,14 @@
   },
   "copyright": "© {year} {name}. Tüm hakları saklıdır.",
   "descriptions": {
-    "all": "Solda, balkonu arka bahçeye bakan yatak odası yer alır. Sağdaki koridor mutfağa ve sokağa bakan salona açılır.",
+    "all": "Valizlerinizi bırakın ve Varna’nın tarihî merkezindeki bu ferah dairede kendinizi evinizde hissedin.",
     "plan": "Banyo girişin tam karşısındadır. Planda taralı görünen ikinci yatak odası ve balkonu misafirlerin kullanımına kapalıdır.",
-    "living": "Salon sokağa bakar. Burada açılır kanepe, sarı bir okuma koltuğu ve mutfak girişinde bir gitar bulunur.",
-    "bedroom": "Çift kişilik yatak, aynalı gardırop ve balkonun yanında sessiz bir okuma köşesi.",
-    "kitchen": "Masanın etrafında dört turkuaz sandalye var. Ocağın iki gözü önlü arkalı, lavabo ise tezgâhın köşesine yakın.",
-    "bathroom": "Açık renkli mermer görünümlü fayanslar, eşiksiz duş ve lavabonun üzerinde arkadan aydınlatmalı ayna.",
-    "balcony": "Yatak odasından arka bahçedeki ağaçlara bakan, zemini fayans kaplı balkona çıkabilirsiniz.",
-    "entrance": "Ayakkabılarınızı L şeklindeki antrede bankın yanına bırakın. Banyo karşınızda, yatak odasının kapısı solda."
+    "living": "Preslav Caddesi’nde akşam olurken geniş salondaki kanepeye uzanın ve en sevdiğiniz diziyi açın.",
+    "bedroom": "Deniz kenarında geçen bir günün ardından çift kişilik yatağa uzanın ve günün yorgunluğunu atın.",
+    "kitchen": "Sevdiğiniz bir yemeği hazırlayın, sonra sofrada hep birlikte tadını çıkarın.",
+    "bathroom": "Güne ılık bir duşla başlayın ve acele etmeden hazırlanın.",
+    "balcony": "Arka bahçeye bakan balkonda sabah kahvenizi yudumlarken hafif esintinin tadını çıkarın.",
+    "entrance": "Ayakkabılarınızı giyin ve Varna’yı keşfetmeye hazırlanın."
   },
   "photos": {
     "5505": {

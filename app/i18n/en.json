@@ -14,7 +14,7 @@
     "terrace": "Two private balconies",
     "bedroom": "Main bedroom",
     "balcony": "Main balcony",
-    "overview": "The living room faces the street. Each bedroom has its own balcony, and the main bedroom’s balcony overlooks the backyard.",
+    "overview": "Set down your bags and make yourself at home in this two-bedroom apartment in Varna’s Old Town.",
     "plan": "The bathroom faces the entrance. Both bedrooms open off the hall, and the second balcony is accessible only through the second bedroom.",
     "faq": {
       "sleeping": "There are two separate bedrooms and a sofa bed in the living room.",
@@ -259,14 +259,14 @@
   },
   "copyright": "© {year} {name}. All rights reserved.",
   "descriptions": {
-    "all": "On the left, the bedroom opens onto a balcony overlooking the backyard. To the right, the hall leads to the kitchen and the street-facing living room.",
+    "all": "Set down your bags and make yourself at home in this spacious apartment in Varna’s Old Town.",
     "plan": "The bathroom is straight ahead from the entrance. The shaded second bedroom and its balcony are closed to guests.",
-    "living": "The living room faces the street. There’s a sofa bed, a yellow reading chair and a guitar by the kitchen doorway.",
-    "bedroom": "A double bed, a mirrored wardrobe and a quiet reading nook beside the balcony.",
-    "kitchen": "Four teal chairs surround the dining table. The two cooking rings sit one behind the other, with the sink near the corner.",
-    "bathroom": "Light marble-effect tiles, a walk-in shower and a backlit mirror above the vanity.",
-    "balcony": "The bedroom opens onto a tiled balcony overlooking the trees in the backyard.",
-    "entrance": "Leave your shoes by the bench in the L-shaped hall. The bathroom is ahead, and the bedroom door is on your left."
+    "living": "As evening falls on Preslav Street, stretch out on the sofa in the spacious living room and put on your favourite show.",
+    "bedroom": "After a day by the sea, slip under the covers and enjoy a well-earned rest in the double bed.",
+    "kitchen": "Cook something you love and enjoy it together around the table.",
+    "bathroom": "Start the day with a warm shower and get ready at your own pace.",
+    "balcony": "Catch the morning breeze as you sip your coffee on the balcony overlooking the backyard.",
+    "entrance": "Slip on your shoes and get ready to explore Varna."
   },
   "photos": {
     "5505": {

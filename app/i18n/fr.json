@@ -14,7 +14,7 @@
     "terrace": "Deux balcons privés",
     "bedroom": "Chambre principale",
     "balcony": "Balcon principal",
-    "overview": "Le salon donne sur la rue. Chaque chambre a son propre balcon. Celui de la chambre principale donne sur la cour arrière.",
+    "overview": "Posez vos valises et faites comme chez vous dans cet appartement de deux chambres au cœur de la vieille ville de Varna.",
     "plan": "La salle d’eau se trouve en face de l’entrée. Le couloir dessert les deux chambres. Le second balcon est accessible uniquement depuis la deuxième chambre.",
     "faq": {
       "sleeping": "L’appartement dispose de deux chambres séparées et d’un canapé-lit dans le salon.",
@@ -259,14 +259,14 @@
   },
   "copyright": "© {year} {name}. Tous droits réservés.",
   "descriptions": {
-    "all": "À gauche, la chambre s’ouvre sur un balcon qui surplombe la cour arrière. À droite, le couloir mène à la cuisine et au salon, qui donne sur la rue.",
+    "all": "Posez vos valises et faites comme chez vous dans ce spacieux appartement au cœur de la vieille ville de Varna.",
     "plan": "La salle d’eau se trouve en face de l’entrée. La deuxième chambre et son balcon, en grisé sur le plan, ne sont pas accessibles aux voyageurs.",
-    "living": "Le salon donne sur la rue. Il comprend un canapé-lit, un fauteuil de lecture jaune et une guitare près de l’entrée de la cuisine.",
-    "bedroom": "La chambre dispose d’un lit double, d’une armoire à portes miroir et d’un coin lecture au calme près du balcon.",
-    "kitchen": "Quatre chaises bleu canard entourent la table. Les deux foyers de la plaque de cuisson sont placés l’un derrière l’autre, et l’évier se trouve près de l’angle du plan de travail.",
-    "bathroom": "La salle d’eau est habillée de carrelage clair effet marbre, avec une douche à l’italienne et un miroir rétroéclairé au-dessus de la vasque.",
-    "balcony": "La chambre s’ouvre sur un balcon carrelé avec vue sur les arbres de la cour arrière.",
-    "entrance": "Vous pouvez laisser vos chaussures près du banc dans le couloir en L. La salle d’eau se trouve en face et la porte de la chambre sur votre gauche."
+    "living": "Le soir tombe sur la rue Preslav. Installez-vous sur le canapé du grand salon pour regarder votre série préférée.",
+    "bedroom": "Après une journée au bord de la mer, glissez-vous sous la couette du lit double pour un repos bien mérité.",
+    "kitchen": "Préparez votre plat préféré, puis retrouvez-vous autour de la table pour le partager.",
+    "bathroom": "Commencez la journée par une douche bien chaude et préparez-vous à votre rythme.",
+    "balcony": "Savourez votre café du matin et profitez d’une légère brise sur le balcon qui donne sur la cour arrière.",
+    "entrance": "Enfilez vos chaussures et préparez-vous à découvrir Varna."
   },
   "photos": {
     "5505": {

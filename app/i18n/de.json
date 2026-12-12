@@ -14,7 +14,7 @@
     "terrace": "Zwei eigene Balkone",
     "bedroom": "Hauptschlafzimmer",
     "balcony": "Erster Balkon",
-    "overview": "Das Wohnzimmer liegt zur Straße hin. Beide Schlafzimmer haben einen eigenen Balkon. Der Balkon des Hauptschlafzimmers geht zum Hinterhof.",
+    "overview": "Stellen Sie Ihre Koffer ab und fühlen Sie sich in dieser Wohnung mit zwei Schlafzimmern in Warnas Altstadt wie zu Hause.",
     "plan": "Das Bad liegt gegenüber dem Eingang. Beide Schlafzimmer gehen vom Flur ab. Den zweiten Balkon erreichen Sie nur über das zweite Schlafzimmer.",
     "faq": {
       "sleeping": "Es gibt zwei separate Schlafzimmer und ein Schlafsofa im Wohnzimmer.",
@@ -259,14 +259,14 @@
   },
   "copyright": "© {year} {name}. Alle Rechte vorbehalten.",
   "descriptions": {
-    "all": "Links liegt das Schlafzimmer mit Balkon zum Hinterhof. Rechts führt der Flur zur Küche und zum Wohnzimmer mit Blick auf die Straße.",
+    "all": "Stellen Sie Ihre Koffer ab und fühlen Sie sich in dieser geräumigen Wohnung in Warnas Altstadt wie zu Hause.",
     "plan": "Das Bad liegt direkt gegenüber dem Eingang. Das schraffierte zweite Schlafzimmer und der dazugehörige Balkon sind für Gäste geschlossen.",
-    "living": "Das Wohnzimmer liegt zur Straße hin. Hier stehen ein Schlafsofa, ein gelber Lesesessel und eine Gitarre am Durchgang zur Küche.",
-    "bedroom": "Ein Doppelbett, ein Spiegelschrank und eine ruhige Leseecke am Balkon.",
-    "kitchen": "Vier blaugrüne Stühle stehen am Esstisch. Die beiden Kochfelder liegen hintereinander, die Spüle befindet sich nahe der Ecke.",
-    "bathroom": "Helle Fliesen in Marmoroptik, eine bodengleiche Dusche und ein hinterleuchteter Spiegel über dem Waschtisch.",
-    "balcony": "Vom Schlafzimmer gelangen Sie auf den gefliesten Balkon mit Blick auf die Bäume im Hinterhof.",
-    "entrance": "Stellen Sie Ihre Schuhe neben die Bank im L-förmigen Flur. Geradeaus liegt das Bad, links die Tür zum Schlafzimmer."
+    "living": "Draußen in der Preslav-Straße wird es Abend. Machen Sie es sich im großen Wohnzimmer mit Ihrer Lieblingsserie auf dem Sofa gemütlich.",
+    "bedroom": "Kuscheln Sie sich nach einem Tag am Meer ins Doppelbett und gönnen Sie sich eine wohlverdiente Pause.",
+    "kitchen": "Kochen Sie Ihr Lieblingsgericht und genießen Sie es gemeinsam am Esstisch.",
+    "bathroom": "Beginnen Sie den Tag mit einer warmen Dusche und machen Sie sich in aller Ruhe fertig.",
+    "balcony": "Genießen Sie beim Morgenkaffee auf dem Balkon die leichte Brise und den Blick in den Hinterhof.",
+    "entrance": "Schlüpfen Sie in Ihre Schuhe und machen Sie sich auf den Weg, um Warna zu erkunden."
   },
   "photos": {
     "5505": {
