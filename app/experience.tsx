@@ -8,7 +8,7 @@ import {
   WashingMachine, Waves, Wifi, X,
 } from "lucide-react";
 import { directions, getPhoto, providers, walkingDirections, type Photo } from "./apartment";
-import { cafe, walks } from "./nearby.json";
+import { cafe, coffeeRanking, walks } from "./nearby.json";
 import { Gallery, Hero, Lightbox, Modal, Picture } from "./media";
 import Tour from "./tour";
 import LanguageMenu from "./language-menu";
@@ -170,18 +170,23 @@ function Amenities() {
   );
 }
 
-function LinkedText({ text, marker, link }: {
+function LinkedText({ text, links }: {
   text: string;
-  marker: string;
-  link: { href: string; label: string; language?: string };
+  links: Record<string, { href: string; label: string; language?: string }>;
 }) {
   const { nav } = useMessages();
-  const [before, after] = text.split(marker);
-  if (after === undefined) return text;
-  return (
-    <>{before}<a href={link.href} hrefLang={link.language} target="_blank" rel="noopener noreferrer"
-      aria-label={`${link.label} · ${nav.newTab}`}>{link.label}</a>{after}</>
-  );
+  // Captured placeholder names alternate with the surrounding translated text.
+  return text.split(/\{(\w+)\}/).map((part, index) => {
+    if (index % 2 === 0) return part;
+    const link = links[part];
+    if (!link) return `{${part}}`;
+    return (
+      <a key={index} data-link={part} href={link.href} hrefLang={link.language}
+        target="_blank" rel="noopener noreferrer" aria-label={`${link.label} · ${nav.newTab}`}>
+        {link.label}
+      </a>
+    );
+  });
 }
 
 const walkIcons = {
@@ -200,7 +205,9 @@ function Location() {
       <div className="location-copy">
         <p className="eyebrow"><MapPin size={17} />{location.address}</p>
         <Heading text={location.title} />
-        <p className="prose"><LinkedText text={location.description} marker="{cafe}" link={cafe} /></p>
+        <p className="prose">
+          <LinkedText text={location.description} links={{ cafe, ranking: { ...coffeeRanking, label: location.ranking } }} />
+        </p>
         <a className="pill outline" href={directions} target="_blank" rel="noopener noreferrer">
           {location.maps}<span className="sr-only"> · {location.address} · {nav.newTab}</span> <ExternalLink />
         </a>
@@ -249,7 +256,7 @@ function Faq() {
                 {items.map(({ id, question, answer }) => (
                   <details key={id} name="faq">
                     <summary>{question}<span aria-hidden="true" /></summary>
-                    <p className="prose"><LinkedText text={answer} marker="{blueZone}" link={faq.blueZone} /></p>
+                    <p className="prose"><LinkedText text={answer} links={{ blueZone: faq.blueZone }} /></p>
                   </details>
                 ))}
               </div>
@@ -270,7 +277,7 @@ export default function Experience({ language, messages }: { language: Language;
 }
 
 function Apartment({ language }: { language: Language }) {
-  const { booking, location, nav, copyright } = useMessages();
+  const { introduction, booking, location, nav, copyright } = useMessages();
   const [modal, setModal] = useState<Photo | "book" | null>(null);
   const close = () => setModal(null);
   return (
@@ -278,6 +285,9 @@ function Apartment({ language }: { language: Language }) {
       <Header language={language} book={() => setModal("book")} />
       <main>
         <Hero open={setModal} />
+        <p className="wrap introduction">
+          <LinkedText text={introduction.description} links={{ street: introduction.street }} />
+        </p>
         <Gallery open={setModal} />
         <Tour open={setModal} />
         <Amenities />

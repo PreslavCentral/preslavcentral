@@ -60,6 +60,10 @@
     "explore": "3D-Rundgang",
     "gallery": "Zur Galerie"
   },
+  "introduction": {
+    "description": "Vom {name} im Herzen von Warnas Altstadt blicken Sie auf die historische {street}, einst die Hauptstraße der Stadt. Nur einen kurzen Spaziergang vom Zentralstrand und vom Meeresgarten entfernt, verbindet die Wohnung den Charme der Altstadt mit modernem Komfort. Ob Sie Urlaub machen, geschäftlich unterwegs sind oder von hier aus arbeiten – fühlen Sie sich in Warna wie zu Hause.",
+    "street": "Preslav-Straße"
+  },
   "gallery": {
     "heading": "Fotogalerie",
     "title": "Blick in die *Wohnung",
@@ -231,7 +235,8 @@
   "location": {
     "address": "Preslav-Straße 37, Warna",
     "title": "Zu Fuß durch die *Altstadt",
-    "description": "Starten Sie mit Spezialitätenkaffee und Brunch im {cafe} gleich die Straße hinunter. 2026 wurde es zu einem der 100 besten Cafés der Welt gekürt. In den Gassen von Warnas Altstadt entdecken Sie historische Gebäude, kleine unabhängige Cafés und lokale Restaurants.",
+    "description": "Starten Sie mit Spezialitätenkaffee und Brunch im {cafe} gleich die Straße hinunter. 2026 wurde es zu einem der {ranking} gekürt. In den Gassen von Warnas Altstadt entdecken Sie historische Gebäude, kleine unabhängige Cafés und lokale Restaurants.",
+    "ranking": "100 besten Cafés der Welt",
     "maps": "In Google Maps öffnen",
     "nearby": "Zu Fuß erreichbar",
     "time": "ca. {minutes} Min.",

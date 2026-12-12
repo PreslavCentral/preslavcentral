@@ -60,6 +60,10 @@
     "explore": "Spacer 3D",
     "gallery": "Galeria"
   },
+  "introduction": {
+    "description": "{name} mieści się w sercu Starego Miasta w Warnie. Z okien widać zabytkową {street}, niegdyś główną arterię miasta. Apartament łączy urok starej Warny z nowoczesnymi udogodnieniami, a od Plaży Centralnej i Parku Nadmorskiego dzieli go krótki spacer. Niezależnie od tego, czy jesteś na wakacjach, w podróży służbowej, czy pracujesz zdalnie, poczuj się w Warnie jak w domu.",
+    "street": "ulicę Preslav"
+  },
   "gallery": {
     "heading": "Galeria zdjęć",
     "title": "Wnętrze *apartamentu",
@@ -231,7 +235,8 @@
   "location": {
     "address": "ul. Preslav 37, Warna",
     "title": "Spacer po *Starym Mieście",
-    "description": "Zacznij dzień od kawy specialty i brunchu w {cafe}, kilka kroków dalej przy tej samej ulicy. W 2026 roku lokal znalazł się wśród 100 najlepszych kawiarni na świecie. Spacerując uliczkami Starego Miasta w Warnie, odkryjesz zabytkowe kamienice, niezależne kawiarnie i lokalne restauracje.",
+    "description": "Zacznij dzień od kawy specialty i brunchu w {cafe}, kilka kroków dalej przy tej samej ulicy. W 2026 roku lokal znalazł się wśród {ranking}. Spacerując uliczkami Starego Miasta w Warnie, odkryjesz zabytkowe kamienice, niezależne kawiarnie i lokalne restauracje.",
+    "ranking": "100 najlepszych kawiarni na świecie",
     "maps": "Otwórz w Mapach Google",
     "nearby": "W zasięgu spaceru",
     "time": "ok. {minutes} min",

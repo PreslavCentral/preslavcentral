@@ -3,6 +3,10 @@
     "label": "43.12 Café",
     "href": "https://4312.coffee/preslav"
   },
+  "coffeeRanking": {
+    "href": "https://theworlds100bestcoffeeshops.com/top-100-coffee-shops/",
+    "language": "en"
+  },
   "walks": {
     "baths": { "destination": "Roman Thermae, Varna, Bulgaria", "minutes": 4 },
     "opera": { "destination": "Varna State Opera, Varna, Bulgaria", "minutes": 5 },

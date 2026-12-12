@@ -60,6 +60,10 @@
     "explore": "3D tur",
     "gallery": "Fotoğraflar"
   },
+  "introduction": {
+    "description": "Varna’nın Eski Şehir bölgesinin kalbinde yer alan {name}, bir zamanlar şehrin ana yolu olan tarihî {street}’ne bakar. Merkez Plajı’na ve Deniz Bahçesi’ne kısa bir yürüyüş mesafesindeki daire, eski şehrin dokusunu modern yaşamın konforuyla buluşturur. İster tatil ister iş için gelin, ister uzaktan çalışın, Varna’da kendinizi evinizde hissedin.",
+    "street": "Preslav Caddesi"
+  },
   "gallery": {
     "heading": "Fotoğraf galerisi",
     "title": "Dairenin *içinde",
@@ -231,7 +235,8 @@
   "location": {
     "address": "Preslav Caddesi 37, Varna",
     "title": "Eski Şehir’de *yürüyüş",
-    "description": "Güne aynı caddenin biraz ilerisindeki {cafe}’de nitelikli kahve ve brunch ile başlayın. Burası 2026’da dünyanın en iyi 100 kahve dükkânı arasına girdi. Varna’nın tarihi merkezinde dolaşırken eski yapıları, bağımsız kafeleri ve yerel restoranları keşfedin.",
+    "description": "Güne aynı caddenin biraz ilerisindeki {cafe}’de nitelikli kahve ve brunch ile başlayın. Burası 2026’da {ranking} arasına girdi. Varna’nın tarihi merkezinde dolaşırken eski yapıları, bağımsız kafeleri ve yerel restoranları keşfedin.",
+    "ranking": "dünyanın en iyi 100 kahve dükkânı",
     "maps": "Google Haritalar’da aç",
     "nearby": "Yürüme mesafesinde",
     "time": "≈ {minutes} dk.",

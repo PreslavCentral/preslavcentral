@@ -60,6 +60,10 @@
     "explore": "Tur 3D",
     "gallery": "Vezi galeria"
   },
+  "introduction": {
+    "description": "În inima centrului vechi al Varnei, {name} are vedere spre {street}, odinioară principala arteră a orașului. La doar câteva minute de mers pe jos de Plaja Centrală și de Grădina Mării, apartamentul îmbină farmecul orașului vechi cu tot confortul modern. Fie că ești în vacanță, călătorești în interes de serviciu sau lucrezi de la distanță, simte-te ca acasă în Varna.",
+    "street": "Strada Preslav"
+  },
   "gallery": {
     "heading": "Galerie foto",
     "title": "În interiorul *apartamentului",
@@ -231,7 +235,8 @@
   "location": {
     "address": "Strada Preslav 37, Varna",
     "title": "La pas prin *centrul vechi",
-    "description": "Începe dimineața cu o cafea de specialitate și un brunch la {cafe}, puțin mai jos pe aceeași stradă. În 2026, a intrat în topul celor mai bune 100 de cafenele din lume. Pe străduțele din centrul vechi al Varnei vei descoperi clădiri istorice, cafenele independente și restaurante locale.",
+    "description": "Începe dimineața cu o cafea de specialitate și un brunch la {cafe}, puțin mai jos pe aceeași stradă. În 2026, a intrat în {ranking}. Pe străduțele din centrul vechi al Varnei vei descoperi clădiri istorice, cafenele independente și restaurante locale.",
+    "ranking": "topul celor mai bune 100 de cafenele din lume",
     "maps": "Deschide în Google Maps",
     "nearby": "La câteva minute de mers pe jos",
     "time": "≈ {minutes} min",

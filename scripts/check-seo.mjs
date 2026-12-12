@@ -7,7 +7,7 @@ import sharp from "sharp";
 const read = path => readFileSync(path, "utf8");
 const json = path => JSON.parse(read(path));
 const settings = json("app/property.json");
-const { cafe, walks } = json("app/nearby.json");
+const { cafe, coffeeRanking, walks } = json("app/nearby.json");
 const codes = Object.keys(json("app/i18n/languages.json"));
 const prefix = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const site = new URL(process.env.SITE_URL || settings.siteUrl + prefix);
@@ -121,6 +121,14 @@ function checkPage(path, code) {
   }
 
   assert.equal(field("h1", "text"), settings.name);
+  const { introduction } = labels;
+  assert.equal(field(".introduction", "text"), fill(introduction.description).replace("{street}", introduction.street));
+  const street = ".introduction a";
+  const streetLanguage = field(street, "hreflang");
+  assert.ok([code, "en"].includes(streetLanguage), `Unexpected street guide language in ${path}`);
+  assert.equal(field(street, "href"), `https://visit.varna.bg/${streetLanguage}/ulica_preslav.html`);
+  assert.equal(field(street, "text"), introduction.street);
+  assert.equal(field(street, "target"), "_blank");
   const rooms = open ? 2 : 1;
   const counts = $(".facts li").toArray().map(el => parseInt($(el).text(), 10));
   assert.deepEqual(counts, [settings.maxGuests, rooms, settings.bathrooms], "Guest and room counts in " + path);
@@ -130,9 +138,14 @@ function checkPage(path, code) {
 
   // Walking times and destinations must match in the exported street guide for every language.
   const { location } = labels;
-  assert.equal(field("#location .prose", "text"), location.description.replace("{cafe}", cafe.label));
-  assert.equal(field("#location .prose a", "href"), cafe.href);
-  assert.equal(field("#location .prose a", "text"), cafe.label);
+  assert.equal(field("#location .prose", "text"),
+    location.description.replace("{cafe}", cafe.label).replace("{ranking}", location.ranking));
+  for (const [url, label] of [[cafe.href, cafe.label], [coffeeRanking.href, location.ranking]]) {
+    const selector = `#location .prose a[href="${url}"]`;
+    assert.equal(field(selector, "text"), label);
+    assert.equal(field(selector, "target"), "_blank");
+    assert.equal(field(selector, "aria-label"), `${label} · ${labels.nav.newTab}`);
+  }
   assert.equal(field("#location h3", "text"), location.nearby);
   const routes = $("#location li a").toArray();
   assert.equal(routes.length, Object.keys(walks).length, path);

@@ -39,6 +39,8 @@ export function getMessages(language: Language) {
       .replaceAll("{name}", property.name);
   }
   const meta = open ? expanded : copy.meta;
+  // Visit Varna publishes the street's history in a subset of our languages.
+  const streetLanguage = ["bg", "de", "ro"].includes(language) ? language : "en";
   const answers: Partial<Record<keyof typeof en.faq.items, string>> = open ? expanded.faq : {};
   const items = {
     ...copy.items,
@@ -61,6 +63,14 @@ export function getMessages(language: Language) {
       guests: count(maxGuests, copy.hero.guests),
       bedroom: count(bedrooms, copy.hero.bedroom),
       bathroom: count(bathrooms, copy.hero.bathroom),
+    },
+    introduction: {
+      description: fill(copy.introduction.description),
+      street: {
+        label: copy.introduction.street,
+        href: `https://visit.varna.bg/${streetLanguage}/ulica_preslav.html`,
+        language: streetLanguage,
+      },
     },
     amenities: { ...copy.amenities, description: fill(copy.amenities.description) },
     faq: {

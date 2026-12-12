@@ -60,6 +60,10 @@
     "explore": "Explore in 3D",
     "gallery": "View gallery"
   },
+  "introduction": {
+    "description": "Set in the heart of Varna’s Old Town, {name} overlooks historic {street}, once the city’s main thoroughfare. Just a short walk from Central Beach and the Sea Garden, the apartment combines the charm of the old town with the comforts of modern living. Whether you’re visiting for a holiday, travelling for business or working remotely, make yourself at home in Varna.",
+    "street": "Preslav Street"
+  },
   "gallery": {
     "heading": "Photo gallery",
     "title": "Inside the *apartment",
@@ -231,7 +235,8 @@
   "location": {
     "address": "37 Preslav Street, Varna",
     "title": "Walk the *Old Town",
-    "description": "Start your morning with specialty coffee and brunch just down the street at {cafe}, named one of the world’s 100 best coffee shops in 2026. Wander through Varna’s Old Town past historic buildings, independent cafés and local restaurants.",
+    "description": "Start your morning with specialty coffee and brunch just down the street at {cafe}, named one of {ranking} in 2026. Wander through Varna’s Old Town past historic buildings, independent cafés and local restaurants.",
+    "ranking": "the world’s 100 best coffee shops",
     "maps": "Open in Google Maps",
     "nearby": "Within walking distance",
     "time": "≈ {minutes} min",
