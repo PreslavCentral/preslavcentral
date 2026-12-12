@@ -47,7 +47,10 @@ export const galleryTiles = ([5520, 5556, 5505, 5541, 5573] as const).map(getPho
 export const photos: Photo[] = rooms.flatMap(room =>
   catalog.filter(photo => photo.room === room)
 );
-export const directions = `https://www.google.com/maps/search/?api=1&query=${property.geo.latitude}%2C${property.geo.longitude}`;
+const mapOrigin = encodeURIComponent(`${property.geo.latitude},${property.geo.longitude}`);
+export const directions = `https://www.google.com/maps/search/?api=1&query=${mapOrigin}`;
+export const walkingDirections = (destination: string) =>
+  `https://www.google.com/maps/dir/?api=1&origin=${mapOrigin}&destination=${encodeURIComponent(destination)}&travelmode=walking`;
 
 export const photoFile = (photo: Photo, size: "" | "-sm" | "-md" = "") =>
   `photos/${photo.slug}${size}.webp`;

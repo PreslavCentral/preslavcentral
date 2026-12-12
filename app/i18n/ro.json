@@ -209,6 +209,11 @@
         "question": "Este posibilă cazarea pe cont propriu?",
         "answer": "Da, poți lua cheile din cutia securizată și te poți caza pe cont propriu."
       },
+      "parking": {
+        "question": "Pot parca în apropierea apartamentului?",
+        "answer": "Pe locurile marcate din {blueZone} din fața clădirii poți parca până la 3 ore cu plata la oră. În apropiere există și parcări cu plată. Apartamentul nu are loc de parcare propriu.",
+        "blueZone": "Zona Albastră"
+      },
       "pets": {
         "question": "Sunt permise animalele de companie?",
         "answer": "Nu, animalele de companie nu sunt permise în apartament."
@@ -222,12 +227,19 @@
   "location": {
     "address": "Strada Preslav 37, Varna",
     "title": "La pas prin *centrul vechi",
-    "description": "Începe plimbarea printre brutăriile și cafenelele de pe strada Preslav. Mergi până la Termele Romane, apoi coboară pe străduțe spre Grădina Mării și țărmul Mării Negre.",
+    "description": "Începe dimineața cu o cafea de specialitate și un brunch la {cafe}, puțin mai jos pe aceeași stradă. În 2026, a intrat în topul celor mai bune 100 de cafenele din lume. Pe străduțele din centrul vechi al Varnei vei descoperi clădiri istorice, cafenele independente și restaurante locale.",
     "maps": "Deschide în Google Maps",
-    "arrival": "Înainte de sosire",
-    "stairs": "Etajul al doilea, acces doar pe scări",
-    "parking": "Parcare stradală cu plată în Zona Albastră, fără loc privat",
-    "rules": "Fumatul, animalele de companie și petrecerile sunt interzise",
+    "nearby": "La câteva minute de mers pe jos",
+    "time": "≈ {minutes} min",
+    "places": {
+      "baths": "Termele Romane",
+      "opera": "Opera de Stat din Varna",
+      "station": "Gara Centrală",
+      "beach": "Plaja Centrală",
+      "cathedral": "Catedrala din Varna",
+      "garden": "Grădina Mării",
+      "port": "Portul Varna"
+    },
     "footer": "Strada Preslav 37 · Varna, Bulgaria"
   },
   "copyright": "© {year} {name}. Toate drepturile rezervate.",

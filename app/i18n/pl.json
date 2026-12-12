@@ -209,6 +209,11 @@
         "question": "Czy można zameldować się samodzielnie?",
         "answer": "Tak, klucze można odebrać ze skrytki i samodzielnie wejść do apartamentu."
       },
+      "parking": {
+        "question": "Czy w pobliżu apartamentu można zaparkować?",
+        "answer": "Na wyznaczonych miejscach w {blueZone} przed budynkiem można parkować do 3 godzin, płacąc za każdą godzinę. W pobliżu są też płatne parkingi. Do apartamentu nie jest przypisane prywatne miejsce parkingowe.",
+        "blueZone": "Niebieskiej Strefie"
+      },
       "pets": {
         "question": "Czy można przyjechać ze zwierzętami?",
         "answer": "Nie, pobyt ze zwierzętami jest zabroniony."
@@ -222,12 +227,19 @@
   "location": {
     "address": "ul. Preslav 37, Warna",
     "title": "Spacer po *Starym Mieście",
-    "description": "Zacznij od piekarni i kawiarni przy ulicy Preslav. Dojdź do term rzymskich, a potem zejdź uliczkami do parku nadmorskiego i na brzeg Morza Czarnego.",
+    "description": "Zacznij dzień od kawy specialty i brunchu w {cafe}, kilka kroków dalej przy tej samej ulicy. W 2026 roku lokal znalazł się wśród 100 najlepszych kawiarni na świecie. Spacerując uliczkami Starego Miasta w Warnie, odkryjesz zabytkowe kamienice, niezależne kawiarnie i lokalne restauracje.",
     "maps": "Otwórz w Mapach Google",
-    "arrival": "Przed przyjazdem",
-    "stairs": "Drugie piętro, wejście tylko po schodach",
-    "parking": "Płatny parking przy ulicy w Niebieskiej Strefie, brak prywatnego miejsca",
-    "rules": "Zakaz palenia, pobytu ze zwierzętami i organizowania imprez",
+    "nearby": "W zasięgu spaceru",
+    "time": "ok. {minutes} min",
+    "places": {
+      "baths": "Termy rzymskie",
+      "opera": "Opera w Warnie",
+      "station": "Dworzec Główny",
+      "beach": "Plaża Centralna",
+      "cathedral": "Katedra w Warnie",
+      "garden": "Park Nadmorski",
+      "port": "Port w Warnie"
+    },
     "footer": "ul. Preslav 37 · Warna, Bułgaria"
   },
   "copyright": "© {year} {name}. Wszelkie prawa zastrzeżone.",

@@ -7,6 +7,7 @@ import sharp from "sharp";
 const read = path => readFileSync(path, "utf8");
 const json = path => JSON.parse(read(path));
 const settings = json("app/property.json");
+const { cafe, walks } = json("app/nearby.json");
 const codes = Object.keys(json("app/i18n/languages.json"));
 const prefix = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const site = new URL(process.env.SITE_URL || settings.siteUrl + prefix);
@@ -90,6 +91,7 @@ function checkPage(path, code) {
     .replaceAll("{guests}", String(settings.maxGuests))
     .replaceAll("{area}", String(settings.floorAreaM2))
     .replaceAll("{wifiMbps}", String(settings.wifiMbps))
+    .replaceAll("{blueZone}", labels.faq.items.parking.blueZone)
     .replaceAll("{name}", settings.name);
   assert.equal(title, settings.name + " | " + copy.title);
   assert.equal(description, fill(copy.description));
@@ -121,6 +123,26 @@ function checkPage(path, code) {
   assert.equal($(".model-note").text().includes(labels.tour.unavailable), !open);
   assert.ok($("main").text().includes(fill(labels.amenities.description)));
 
+  // Walking times and destinations must match in the exported street guide for every language.
+  const { location } = labels;
+  assert.equal(field("#location .prose", "text"), location.description.replace("{cafe}", cafe.label));
+  assert.equal(field("#location .prose a", "href"), cafe.href);
+  assert.equal(field("#location .prose a", "text"), cafe.label);
+  assert.equal(field("#location h3", "text"), location.nearby);
+  const routes = $("#location li a").toArray();
+  assert.equal(routes.length, Object.keys(walks).length, path);
+  for (const [id, { minutes, destination }] of Object.entries(walks)) {
+    const link = routes.find(el => $(el).children("span").first().text() === location.places[id]);
+    assert.ok(link, `Missing walk to ${id} in ${path}`);
+    assert.equal($(link).find(".walk-time").text(), location.time.replace("{minutes}", String(minutes)), path);
+    const url = new URL(link.attribs.href);
+    assert.equal(url.origin + url.pathname, "https://www.google.com/maps/dir/");
+    assert.equal(url.searchParams.get("api"), "1");
+    assert.equal(url.searchParams.get("origin"), `${settings.geo.latitude},${settings.geo.longitude}`);
+    assert.equal(url.searchParams.get("destination"), destination);
+    assert.equal(url.searchParams.get("travelmode"), "walking");
+  }
+
   // The full FAQ must be readable in the static HTML, including collapsed answers.
   assert.equal(field('nav a[href="#faq"]', "text"), labels.links.faq);
   assert.equal(field("#faq h2", "text"), labels.faq.title.replace("*", ""));
@@ -133,6 +155,12 @@ function checkPage(path, code) {
     assert.ok(item, `Missing FAQ question ${id} in ${path}`);
     const expected = open ? labels.expanded.faq[id] ?? answer : answer;
     assert.equal($(item).children("p").text(), fill(expected), `FAQ answer ${id} in ${path}`);
+    if (id === "parking") {
+      const link = $(item).find("p a");
+      assert.equal(link.text(), labels.faq.items.parking.blueZone, path);
+      const route = code === "bg" ? "за-синя-зона" : "en/blue-zone";
+      assert.equal(decodeURI(link.attr("href")), `https://varnaparking.bg/${route}/`, path);
+    }
   }
 
   assert.ok($("main img").length > 0);

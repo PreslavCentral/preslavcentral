@@ -209,6 +209,11 @@
         "question": "Kann ich selbstständig einchecken?",
         "answer": "Ja, Sie können die Schlüssel aus einem Schlüsseltresor nehmen und selbstständig einchecken."
       },
+      "parking": {
+        "question": "Gibt es Parkmöglichkeiten in der Nähe der Wohnung?",
+        "answer": "Auf den markierten Parkplätzen der {blueZone} vor dem Gebäude können Sie zum Stundentarif bis zu 3 Stunden parken. In der Nähe gibt es weitere gebührenpflichtige Parkplätze. Zur Wohnung gehört kein eigener Stellplatz.",
+        "blueZone": "Blauen Zone"
+      },
       "pets": {
         "question": "Sind Haustiere erlaubt?",
         "answer": "Nein, Haustiere sind in der Wohnung nicht gestattet."
@@ -222,12 +227,19 @@
   "location": {
     "address": "Preslav-Straße 37, Warna",
     "title": "Zu Fuß durch die *Altstadt",
-    "description": "Beginnen Sie bei den Bäckereien und Cafés in der Preslav-Straße. Spazieren Sie zu den römischen Thermen und weiter durch die Gassen zum Meeresgarten und ans Schwarze Meer.",
+    "description": "Starten Sie mit Spezialitätenkaffee und Brunch im {cafe} gleich die Straße hinunter. 2026 wurde es zu einem der 100 besten Cafés der Welt gekürt. In den Gassen von Warnas Altstadt entdecken Sie historische Gebäude, kleine unabhängige Cafés und lokale Restaurants.",
     "maps": "In Google Maps öffnen",
-    "arrival": "Vor Ihrer Anreise",
-    "stairs": "Zweite Etage, nur über Treppen erreichbar",
-    "parking": "Gebührenpflichtige Parkplätze in der Blauen Zone, kein eigener Stellplatz",
-    "rules": "Rauchen, Haustiere und Partys sind nicht gestattet",
+    "nearby": "Zu Fuß erreichbar",
+    "time": "ca. {minutes} Min.",
+    "places": {
+      "baths": "Römische Thermen",
+      "opera": "Opernhaus Warna",
+      "station": "Hauptbahnhof",
+      "beach": "Zentralstrand",
+      "cathedral": "Kathedrale von Warna",
+      "garden": "Meeresgarten",
+      "port": "Hafen von Warna"
+    },
     "footer": "Preslav-Straße 37 · Warna, Bulgarien"
   },
   "copyright": "© {year} {name}. Alle Rechte vorbehalten.",

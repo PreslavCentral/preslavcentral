@@ -209,6 +209,11 @@
         "question": "Is self check-in available?",
         "answer": "Yes. You can collect the keys from a lockbox and let yourself in."
       },
+      "parking": {
+        "question": "Is parking available near the apartment?",
+        "answer": "You can park in the marked {blueZone} spaces outside the building for up to 3 hours at the hourly rate. There are also paid car parks nearby. The apartment has no private parking space.",
+        "blueZone": "Blue Zone"
+      },
       "pets": {
         "question": "Are pets allowed?",
         "answer": "No, pets aren’t allowed in the apartment."
@@ -222,12 +227,19 @@
   "location": {
     "address": "37 Preslav Street, Varna",
     "title": "Walk the *Old Town",
-    "description": "Start among the bakeries and cafés on Preslav Street. Walk to the Roman Baths, then follow the streets down to the Sea Garden and the Black Sea shore.",
+    "description": "Start your morning with specialty coffee and brunch just down the street at {cafe}, named one of the world’s 100 best coffee shops in 2026. Wander through Varna’s Old Town past historic buildings, independent cafés and local restaurants.",
     "maps": "Open in Google Maps",
-    "arrival": "Before you arrive",
-    "stairs": "Second floor, stairs only",
-    "parking": "Paid Blue Zone street parking, no private space",
-    "rules": "No smoking, pets or parties",
+    "nearby": "Within walking distance",
+    "time": "≈ {minutes} min",
+    "places": {
+      "baths": "Roman Baths",
+      "opera": "Varna Opera House",
+      "station": "Central Train Station",
+      "beach": "Central Beach",
+      "cathedral": "Varna Cathedral",
+      "garden": "Sea Garden",
+      "port": "Port of Varna"
+    },
     "footer": "37 Preslav Street · Varna, Bulgaria"
   },
   "copyright": "© {year} {name}. All rights reserved.",

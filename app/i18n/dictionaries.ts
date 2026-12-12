@@ -16,7 +16,7 @@ const dictionaries = {
 const faqGroups = [
   ["apartment", ["suitability", "capacity", "sleeping", "privacy", "floor", "families"]],
   ["amenities", ["wifi", "climate", "kitchen", "linen", "household"]],
-  ["rules", ["checkIn", "pets", "smoking"]],
+  ["rules", ["checkIn", "parking", "pets", "smoking"]],
 ] as const;
 
 // Resolve counts and availability at build time. Only the current layout
@@ -64,6 +64,11 @@ export function getMessages(language: Language) {
     faq: {
       eyebrow: copy.faq.eyebrow,
       title: copy.faq.title,
+      blueZone: {
+        label: copy.faq.items.parking.blueZone,
+        href: language === "bg" ? "https://varnaparking.bg/за-синя-зона/" : "https://varnaparking.bg/en/blue-zone/",
+        language: language === "bg" ? "bg" : "en",
+      },
       groups: faqGroups.map(([key, ids]) => ({
         key,
         title: copy.faq.groups[key],

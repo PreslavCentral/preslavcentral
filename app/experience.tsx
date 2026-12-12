@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
 import {
-  CalendarDays, Check, ChevronUp, Coffee, CookingPot, DoorOpen, ExternalLink,
-  House, KeyRound, MapPin, Menu, ShowerHead, Snowflake, Sofa, Tv, WashingMachine, Wifi, X,
+  Anchor, ArrowUpRight, CalendarDays, ChevronUp, Church, Coffee, CookingPot, DoorOpen, ExternalLink,
+  House, KeyRound, Landmark, MapPin, Menu, ShowerHead, Snowflake, Sofa, Theater, TrainFront, Trees, Tv,
+  WashingMachine, Waves, Wifi, X,
 } from "lucide-react";
-import { directions, getPhoto, providers, type Photo } from "./apartment";
+import { directions, getPhoto, providers, walkingDirections, type Photo } from "./apartment";
+import { cafe, walks } from "./nearby.json";
 import { Gallery, Hero, Lightbox, Modal, Picture } from "./media";
 import Tour from "./tour";
 import LanguageMenu from "./language-menu";
@@ -144,6 +146,26 @@ function Amenities() {
   );
 }
 
+function LinkedText({ text, marker, link }: {
+  text: string;
+  marker: string;
+  link: { href: string; label: string; language?: string };
+}) {
+  const { nav } = useMessages();
+  const [before, after] = text.split(marker);
+  if (after === undefined) return text;
+  return (
+    <>{before}<a href={link.href} hrefLang={link.language} target="_blank" rel="noopener noreferrer"
+      aria-label={`${link.label} · ${nav.newTab}`}>{link.label}</a>{after}</>
+  );
+}
+
+const walkIcons = {
+  baths: Landmark, opera: Theater, station: TrainFront, garden: Trees,
+  beach: Waves, port: Anchor, cathedral: Church,
+};
+const walkIds = Object.keys(walks) as (keyof typeof walks)[];
+
 function Location() {
   const { location, links, nav } = useMessages();
   return (
@@ -154,15 +176,30 @@ function Location() {
       <div className="location-copy">
         <p className="eyebrow"><MapPin size={17} />{location.address}</p>
         <Heading text={location.title} />
-        <p className="prose">{location.description}</p>
+        <p className="prose"><LinkedText text={location.description} marker="{cafe}" link={cafe} /></p>
         <a className="pill outline" href={directions} target="_blank" rel="noopener noreferrer">
           {location.maps}<span className="sr-only"> · {location.address} · {nav.newTab}</span> <ExternalLink />
         </a>
-        <div className="notes">
-          <h3>{location.arrival}</h3>
-          <p><Check />{location.stairs}</p>
-          <p><Check />{location.parking}</p>
-          <p><Check />{location.rules}</p>
+        <div className="walks">
+          <h3>{location.nearby}</h3>
+          <ul>
+            {walkIds.map(id => {
+              const Icon = walkIcons[id];
+              const { destination, minutes } = walks[id];
+              const time = location.time.replace("{minutes}", String(minutes));
+              return (
+                <li key={id}>
+                  <a href={walkingDirections(destination)} target="_blank" rel="noopener noreferrer">
+                    <Icon size={20} aria-hidden="true" />
+                    <span>{location.places[id]}</span>
+                    <span className="walk-time">{time}</span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <span className="sr-only"> · {location.maps} · {nav.newTab}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
@@ -173,6 +210,7 @@ const faqIcons = { apartment: House, amenities: Coffee, rules: KeyRound };
 
 function Faq() {
   const { faq, links } = useMessages();
+
   return (
     <section id="faq" className="faq section" aria-label={links.faq}>
       <div className="wrap">
@@ -187,7 +225,7 @@ function Faq() {
                 {items.map(({ id, question, answer }) => (
                   <details key={id} name="faq">
                     <summary>{question}<span aria-hidden="true" /></summary>
-                    <p className="prose">{answer}</p>
+                    <p className="prose"><LinkedText text={answer} marker="{blueZone}" link={faq.blueZone} /></p>
                   </details>
                 ))}
               </div>

@@ -209,6 +209,11 @@
         "question": "Daireye kendi başıma giriş yapabilir miyim?",
         "answer": "Evet, anahtarları kilitli anahtar kutusundan alıp daireye kendi başınıza giriş yapabilirsiniz."
       },
+      "parking": {
+        "question": "Dairenin yakınında park yeri var mı?",
+        "answer": "Binanın önündeki {blueZone}’de işaretli yerlere saatlik ücret karşılığında en fazla 3 saat park edebilirsiniz. Yakınlarda ücretli otoparklar da var. Daireye ait özel bir park yeri yok.",
+        "blueZone": "Mavi Bölge"
+      },
       "pets": {
         "question": "Evcil hayvan kabul ediliyor mu?",
         "answer": "Hayır, daireye evcil hayvan kabul edilmiyor."
@@ -222,12 +227,19 @@
   "location": {
     "address": "Preslav Caddesi 37, Varna",
     "title": "Eski Şehir’de *yürüyüş",
-    "description": "Gezinize Preslav Caddesi’ndeki fırın ve kafelerin arasından başlayın. Roma Hamamları’na yürüyün, ardından ara sokaklardan Deniz Bahçesi’ne ve Karadeniz kıyısına inin.",
+    "description": "Güne aynı caddenin biraz ilerisindeki {cafe}’de nitelikli kahve ve brunch ile başlayın. Burası 2026’da dünyanın en iyi 100 kahve dükkânı arasına girdi. Varna’nın tarihi merkezinde dolaşırken eski yapıları, bağımsız kafeleri ve yerel restoranları keşfedin.",
     "maps": "Google Haritalar’da aç",
-    "arrival": "Gelmeden önce",
-    "stairs": "İkinci kat, yalnızca merdivenle erişim",
-    "parking": "Mavi Bölge’de ücretli sokak parkı, özel park yeri yok",
-    "rules": "Sigara içmek, evcil hayvan getirmek ve parti düzenlemek yasaktır",
+    "nearby": "Yürüme mesafesinde",
+    "time": "≈ {minutes} dk.",
+    "places": {
+      "baths": "Roma Hamamları",
+      "opera": "Varna Devlet Operası",
+      "station": "Merkez Tren İstasyonu",
+      "beach": "Merkez Plajı",
+      "cathedral": "Varna Katedrali",
+      "garden": "Deniz Bahçesi",
+      "port": "Varna Limanı"
+    },
     "footer": "Preslav Caddesi 37 · Varna, Bulgaristan"
   },
   "copyright": "© {year} {name}. Tüm hakları saklıdır.",
