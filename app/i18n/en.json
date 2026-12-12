@@ -88,7 +88,7 @@
     "entrance": "Entrance",
     "loading": "Loading the apartment…",
     "fallback": "Showing room photos because 3D is unavailable in this browser.",
-    "unavailable": "Bedroom 2 and Balcony 2 are unavailable for current stays.",
+    "unavailable": "Second bedroom and balcony are unavailable for current stays",
     "dimensions": "Dimensions are approximate."
   },
   "controls": {

@@ -97,11 +97,8 @@ export default function Tour({ open }: { open: (photo: Photo) => void }) {
             </div>
           )}
           <p className="model-note">
-            {!property.secondBedroomAvailable && <>
-              {status === "ready" && <span className="swatch" aria-hidden="true" />}
-              {tour.unavailable}{" "}
-            </>}
-            {status === "ready" && tour.dimensions}
+            {!property.secondBedroomAvailable && status === "ready" && <span className="swatch" aria-hidden="true" />}
+            {property.secondBedroomAvailable ? status === "ready" && tour.dimensions : tour.unavailable}
           </p>
         </div>
       </div>
