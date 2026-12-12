@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import {
   Bath, BedDouble, Box, ChevronLeft, ChevronRight, Grid2X2, MapPin, UsersRound, X,
 } from "lucide-react";
@@ -132,6 +132,8 @@ export function Hero({ open }: ShowPhoto) {
 
 export function Gallery({ open }: ShowPhoto) {
   const { gallery, rooms } = useMessages();
+  const grid = useRef<HTMLDivElement>(null);
+  const visible = useInView(grid, { once: true });
   return (
     <section id="gallery" className="section wrap" aria-label={gallery.heading}>
       <div className="section-heading">
@@ -143,8 +145,7 @@ export function Gallery({ open }: ShowPhoto) {
           <Grid2X2 />{gallery.all.replace("{count}", String(photos.length))}
         </button>
       </div>
-      <motion.div className="gallery-grid" initial={{ y: 18 }} whileInView={{ y: 0 }}
-        viewport={{ once: true }} transition={{ duration: .85, ease }}>
+      <div className="gallery-grid" ref={grid} data-visible={visible}>
         {galleryTiles.map((photo, index) => {
           return (
             <button key={photo.id} className="tile" onClick={() => open(photo)}
@@ -154,7 +155,7 @@ export function Gallery({ open }: ShowPhoto) {
             </button>
           );
         })}
-      </motion.div>
+      </div>
     </section>
   );
 }

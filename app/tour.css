@@ -45,12 +45,14 @@
 .model-tools > span,.model-tools > div { display: flex; align-items: center; border-radius: 999px; background: #fffefaeb; pointer-events: auto; }
 .model-tools > span { gap: 8px; font-size: .875rem; padding: 10px 15px; }
 .model-tools > div { flex-shrink: 0; padding: 3px; }
-.model-tools button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 100%; }
+.model-tools button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 100%; transition: background-color .2s; }
 .model-tools button:hover { background: #e1e8de; }
 .model-tools button svg { height: 19px; width: 19px; }
 .model-note { margin-top: 12px; line-height: 1.5; text-align: center; color: var(--muted); font-size: .875rem; text-wrap: balance; }
 .loading,.model-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
-.loading svg { animation: spin 1s linear infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  .loading svg { animation: spin 1s linear infinite; }
+}
 .model-fallback { z-index: 2; }
 .model-fallback p { position: absolute; inset: auto 0 0; color: white; font-size: .9rem; text-align: center; background: #20251edb; padding: 16px; }
 @keyframes spin { to { transform: rotate(360deg); } }

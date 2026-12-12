@@ -46,10 +46,18 @@ function Header({ book, language }: { book: () => void; language: Language }) {
 
   useEffect(() => {
     const elements = sections.map(id => document.getElementById(id)!);
+    const booking = document.getElementById("booking")!;
     function update() {
       setSolid(window.scrollY > 55);
-      const current = elements.filter(section => section.getBoundingClientRect().top < window.innerHeight * .38);
-      setActive(current.at(-1)?.id || "overview");
+      const marker = window.innerHeight * .38;
+      const { top, bottom } = booking.getBoundingClientRect();
+      // On tall screens the entire booking section can fit below the marker.
+      if (top <= marker || bottom <= window.innerHeight) {
+        setActive("booking");
+        return;
+      }
+      const current = elements.findLast(section => section.getBoundingClientRect().top <= marker);
+      setActive(current?.id ?? "overview");
     }
     function escape(event: KeyboardEvent) {
       if (event.key === "Escape" && open) {
@@ -58,10 +66,13 @@ function Header({ book, language }: { book: () => void; language: Language }) {
       }
     }
     update();
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     window.addEventListener("keydown", escape);
     return () => {
+      resize.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       window.removeEventListener("keydown", escape);
@@ -259,7 +270,7 @@ function Apartment({ language }: { language: Language }) {
         <Amenities />
         <Location />
         <Faq />
-        <section className="booking-section" aria-label={booking.choose}>
+        <section id="booking" className="booking-section" aria-label={booking.choose}>
           <div className="wrap"><BookingContent /></div>
         </section>
       </main>
